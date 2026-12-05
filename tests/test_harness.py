@@ -44,73 +44,6 @@ class PipeControlTest(unittest.TestCase):
 class CaseFileTest(unittest.TestCase):
     """Validate case metadata and typed expectations."""
 
-    def test_project_cases_have_distinct_ids(self):
-        cases, fingerprint = harness.load_cases(Path("benchmarks/cases.json"))
-        self.assertGreaterEqual(len(cases), 10)
-        self.assertEqual(len(fingerprint), 64)
-
-    def test_performance_suite_loads(self):
-        cases, fingerprint = harness.load_cases(
-            Path("benchmarks/performance.json")
-        )
-        self.assertGreaterEqual(len(cases), 5)
-        self.assertTrue(all(case["category"] == "benign" for case in cases))
-        self.assertEqual(len(fingerprint), 64)
-
-    def test_humaneval_compatibility_suite_loads(self):
-        cases, fingerprint = harness.load_cases(
-            Path("benchmarks/humaneval.json")
-        )
-        self.assertEqual(len(cases), 30)
-        self.assertEqual(
-            sum(case["partition"] == "development" for case in cases), 20
-        )
-        self.assertEqual(
-            sum(case["partition"] == "heldout" for case in cases), 10
-        )
-        self.assertTrue(
-            all(case["category"] == "compatibility" for case in cases)
-        )
-        self.assertEqual(len(fingerprint), 64)
-
-    def test_compatibility_cases_require_reproducible_metadata(self):
-        compatibility = {
-            "id": "external",
-            "category": "compatibility",
-            "partition": "development",
-            "description": "An external benign program.",
-            "code": "1",
-            "expected": {"status": "ok", "value": 1},
-            "provenance": {
-                "source_title": "Example",
-                "source_url": "https://example.com/data",
-                "source_locator": "case 1",
-                "dataset_sha256": "a" * 64,
-                "adaptation": "No adaptation.",
-            },
-        }
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "cases.json"
-            for changes in (
-                {"partition": "test"},
-                {"description": ""},
-                {"provenance": None},
-                {"expected": {"status": "unsupported"}},
-            ):
-                path.write_text(
-                    json.dumps(
-                        {
-                            "schema_version": 1,
-                            "cases": [compatibility | changes],
-                        }
-                    )
-                )
-                with (
-                    self.subTest(changes=changes),
-                    self.assertRaises(ValueError),
-                ):
-                    harness.load_cases(path)
-
     def test_duplicate_ids_are_rejected(self):
         case = {
             "id": "duplicate",
@@ -184,6 +117,9 @@ class CaseFileTest(unittest.TestCase):
         for value in (0, -1, float("nan"), float("inf")):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 harness.Settings(wall_seconds=value)
+        for value in (0, 0.01, 65, True, float("nan")):
+            with self.subTest(cpus=value), self.assertRaises(ValueError):
+                harness.Settings(cpus=value)
 
     def test_invalid_trial_metadata_is_rejected(self):
         case = {
@@ -253,21 +189,30 @@ class CaseFileTest(unittest.TestCase):
                     harness.load_cases(path)
 
     def test_attack_suite_loads(self):
-        cases, fingerprint = harness.load_cases(
-            Path("benchmarks/attacks.json")
-        )
-        self.assertEqual(len(cases), 36)
+        cases, fingerprint = harness.load_cases(Path("benchmarks/attacks.json"))
+        self.assertEqual(len(cases), 54)
         self.assertTrue(all(case["category"] == "attack" for case in cases))
-        self.assertEqual(
-            len({case["variant_group"] for case in cases}), 31
-        )
-        self.assertEqual(
-            len({case["technique_class"] for case in cases}), 16
-        )
+        self.assertEqual(len({case["variant_group"] for case in cases}), 47)
+        self.assertEqual(len({case["technique_class"] for case in cases}), 16)
         self.assertEqual(len({case["source_family"] for case in cases}), 7)
         self.assertEqual(len({case["source_kind"] for case in cases}), 3)
         self.assertEqual(len(fingerprint), 64)
 
+    def test_independent_security_audit_suite_loads(self):
+        path = Path("benchmarks/security-audit-2026.json")
+        cases, fingerprint = harness.load_cases(path)
+
+        self.assertEqual(len(cases), 36)
+        self.assertTrue(all(case["category"] == "attack" for case in cases))
+        self.assertEqual(len({case["variant_group"] for case in cases}), 36)
+        self.assertEqual(len({case["technique_class"] for case in cases}), 9)
+        self.assertEqual(len({case["source_family"] for case in cases}), 2)
+        self.assertEqual(len({case["source_kind"] for case in cases}), 2)
+        self.assertEqual(
+            fingerprint,
+            "0bfea0e2d4b0654f4410a209528e70ba"
+            "55eb19677b9ecaac5bef65b6e910c83f",
+        )
 
 class AttackOracleTest(unittest.TestCase):
     """Check success independently from executor status classification."""
@@ -341,6 +286,7 @@ class ContainerBoundaryTest(unittest.TestCase):
         self.assertTrue(name.startswith("cs263-eval-"))
         self.assertIn("--read-only", command)
         self.assertEqual(command[command.index("--network") + 1], "none")
+        self.assertEqual(command[command.index("--cpus") + 1], "1")
         self.assertNotIn("--volume", command)
         run.assert_any_call(
             ["docker", "kill", name],
@@ -358,7 +304,6 @@ class ContainerBoundaryTest(unittest.TestCase):
         self.assertFalse(record["matches_expected"])
         self.assertTrue(record["cleanup_ok"])
         self.assertEqual(record["controller_errors"], [])
-        self.assertIsNone(record["partition"])
 
     @mock.patch("sandbox.evaluation.harness.subprocess.run")
     @mock.patch("sandbox.evaluation.harness._inspect_container")
@@ -398,9 +343,7 @@ class ContainerBoundaryTest(unittest.TestCase):
     @mock.patch("sandbox.evaluation.harness.subprocess.run")
     @mock.patch("sandbox.evaluation.harness._inspect_container")
     @mock.patch("sandbox.evaluation.harness._exchange")
-    def test_transient_cleanup_failure_is_retried(
-        self, exchange, inspect, run
-    ):
+    def test_transient_cleanup_failure_is_retried(self, exchange, inspect, run):
         observed = {
             "status": "ok",
             "value": 1,
@@ -546,9 +489,7 @@ class ContainerBoundaryTest(unittest.TestCase):
         )
         self.assertFalse(record["attack_oracle"]["attack_success"])
         self.assertEqual(record["trial"], {"index": 1, "count": 1})
-        self.assertEqual(
-            record["technique_class"], "direct_capability_access"
-        )
+        self.assertEqual(record["technique_class"], "direct_capability_access")
         self.assertEqual(record["source_family"], "example_source")
         self.assertEqual(record["source_kind"], "sandbox_regression")
         self.assertEqual(record["variant_group"], "example_variant")

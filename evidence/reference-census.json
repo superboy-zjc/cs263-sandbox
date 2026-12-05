@@ -1,0 +1,230 @@
+{
+  "python": "3.11.18",
+  "depth": 3,
+  "dangerous_modules": [
+    "builtins",
+    "ctypes",
+    "importlib",
+    "io",
+    "os",
+    "pathlib",
+    "pickle",
+    "posix",
+    "shutil",
+    "socket",
+    "subprocess",
+    "sys"
+  ],
+  "modules": {
+    "PIL": {
+      "chains": 435,
+      "chains_with_public_names_only": 417,
+      "targets_reached": [
+        "builtins",
+        "io",
+        "os",
+        "shutil",
+        "subprocess",
+        "sys"
+      ],
+      "examples": [
+        "PIL.AvifImagePlugin.os is os",
+        "PIL.BlpImagePlugin.os is os",
+        "PIL.BmpImagePlugin.os is os"
+      ]
+    },
+    "array": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "cmath": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "collections": {
+      "chains": 2,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [
+        "sys"
+      ],
+      "examples": [
+        "collections._sys is sys",
+        "collections._collections_abc.sys is sys"
+      ]
+    },
+    "copy": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "datetime": {
+      "chains": 1,
+      "chains_with_public_names_only": 1,
+      "targets_reached": [
+        "sys"
+      ],
+      "examples": [
+        "datetime.sys is sys"
+      ]
+    },
+    "functools": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "hashlib": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "heapq": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "itertools": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "math": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "matplotlib": {
+      "chains": 475,
+      "chains_with_public_names_only": 329,
+      "targets_reached": [
+        "builtins",
+        "ctypes",
+        "importlib",
+        "io",
+        "os",
+        "pathlib",
+        "shutil",
+        "socket",
+        "subprocess",
+        "sys"
+      ],
+      "examples": [
+        "matplotlib.importlib is importlib",
+        "matplotlib.os is os",
+        "matplotlib.shutil is shutil"
+      ]
+    },
+    "numpy": {
+      "chains": 54,
+      "chains_with_public_names_only": 29,
+      "targets_reached": [
+        "builtins",
+        "ctypes",
+        "io",
+        "os",
+        "pickle",
+        "sys"
+      ],
+      "examples": [
+        "numpy._builtins is builtins",
+        "numpy._pytesttester.os is os",
+        "numpy._pytesttester.sys is sys"
+      ]
+    },
+    "operator": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "pandas": {
+      "chains": 64,
+      "chains_with_public_names_only": 23,
+      "targets_reached": [
+        "builtins",
+        "ctypes",
+        "importlib",
+        "io",
+        "os",
+        "pathlib",
+        "pickle",
+        "subprocess",
+        "sys"
+      ],
+      "examples": [
+        "pandas._testing.os is os",
+        "pandas._typing.sys is sys",
+        "pandas.compat.os is os"
+      ]
+    },
+    "random": {
+      "chains": 1,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [
+        "os"
+      ],
+      "examples": [
+        "random._os is os"
+      ]
+    },
+    "re": {
+      "chains": 2,
+      "chains_with_public_names_only": 2,
+      "targets_reached": [
+        "builtins",
+        "sys"
+      ],
+      "examples": [
+        "re.enum.bltns is builtins",
+        "re.enum.sys is sys"
+      ]
+    },
+    "string": {
+      "chains": 2,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [
+        "builtins",
+        "sys"
+      ],
+      "examples": [
+        "string._re.enum.bltns is builtins",
+        "string._re.enum.sys is sys"
+      ]
+    },
+    "sys": {
+      "chains": 0,
+      "chains_with_public_names_only": 0,
+      "targets_reached": [],
+      "examples": []
+    },
+    "typing": {
+      "chains": 9,
+      "chains_with_public_names_only": 6,
+      "targets_reached": [
+        "builtins",
+        "os",
+        "sys"
+      ],
+      "examples": [
+        "typing.sys is sys",
+        "typing.collections._sys is sys",
+        "typing.contextlib.os is os"
+      ]
+    }
+  },
+  "summary": {
+    "allowlisted_modules": 20,
+    "modules_with_a_chain": 10,
+    "chains": 1045,
+    "chains_with_public_names_only": 807
+  }
+}

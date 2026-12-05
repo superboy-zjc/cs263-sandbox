@@ -1,0 +1,7 @@
+# Unrestricted CPython with pandas: the native control that
+# run_financial_tables.py compares the sandbox against (--native-image).
+ARG BASE_IMAGE=cs263-sandbox:finance
+FROM ${BASE_IMAGE}
+USER root
+RUN python -m pip install --no-cache-dir pandas==2.2.3 numpy==1.26.4
+USER 10001:10001

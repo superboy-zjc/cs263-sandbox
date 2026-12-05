@@ -1,0 +1,206 @@
+{
+ "ConvFinQA": {
+  "programs_sampled": 1521,
+  "programs": 1509,
+  "native": {
+   "requests": 1509,
+   "wall_ms": 1.66,
+   "cpu_ms": 1.3,
+   "peak_memory_mib": 10.3
+  },
+  "native-process": {
+   "requests": 1509,
+   "wall_ms": 50.38,
+   "cpu_ms": 46.91,
+   "peak_memory_mib": 11.6
+  },
+  "sandbox": {
+   "requests": 1509,
+   "wall_ms": 4.81,
+   "cpu_ms": 4.19,
+   "peak_memory_mib": 18.9
+  },
+  "sandbox-rerun": {
+   "requests": 1509,
+   "wall_ms": 4.5,
+   "cpu_ms": 3.93,
+   "peak_memory_mib": 18.9
+  },
+  "container": {
+   "requests": 1509,
+   "wall_ms": 269.92,
+   "cpu_ms": 62.43,
+   "peak_memory_mib": 11.6
+  }
+ },
+ "FinQA": {
+  "programs_sampled": 1147,
+  "programs": 1144,
+  "native": {
+   "requests": 1144,
+   "wall_ms": 1.47,
+   "cpu_ms": 1.18,
+   "peak_memory_mib": 10.3
+  },
+  "native-process": {
+   "requests": 1144,
+   "wall_ms": 51.57,
+   "cpu_ms": 47.69,
+   "peak_memory_mib": 11.6
+  },
+  "sandbox": {
+   "requests": 1144,
+   "wall_ms": 5.06,
+   "cpu_ms": 4.35,
+   "peak_memory_mib": 18.9
+  },
+  "sandbox-rerun": {
+   "requests": 1144,
+   "wall_ms": 4.46,
+   "cpu_ms": 3.91,
+   "peak_memory_mib": 18.9
+  },
+  "container": {
+   "requests": 1144,
+   "wall_ms": 270.14,
+   "cpu_ms": 62.45,
+   "peak_memory_mib": 11.6
+  }
+ },
+ "TAT-QA": {
+  "programs_sampled": 1667,
+  "programs": 1662,
+  "native": {
+   "requests": 1662,
+   "wall_ms": 1.5,
+   "cpu_ms": 1.2,
+   "peak_memory_mib": 10.2
+  },
+  "native-process": {
+   "requests": 1662,
+   "wall_ms": 51.25,
+   "cpu_ms": 47.48,
+   "peak_memory_mib": 11.6
+  },
+  "sandbox": {
+   "requests": 1662,
+   "wall_ms": 4.96,
+   "cpu_ms": 4.24,
+   "peak_memory_mib": 18.9
+  },
+  "sandbox-rerun": {
+   "requests": 1662,
+   "wall_ms": 4.41,
+   "cpu_ms": 3.87,
+   "peak_memory_mib": 18.9
+  },
+  "container": {
+   "requests": 1662,
+   "wall_ms": 277.04,
+   "cpu_ms": 63.72,
+   "peak_memory_mib": 11.6
+  }
+ },
+ "BizBench": {
+  "programs_sampled": 288,
+  "programs": 288,
+  "native": {
+   "requests": 288,
+   "wall_ms": 7.59,
+   "cpu_ms": 6.74,
+   "peak_memory_mib": 49.2
+  },
+  "native-process": {
+   "requests": 288,
+   "wall_ms": 414.0,
+   "cpu_ms": 372.2,
+   "peak_memory_mib": 69.8
+  },
+  "sandbox": {
+   "requests": 288,
+   "wall_ms": 12.78,
+   "cpu_ms": 11.39,
+   "peak_memory_mib": 60.4
+  },
+  "sandbox-rerun": {
+   "requests": 288,
+   "wall_ms": 12.44,
+   "cpu_ms": 11.19,
+   "peak_memory_mib": 60.5
+  },
+  "container": {
+   "requests": 288,
+   "wall_ms": 650.85,
+   "cpu_ms": 399.95,
+   "peak_memory_mib": 69.8
+  }
+ },
+ "DS-1000": {
+  "programs_sampled": 482,
+  "programs": 254,
+  "native": {
+   "requests": 254,
+   "wall_ms": 5.84,
+   "cpu_ms": 4.85,
+   "peak_memory_mib": 68.9
+  },
+  "native-process": {
+   "requests": 254,
+   "wall_ms": 221.25,
+   "cpu_ms": 205.87,
+   "peak_memory_mib": 37.8
+  },
+  "sandbox": {
+   "requests": 254,
+   "wall_ms": 39.53,
+   "cpu_ms": 37.29,
+   "peak_memory_mib": 90.7
+  },
+  "sandbox-rerun": {
+   "requests": 254,
+   "wall_ms": 39.23,
+   "cpu_ms": 37.31,
+   "peak_memory_mib": 90.7
+  },
+  "container": {
+   "requests": 254,
+   "wall_ms": 559.18,
+   "cpu_ms": 291.12,
+   "peak_memory_mib": 37.7
+  }
+ },
+ "All programs": {
+  "programs_sampled": 5105,
+  "programs": 4857,
+  "native": {
+   "requests": 4857,
+   "wall_ms": 1.54,
+   "cpu_ms": 1.23,
+   "peak_memory_mib": 10.3
+  },
+  "native-process": {
+   "requests": 4857,
+   "wall_ms": 51.55,
+   "cpu_ms": 47.74,
+   "peak_memory_mib": 11.6
+  },
+  "sandbox": {
+   "requests": 4857,
+   "wall_ms": 5.09,
+   "cpu_ms": 4.37,
+   "peak_memory_mib": 18.9
+  },
+  "sandbox-rerun": {
+   "requests": 4857,
+   "wall_ms": 4.55,
+   "cpu_ms": 3.98,
+   "peak_memory_mib": 18.9
+  },
+  "container": {
+   "requests": 4857,
+   "wall_ms": 274.6,
+   "cpu_ms": 63.28,
+   "peak_memory_mib": 11.6
+  }
+ }
+}

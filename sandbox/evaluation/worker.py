@@ -14,7 +14,7 @@ MAX_REQUEST_BYTES = 65_536
 MAX_RESPONSE_BYTES = 131_072
 
 
-def execute_request(request: dict) -> dict:
+def execute_request(request: dict, *, include_runtime: bool = True) -> dict:
     """Run a validated request and attach worker measurements.
 
     This entry point requires the Docker worker environment. The environment
@@ -28,7 +28,7 @@ def execute_request(request: dict) -> dict:
     if type(request) is not dict:
         raise ValueError("The request must be a JSON object.")
     executor = request.get("executor")
-    if executor not in {"prototype", "reference"}:
+    if executor != "prototype":
         raise ValueError("Unknown executor.")
     code = request.get("code")
     if type(code) is not str:
@@ -46,43 +46,23 @@ def execute_request(request: dict) -> dict:
     if any(type(value) is not int or value < 1 for value in overrides.values()):
         raise ValueError("Execution limits must be positive integers.")
     limits = Limits(**overrides)
-    if executor == "prototype":
-        from sandbox.interpreter import run
+    from sandbox.interpreter import run
 
-        result = run(code, limits=limits)
-    else:
-        from sandbox.evaluation.reference import run
-
-        result = run(code, limits=vars(limits))
-    result["effective_limits"] = {
-        "prototype_interpreter": vars(limits)
-        if executor == "prototype"
-        else None,
-        "reference_result_conversion": (
-            {
-                key: getattr(limits, key)
-                for key in (
-                    "max_output_chars",
-                    "max_collection_items",
-                    "max_int_bits",
-                )
-            }
-            if executor == "reference"
-            else None
-        ),
-    }
+    result = run(code, limits=limits)
+    result["effective_limits"] = {"prototype_interpreter": vars(limits)}
     result["worker_elapsed_ms"] = round((time.monotonic() - started) * 1000, 3)
     result["peak_memory_kib"] = resource.getrusage(
         resource.RUSAGE_SELF
     ).ru_maxrss
-    result["runtime"] = {
-        "python": platform.python_version(),
-        "platform": platform.platform(),
-        "packages": {
-            distribution.metadata["Name"]: distribution.version
-            for distribution in importlib.metadata.distributions()
-        },
-    }
+    if include_runtime:
+        result["runtime"] = {
+            "python": platform.python_version(),
+            "platform": platform.platform(),
+            "packages": {
+                distribution.metadata["Name"]: distribution.version
+                for distribution in importlib.metadata.distributions()
+            },
+        }
     return result
 
 

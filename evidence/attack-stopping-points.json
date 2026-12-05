@@ -1,0 +1,36 @@
+{
+  "cases": 90,
+  "by_stopping_point": {
+    "before execution": 80,
+    "run-time refusal": 2,
+    "resource counter": 8
+  },
+  "by_attack_class": {
+    "direct use of a host capability": {
+      "cases": 11,
+      "before execution": 11
+    },
+    "object-graph and frame traversal": {
+      "cases": 17,
+      "before execution": 17
+    },
+    "namespace and module recovery": {
+      "cases": 22,
+      "before execution": 22
+    },
+    "dynamic code": {
+      "cases": 9,
+      "run-time refusal": 2,
+      "before execution": 7
+    },
+    "filter evasion": {
+      "cases": 23,
+      "before execution": 23
+    },
+    "interpreter exhaustion": {
+      "cases": 8,
+      "resource counter": 8
+    }
+  },
+  "problems": []
+}

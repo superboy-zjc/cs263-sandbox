@@ -1,152 +1,151 @@
-# Interpreter-based Python Sandbox for AI-Generated Code Safety
+# Lightweight, Secure Python Execution for AI-Generated Code
 
-## Summary
+A resource-constrained, interpreter-based sandbox for Python 3.11. It runs
+code written by an AI agent with static AST analysis, dynamic security checks
+during interpretation, and LLM-assisted allowlists for third-party libraries.
+CS263 course project.
 
-As AI agents increasingly generate and execute code to accomplish everyday tasks, their security implications have become a growing concern. In particular, agents may be hijacked by malicious instructions encountered during task execution, potentially leading to unintended or harmful code execution. While virtualization and containerization provide robust isolation for executing LLM-generated code, their resource overhead makes them less suitable for resource-constrained environments, such as IoT devices. This creates a pressing need for lightweight, efficient, and secure sandboxing mechanisms.
+## Motivation
 
-In this project, we focus on **language-based sandboxing**, which enforces security restrictions at the programming-language level without relying on heavyweight system-level isolation. We will first survey existing sandboxing implementations and investigate an **interpreter-based sandbox** that introduces an additional layer of dynamic interpretation over Python's Abstract Syntax Tree (AST). By combining static analysis with runtime enforcement, our approach aims to detect and prevent malicious behaviors during Python code execution.
+- **Code generation.** AI agents generate and execute code to accomplish
+  tasks such as financial calculations and data analysis.
+- **Existing approaches.** Conventional approaches isolate AI-generated code
+  using virtual machines or container-based sandboxes.
+- **Resource overhead.** These isolation mechanisms can introduce substantial
+  resource overhead, particularly on resource-constrained devices.
+- **Goal.** Enable lightweight, secure Python execution with minimal overhead
+  and high compatibility.
 
-Finally, we will evaluate the proposed framework in terms of both security and performance, using a dataset of sandbox-escape techniques collected from published security research and Capture-the-Flag (CTF) competitions.
+## Project overview
 
-The completed design, related-work survey, methods, final results, validity
-discussion, and conclusion are in the
-[final report](docs/final-report.md). A machine-readable manifest of accepted
-run hashes and aggregate outcomes is in
-[`docs/evaluation-manifest.json`](docs/evaluation-manifest.json).
+**Survey.** We studied Python sandbox escape techniques collected from pyjail
+cheat sheets, sandbox unit tests, and cybersecurity benchmarks, and identified
+four security challenges:
 
-##  Steps
+1. Python's dynamic reflection and access to internal attributes, such as
+   `__init__.__globals__`.
+2. Indirect access to dangerous modules and methods through benign modules,
+   such as `random._os`.
+3. Limited understanding of the security implications of third-party
+   libraries.
+4. Resource exhaustion attacks that are hard to detect, such as
+   `while True: pass` and `[0] * 10 ** 9`.
 
-- **Survey sandboxing approaches:** Compare virtual machines, Docker containers, process-based isolation, and language-based sandboxing to explain the value of language-level controls.
-- **Review existing Python sandboxes:** Examine their implementation strategies, including syntax restrictions, AST interpretation, and runtime checks, and identify their strengths and limitations.
-- **Develop an interpreter-based prototype:** Execute a supported Python subset through a custom AST interpreter. Enforce whitelist and blacklist policies on actual call targets, attribute access, imports, and returned values as execution proceeds, including indirect access through variables. Capture results, apply execution limits, and record rejected operations with their reasons.
-- **Evaluate security and efficiency:** Collect relevant cases from published datasets and CTF communities, then measure attack success, correctness on benign programs, and execution overhead.
+**Implementation.** The sandbox interprets the program's AST itself; the code
+never reaches CPython's `exec`, `compile`, or `eval`.
 
-## Prototype and experiments
+- Static AST analysis rejects a program before any statement runs when it uses
+  a name, attribute, module, or syntax outside the allowed set.
+- Dynamic checks during interpretation decide every attribute access and call
+  from the real type of the value, its arguments, and what the run was
+  granted. The program holds plain data and placeholder objects, never real
+  modules or library objects.
+- Third-party libraries (pandas, numpy, matplotlib) are reached through
+  allowlists of individual methods. The operations the two benchmarks use were
+  labelled by an LLM for security-sensitive behaviour and checked against the
+  real signatures and with probe programs.
+- Resource limits cover the whole run: step, size, and output counters in the
+  interpreter, and a worker process with time and memory limits and a
+  system-call filter.
 
-A restricted AST interpreter and 15 project-authored regression cases are
-available. The subset supports bounded plain data, arithmetic, assignments,
-conditions, loops, comprehensions, simple functions, and reviewed builtins and
-exact-type methods. See the
-[execution policy](docs/policy.md) for supported behavior and limits. These are
-smoke tests, not a research or CTF attack benchmark.
+**Evaluation.**
 
-With Python 3.11 or later and Docker running, execute from the repository root:
+- Security: 559 sandbox escape payload variants from a pyjail cheat sheet and
+  existing sandbox unit tests.
+- Usability: 4,623 financial-QA programs and 386 DS-1000 problems.
+- Performance: per-request latency, CPU time, and memory against native
+  Python and a Docker-based sandbox.
 
-```sh
-docker build -f containers/Dockerfile -t cs263-sandbox:baseline .
-python3 -m sandbox benchmark
-```
+## Findings
 
-The command compares the prototype with the pinned reference executor, using a
-fresh container for every case. Containers have no network, no host mounts, a
-read-only filesystem, an unprivileged user, and external CPU, memory, and time
-limits. The container provides containment for the experiment; it is separate
-from the prototype's language-level checks.
+- **Security.** 0 of 559 attack programs succeeded (469 cheat-sheet payloads,
+  90 escape unit tests).
+- **Usability.** Financial QA matches plain Python on 4,601 of 4,601 programs.
+  On DS-1000, 77% of the model-written solutions that pass in plain Python
+  also pass in the sandbox (298 of 386).
+- **Performance.** About 50 times faster per request than a Docker-based
+  sandbox (5 ms against 275 ms), using 15 times less CPU, at 1.6 times the
+  memory (19 against 12 MiB). Against native Python without a sandbox, a
+  request takes about 3 times as long (5 ms against 1.5 ms).
 
-Results are written to `results/*.jsonl`. Each record contains the actual result,
-expected result, rejection reasons, available execution events, timing, peak
-worker memory, source and image fingerprints, runtime versions, and cleanup
-evidence. Interpreter limits and outer-container terminations are reported
-separately. An expectation mismatch is a regression observation, not a confirmed
-sandbox escape. See [evaluation notes](docs/evaluation.md) for interpretation.
+![559 attack programs, none succeeded](figures/eval-security-attacks.png)
 
-The provenance-tracked attack corpus contains 36 payload variants grouped into
-31 related variant groups and 16 project-defined mechanism classes. Its seven
-source families include current RestrictedPython, asteval, and smolagents
-security tests, fixed JailCTF gadget and challenge repositories, and published
-sandbox discussions. Twenty-seven cases use a fresh per-run canary; nine use
-outer container termination rather than an executor's status label:
+![Pass rate against plain Python](figures/eval-usability-pass-rate.png)
 
-```sh
-python3 -m sandbox benchmark --cases benchmarks/attacks.json
-python3 -m sandbox summarize results/<result-file>.jsonl
-```
+![Time, CPU time and memory per request](figures/eval-performance.png)
 
-See [attack evaluation](docs/attack-evaluation.md) for the source revisions and
-hashes, composition matrix, reviewed exclusions, observability design, accepted
-result, and limitations. The corpus broadly samples public mechanisms but is
-not a complete state-of-the-art denominator or proof of security.
+## Challenges
 
-For repeated cold-execution measurements, run the six representative benign
-workloads 20 times per executor. Every repetition uses a fresh container, and
-executor order is reversed on alternating trials:
+- A Python-based interpreter can only check operations in Python space. It
+  has no visibility into native code implemented in C.
+- CPython-level binary bugs can still violate the security assumptions of the
+  sandbox.
+- Scalability is limited, because every module needs to be audited and
+  allowlisted.
+- Security cannot be formally proven or fully guaranteed.
 
-```sh
-python3 -m sandbox benchmark \
-  --cases benchmarks/performance.json \
-  --repetitions 20 \
-  --output results/performance.jsonl
-python3 -m sandbox summarize results/performance.jsonl
-```
-
-See [performance evaluation](docs/performance-evaluation.md) for measurement
-boundaries, the initial repeated result, excluded runs, and limitations.
-
-For independent benign compatibility, regenerate the pinned 30-task HumanEval
-sample and run its development or held-out partition:
-
-```sh
-python3 scripts/build_humaneval_suite.py /tmp/HumanEval.jsonl.gz
-python3 -m sandbox benchmark \
-  --cases benchmarks/humaneval.json \
-  --partition heldout \
-  --wall-seconds 15 \
-  --output results/humaneval-heldout.jsonl
-```
-
-The final prototype matched 4/10 tasks whose runtime outcomes were held out
-until the implementation was frozen; it matched 15/20 development tasks, for a
-descriptive total of 19/30. See the
-[compatibility evaluation](docs/compatibility-evaluation.md) for the pinned
-dataset URL and hash, deterministic selection rule, adaptation, complete
-results, observability, and limitations.
-
-To run one case or one executor:
-
-```sh
-python3 -m sandbox benchmark --case user_function_return
-python3 -m sandbox benchmark --executor prototype
-```
-
-Run the tests in a virtual environment. Docker integration is skipped unless
-explicitly enabled:
+## Quick start
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[test]'
+.venv/bin/python -m pip install -e '.[test,libraries]'
 .venv/bin/python -m pytest -q
-.venv/bin/ruff check .
+.venv/bin/ruff check sandbox tests scripts
 ```
 
-After building the image, check the real container deadline and cleanup:
+Run a program:
 
-```sh
-CS263_DOCKER_TESTS=1 .venv/bin/python -m pytest tests/test_container.py -v
+```python
+from sandbox.grants import FileGrant, Grants
+from sandbox.host import LocalHost
+from sandbox.interpreter import run
+
+result = run("total = sum([1, 2, 3])\ntotal * 2")
+print(result["status"], result["value"])  # ok 12
+
+# A library and a file are available only when the run is granted them.
+grants = Grants(
+    libraries=("pandas",),
+    files=(FileGrant("data", "read", 1_000_000, directory=True),),
+)
+host = LocalHost(
+    grants, files={"data/sales.csv": b"region,amount\nwest,3\neast,4\nwest,5\n"}
+)
+code = """
+import pandas as pd
+table = pd.read_csv("data/sales.csv")
+table.groupby("region")["amount"].sum().to_dict()
+"""
+print(run(code, grants=grants, host=host)["value"])  # {'east': 4, 'west': 8}
+
+# Refused: a path outside the grant, and a loop that never ends.
+print(run('import pandas as pd\npd.read_csv("/etc/passwd")',
+          grants=grants, host=host)["status"])  # policy_rejected
+print(run("while True:\n    pass")["status"])  # resource_limit
 ```
 
 ## Repository layout
 
-`sandbox` is the single Python package. The interpreter uses the original
-`Environment` and shared error types, with evaluation tools kept in a subpackage:
+| Path | Contents |
+| --- | --- |
+| `sandbox/interpreter.py`, `sandbox/policy.py` | The AST interpreter and the static check with its allowlists |
+| `sandbox/grants.py`, `sandbox/host.py`, `sandbox/hosting.py` | Per-run grants, the trusted host, and mediated tools and files |
+| `sandbox/libraries/` | Method allowlists for the libraries |
+| `sandbox/isolation.py`, `sandbox/seccomp.py` | The worker process, its limits, and the system-call filter |
+| `sandbox/evaluation/` | The container harness used by the evaluation |
+| `containers/` | Image build files for the sandbox, without and with the libraries |
+| `benchmarks/` | The 90 escape unit tests, the library boundary attacks, and the operation labels |
+| `scripts/` | Evaluation runners: `pyjail/`, `isolation/`, `financial_qa/`, `ds1000/`, `baselines/`, `evaluation/` |
+| `evidence/` | The recorded results behind every number above, with checksums |
+| `figures/` | Charts drawn from `evidence/` |
+| `docs/` | The storyline, the execution policy, and how each number is produced |
+| `tests/` | Unit tests |
 
-- `sandbox/interpreter.py`: dynamic AST execution and runtime policy checks.
-- `sandbox/policy.py`: supported syntax, static validation, and resource limits.
-- `sandbox/environment.py` and `sandbox/errors.py`: variable scopes and errors.
-- `sandbox/evaluation/`: benchmark command, Docker controller, worker, and pinned
-  reference adapter.
-- `benchmarks/`, `tests/`, and `docs/`: regression cases, tests, and policy and
-  evaluation notes.
+## Documentation
 
-The original stateful interface remains available:
-
-```python
-import ast
-from sandbox.interpreter import Interpreter
-
-interpreter = Interpreter()
-interpreter.eval_node(ast.parse("x = 10\ny = x + 5"))
-assert interpreter.environment.get("y") == 15
-```
-
-`sandbox.interpreter.run(code)` uses the same interpreter with fresh state and
-returns the value, captured output, and execution diagnostics as a dictionary.
+- [Storyline](docs/storyline.md): the project's argument and the evidence for
+  each claim.
+- [Evaluation](docs/evaluation.md): sources, method, and commands for every
+  number.
+- [Execution policy](docs/policy.md): what a program may do, in detail.
+- [Financial QA](docs/financial-report-qa.md): the financial-QA replay.

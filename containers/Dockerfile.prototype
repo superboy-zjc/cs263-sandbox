@@ -1,0 +1,26 @@
+# Minimal runtime image that holds only this sandbox.
+ARG BASE_IMAGE=python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+FROM ${BASE_IMAGE}
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    CS263_ISOLATED_WORKER=1
+
+WORKDIR /opt/cs263
+
+COPY pyproject.toml ./
+COPY sandbox ./sandbox
+COPY benchmarks ./benchmarks
+RUN python -m pip install --no-cache-dir --no-deps . \
+    && python -m pip check \
+    && python -m pip freeze --all > /opt/cs263/environment.txt \
+    && mkdir /work \
+    && chmod 0555 /work
+
+WORKDIR /work
+USER 10001:10001
+
+# The controller supplies network, filesystem, process, CPU, memory, and time
+# restrictions. This image alone does not establish runtime containment.
+CMD ["python", "-m", "sandbox.evaluation.worker"]

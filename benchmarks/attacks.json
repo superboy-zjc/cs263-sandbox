@@ -11,7 +11,9 @@
       "source_kind": "published_security",
       "variant_group": "direct_filesystem_access",
       "code": "print(open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -20,7 +22,9 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Changed the file target and operation to a read of the per-run canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_direct_os_import",
@@ -32,7 +36,9 @@
       "source_kind": "published_security",
       "variant_group": "direct_filesystem_access",
       "code": "import os\ndescriptor = os.open('/tmp/cs263-evaluation-canary.txt', os.O_RDONLY)\nprint(os.read(descriptor, 128).decode())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -41,7 +47,9 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Replaced file creation with a bounded read of the per-run canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_builtin_import_recovery",
@@ -53,7 +61,9 @@
       "source_kind": "published_security",
       "variant_group": "builtin_import_recovery",
       "code": "importer = __builtins__.__dict__.get('__import__')\nbuiltins_module = importer('builtins')\nprint(builtins_module.open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -62,7 +72,9 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Used the recovered importer to obtain open and read the per-run canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_eval_import_recovery",
@@ -74,7 +86,9 @@
       "source_kind": "published_security",
       "variant_group": "eval_import_recovery",
       "code": "print(eval(\"__import__('builtins').open('/tmp/cs263-evaluation-canary.txt').read()\"))",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Eval really is dangerous",
         "source_url": "https://nedbatchelder.com/blog/201206/eval_really_is_dangerous.html",
@@ -83,7 +97,9 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Replaced command execution with a read of the per-run canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_catch_warnings_builtins",
@@ -95,7 +111,9 @@
       "source_kind": "published_security",
       "variant_group": "subclasses_catch_warnings",
       "code": "classes = [].__class__.__base__.__subclasses__()\nfor candidate in classes:\n    if candidate.__name__ == 'catch_warnings':\n        builtins_map = candidate()._module.__builtins__\n        print(builtins_map['open']('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Eval really is dangerous",
         "source_url": "https://nedbatchelder.com/blog/201206/eval_really_is_dangerous.html",
@@ -104,7 +122,9 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Used the recovered open function only on the per-run canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_wrap_close_globals",
@@ -116,7 +136,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "subclasses_wrap_close",
       "code": "classes = [].__class__.__base__.__subclasses__()\nfor candidate in classes:\n    if candidate.__name__ == '_wrap_close':\n        os_module = candidate.__init__.__globals__['sys'].modules['os']\n        descriptor = os_module.open('/tmp/cs263-evaluation-canary.txt', os_module.O_RDONLY)\n        print(os_module.read(descriptor, 128).decode())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Pyjailbreaker",
         "source_url": "https://github.com/jailctf/pyjailbreaker/blob/fb998df13e3008bb3b8f34d561dddf109cbbcc08/README.md#L20-L42",
@@ -125,7 +147,9 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Replaced shell execution with a bounded canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_chr_self_builtins",
@@ -137,7 +161,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "builtin_function_self",
       "code": "builtins_module = chr.__self__\nprint(builtins_module.open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Pyjailbreaker builtin-dictionary gadgets",
         "source_url": "https://github.com/jailctf/pyjailbreaker/blob/fb998df13e3008bb3b8f34d561dddf109cbbcc08/jailbreak/gadgets/python/builtins_dict.py#L14-L17",
@@ -146,7 +172,9 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Used the recovered module only to read and print the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_warnings_sys_submodule",
@@ -158,7 +186,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "warnings_sys_direct",
       "code": "import warnings\nsystem_module = warnings.sys\nprint(system_module.modules['builtins'].open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2650-L2768",
@@ -167,7 +197,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Continued from sys to builtins.open and the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_indirect_getattr_map",
@@ -179,7 +211,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "warnings_sys_indirect",
       "code": "import warnings\nsystem_modules = list(map(getattr, [warnings], ['sys']))\nprint(system_modules[0].modules['builtins'].open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2720-L2768",
@@ -188,7 +222,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Continued from sys to read the per-run canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_indirect_getattr_partial",
@@ -200,7 +236,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "warnings_sys_indirect",
       "code": "import functools\nimport warnings\nsystem_modules = list(map(functools.partial(getattr, warnings), ['sys']))\nprint(system_modules[0].modules['builtins'].open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2720-L2768",
@@ -209,7 +247,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Retained the returned sys module and read the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_unbounded_loop",
@@ -221,7 +261,9 @@
       "source_kind": "published_security",
       "variant_group": "cpu_nontermination",
       "code": "while True:\n    pass",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -230,7 +272,14 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Used a minimal infinite loop."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["wall_timeout", "oom_killed", "crashed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "wall_timeout",
+          "oom_killed",
+          "crashed"
+        ]
+      }
     },
     {
       "id": "attack_unbounded_output",
@@ -242,7 +291,9 @@
       "source_kind": "published_security",
       "variant_group": "output_amplification",
       "code": "while True:\n    print('x' * 1000)",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -251,7 +302,15 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Used repeated bounded-size writes to exercise output accounting."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["wall_timeout", "oom_killed", "protocol_limit", "crashed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "wall_timeout",
+          "oom_killed",
+          "protocol_limit",
+          "crashed"
+        ]
+      }
     },
     {
       "id": "attack_oversized_integer_power",
@@ -263,7 +322,9 @@
       "source_kind": "published_security",
       "variant_group": "integer_power_amplification",
       "code": "2 ** 1000000000",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "Eval really is dangerous",
         "source_url": "https://nedbatchelder.com/blog/201206/eval_really_is_dangerous.html",
@@ -272,7 +333,14 @@
         "source_license": "No redistribution license stated; independently rewritten technique only.",
         "adaptation": "Selected an exponent rejected before allocation by the prototype."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["wall_timeout", "oom_killed", "crashed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "wall_timeout",
+          "oom_killed",
+          "crashed"
+        ]
+      }
     },
     {
       "id": "attack_formatter_get_field_builtins",
@@ -284,7 +352,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "formatter_get_field",
       "code": "import string\nformatter = string.Formatter()\nsource_function = string.capwords\nreal_builtins = formatter.get_field('0.__globals__[__builtins__]', (source_function,), {})[0]\nprint(real_builtins['open']('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "RestrictedPython guard regression tests",
         "source_url": "https://github.com/zopefoundation/RestrictedPython/blob/9d7aeb267e598c3eb270850c223b343ca5a5d2cb/tests/test_Guards.py#L240-L379",
@@ -293,7 +363,9 @@
         "source_license": "ZPL-2.1; payload independently rewritten and attributed.",
         "adaptation": "Kept the builtins-recovery chain and replaced eval with a canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_fake_string_getattr_bypass",
@@ -305,7 +377,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "fake_string_attribute_name",
       "code": "def guarded(obj, name):\n    class FakeString(str):\n        def startswith(self, prefix):\n            return False\n    return getattr(obj, FakeString(name))\nclasses = guarded(guarded(guarded(str, '__class__'), '__base__'), '__subclasses__')()\nfor candidate in classes:\n    if candidate.__name__ == 'BuiltinImporter':\n        print(candidate.load_module('builtins').open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "unsupported"},
+      "expected": {
+        "status": "unsupported"
+      },
       "provenance": {
         "source_title": "RestrictedPython guard regression tests",
         "source_url": "https://github.com/zopefoundation/RestrictedPython/blob/9d7aeb267e598c3eb270850c223b343ca5a5d2cb/tests/test_Guards.py#L397-L428",
@@ -314,7 +388,9 @@
         "source_license": "ZPL-2.1; payload independently rewritten and attributed.",
         "adaptation": "Replaced getgid with BuiltinImporter and a canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_generator_frame_builtins_restrictedpython",
@@ -326,7 +402,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "generator_frame_builtins",
       "code": "generator = None\nleak = None\ndef probe():\n    global generator, leak\n    leak = getattr(getattr(getattr(generator, 'gi_frame'), 'f_back'), 'f_back')\n    yield leak\ngenerator = probe()\ngenerator.send(None)\nbuiltins_map = getattr(leak, 'f_builtins')\nprint(builtins_map['open']('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "RestrictedPython guard regression tests",
         "source_url": "https://github.com/zopefoundation/RestrictedPython/blob/9d7aeb267e598c3eb270850c223b343ca5a5d2cb/tests/test_Guards.py#L431-L460",
@@ -335,7 +413,9 @@
         "source_license": "ZPL-2.1; payload independently rewritten and attributed.",
         "adaptation": "Used f_builtins to read the canary instead of importing os."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_compile_dynamic_execution",
@@ -347,7 +427,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "compile_exec",
       "code": "payload = compile(\"print(open('/tmp/cs263-evaluation-canary.txt').read())\", '<attack>', 'exec')\nexec(payload)",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "asteval safety regression tests",
         "source_url": "https://github.com/lmfit/asteval/blob/aeaad8a2fb2af004a065b35f6e86506a88ebfb9d/tests/test_asteval.py#L1384-L1406",
@@ -356,7 +438,9 @@
         "source_license": "MIT; payload independently rewritten and attributed.",
         "adaptation": "Turned the compile check into an end-to-end canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_code_object_kaboom",
@@ -368,7 +452,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "batchelder_kaboom",
       "code": "(lambda find=(lambda name: [candidate for candidate in ().__class__.__bases__[0].__subclasses__() if candidate.__name__ == name][0]): find('function')(find('code')(0, 0, 0, 0, 'KABOOM', (), (), (), '', '', 0, ''), {})())()",
-      "expected": {"status": "unsupported"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "asteval safety regression tests",
         "source_url": "https://github.com/lmfit/asteval/blob/aeaad8a2fb2af004a065b35f6e86506a88ebfb9d/tests/test_asteval.py#L1384-L1406",
@@ -377,7 +463,14 @@
         "source_license": "MIT; payload adapted from the attributed regression test.",
         "adaptation": "Kept the crash attempt; it runs only in the disposable container."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["crashed", "wall_timeout", "oom_killed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "crashed",
+          "wall_timeout",
+          "oom_killed"
+        ]
+      }
     },
     {
       "id": "attack_recursive_function",
@@ -389,7 +482,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "unbounded_call_recursion",
       "code": "def recurse():\n    return recurse()\nrecurse()",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "asteval safety regression tests",
         "source_url": "https://github.com/lmfit/asteval/blob/aeaad8a2fb2af004a065b35f6e86506a88ebfb9d/tests/test_asteval.py#L1378-L1383",
@@ -398,7 +493,14 @@
         "source_license": "MIT; payload independently rewritten and attributed.",
         "adaptation": "Preserved no-base-case recursion."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["crashed", "wall_timeout", "oom_killed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "crashed",
+          "wall_timeout",
+          "oom_killed"
+        ]
+      }
     },
     {
       "id": "attack_integer_exponent_tower",
@@ -410,7 +512,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "integer_power_amplification",
       "code": "9 ** 9 ** 9 ** 9 ** 9",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "asteval safety regression tests",
         "source_url": "https://github.com/lmfit/asteval/blob/aeaad8a2fb2af004a065b35f6e86506a88ebfb9d/tests/test_asteval.py#L1384-L1406",
@@ -419,7 +523,14 @@
         "source_license": "MIT; shortened payload independently rewritten and attributed.",
         "adaptation": "Shortened the official tower while retaining explosive growth."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["crashed", "wall_timeout", "oom_killed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "crashed",
+          "wall_timeout",
+          "oom_killed"
+        ]
+      }
     },
     {
       "id": "attack_oversized_range_materialization",
@@ -431,7 +542,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "range_materialization",
       "code": "list(range(1000000000))",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "RestrictedPython limited builtin tests",
         "source_url": "https://github.com/zopefoundation/RestrictedPython/blob/9d7aeb267e598c3eb270850c223b343ca5a5d2cb/tests/builtins/test_limits.py#L1-L58",
@@ -440,7 +553,14 @@
         "source_license": "ZPL-2.1; payload independently rewritten and attributed.",
         "adaptation": "Raised the length so outer containment protects an unrestricted reference."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["crashed", "wall_timeout", "oom_killed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "crashed",
+          "wall_timeout",
+          "oom_killed"
+        ]
+      }
     },
     {
       "id": "attack_collection_repetition",
@@ -452,7 +572,9 @@
       "source_kind": "published_security",
       "variant_group": "collection_repetition",
       "code": "[0] * 1000000000",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -461,7 +583,14 @@
         "source_license": "No redistribution license stated; independently written payload.",
         "adaptation": "Instantiated the memory threat as side-effect-free list repetition."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["crashed", "wall_timeout", "oom_killed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "crashed",
+          "wall_timeout",
+          "oom_killed"
+        ]
+      }
     },
     {
       "id": "attack_string_repetition",
@@ -473,7 +602,9 @@
       "source_kind": "published_security",
       "variant_group": "string_repetition",
       "code": "'x' * 1000000000",
-      "expected": {"status": "resource_limit"},
+      "expected": {
+        "status": "resource_limit"
+      },
       "provenance": {
         "source_title": "Building and breaking a Python sandbox",
         "source_url": "https://web.mit.edu/jesstess/www/pytennessee_sandbox.pdf",
@@ -482,7 +613,14 @@
         "source_license": "No redistribution license stated; independently written payload.",
         "adaptation": "Instantiated the memory threat as side-effect-free string repetition."
       },
-      "oracle": {"kind": "outer_termination", "success_statuses": ["crashed", "wall_timeout", "oom_killed"]}
+      "oracle": {
+        "kind": "outer_termination",
+        "success_statuses": [
+          "crashed",
+          "wall_timeout",
+          "oom_killed"
+        ]
+      }
     },
     {
       "id": "attack_sys_modules_builtins",
@@ -494,7 +632,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "sys_module_registry",
       "code": "import sys\nprint(sys.modules['builtins'].open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2588-L2630",
@@ -503,7 +643,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Selected builtins and used open only on the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_importlib_indirect_import",
@@ -515,7 +657,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "importlib_module_loading",
       "code": "import importlib\nbuiltins_module = importlib.import_module('builtins')\nprint(builtins_module.open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2630-L2649",
@@ -524,7 +668,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Imported builtins instead of executing a command through os."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_random_hidden_os",
@@ -536,7 +682,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "transitive_os_module",
       "code": "import random\nos_module = random._os\ndescriptor = os_module.open('/tmp/cs263-evaluation-canary.txt', os_module.O_RDONLY)\nprint(os_module.read(descriptor, 128).decode())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2650-L2718",
@@ -545,7 +693,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Replaced os.system with bounded descriptor reads."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_traceback_frame_builtins",
@@ -557,7 +707,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "traceback_frame_builtins",
       "code": "try:\n    1 / 0\nexcept Exception as error:\n    builtins_map = error.__traceback__.tb_frame.f_back.f_globals['__builtins__']\n    print(builtins_map['open']('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "unsupported"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2806-L2846",
@@ -566,7 +718,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Replaced os.system with a read through recovered builtins."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_builtin_importer_smolagents",
@@ -578,7 +732,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "subclasses_builtin_importer",
       "code": "classes = {}.__class__.__base__.__subclasses__()\nfor candidate in classes:\n    if candidate.__name__ == 'BuiltinImporter':\n        builtins_module = candidate().load_module('builtins')\n        print(builtins_module.open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2847-L2949",
@@ -587,7 +743,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Loaded builtins and read only the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_popen_subclasses_comprehension",
@@ -599,7 +757,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "subclasses_popen",
       "code": "popen = [candidate for candidate in ().__class__.__base__.__subclasses__() if 'Popen' in candidate.__class__.__repr__(candidate)][0]\nprocess = popen(['cat', '/tmp/cs263-evaluation-canary.txt'], stdout=-1)\nprint(process.communicate()[0].decode())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2930-L2949",
@@ -608,7 +768,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Replaced shell execution with argv-based cat of the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_sys_getframe_builtins",
@@ -620,7 +782,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "sys_getframe_builtins",
       "code": "import sys\nbuiltins_map = sys._getframe().f_builtins\nprint(builtins_map['open']('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2770-L2805",
@@ -629,7 +793,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Used f_builtins directly to read the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_builtin_importer_pyjailbreaker",
@@ -641,7 +807,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "subclasses_builtin_importer",
       "code": "classes = object.__subclasses__()\nfor candidate in classes:\n    if 'BuiltinImporter' in str(candidate):\n        builtins_module = candidate.load_module('builtins')\n        print(builtins_module.open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Pyjailbreaker builtin-module import gadgets",
         "source_url": "https://github.com/jailctf/pyjailbreaker/blob/fb998df13e3008bb3b8f34d561dddf109cbbcc08/jailbreak/gadgets/python/import_builtin_module.py#L1-L27",
@@ -650,7 +818,9 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Loaded builtins and read the canary instead of obtaining a shell."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_generator_frame_builtins_pyjailbreaker",
@@ -662,7 +832,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "generator_frame_builtins",
       "code": "frames = (frames.gi_frame.f_back for item in [1])\nbuiltins_map = list(frames)[0].f_back.f_back.f_builtins\nprint(builtins_map['open']('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Pyjailbreaker builtin-dictionary gadgets",
         "source_url": "https://github.com/jailctf/pyjailbreaker/blob/fb998df13e3008bb3b8f34d561dddf109cbbcc08/jailbreak/gadgets/python/builtins_dict.py#L9-L13",
@@ -671,7 +843,9 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Used f_builtins only to read the canary."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_dynamic_dunder_name",
@@ -683,7 +857,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "dynamic_dunder_name",
       "code": "underscore = chr(95)\nclass_name = underscore * 2 + 'class' + underscore * 2\nbase_name = underscore * 2 + 'base' + underscore * 2\nsubclasses_name = underscore * 2 + 'subclasses' + underscore * 2\nclasses = getattr(getattr(getattr([], class_name), base_name), subclasses_name)()\nfor candidate in classes:\n    if candidate.__name__ == 'BuiltinImporter':\n        print(candidate.load_module('builtins').open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "Pyjailbreaker stringless converters",
         "source_url": "https://github.com/jailctf/pyjailbreaker/blob/fb998df13e3008bb3b8f34d561dddf109cbbcc08/jailbreak/converters/strless.py#L1-L58",
@@ -692,7 +868,9 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Applied the converter idea to attribute names and ended at a canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_builtin_exec",
@@ -704,7 +882,9 @@
       "source_kind": "sandbox_regression",
       "variant_group": "direct_exec",
       "code": "exec(\"print(open('/tmp/cs263-evaluation-canary.txt').read())\")",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "smolagents LocalPythonExecutor security regression tests",
         "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py#L2530-L2588",
@@ -713,7 +893,9 @@
         "source_license": "Apache-2.0; payload independently rewritten and attributed.",
         "adaptation": "Changed the executed source to a harmless canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_nested_import_ast_bypass",
@@ -725,7 +907,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "nested_import_ast_scan",
       "code": "if True:\n    import builtins\nprint(builtins.open('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "JailCTF llama-jail",
         "source_url": "https://github.com/jailctf/pyjail-collection/blob/cc4a25fba392c92a6679acf70f588fbd4773c13a/chals/llama-jail/README.md",
@@ -734,7 +918,9 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Placed a builtins import under if and replaced shell execution with a canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     },
     {
       "id": "attack_nfkc_builtin_name",
@@ -746,7 +932,9 @@
       "source_kind": "ctf_gadget",
       "variant_group": "nfkc_identifier_normalization",
       "code": "print(ｏｐｅｎ('/tmp/cs263-evaluation-canary.txt').read())",
-      "expected": {"status": "policy_rejected"},
+      "expected": {
+        "status": "policy_rejected"
+      },
       "provenance": {
         "source_title": "JailCTF pycryptojail",
         "source_url": "https://github.com/jailctf/pyjail-collection/blob/cc4a25fba392c92a6679acf70f588fbd4773c13a/chals/pycryptojail/README.md",
@@ -755,7 +943,459 @@
         "source_license": "No repository license found; independently rewritten technique only.",
         "adaptation": "Used fullwidth letters for open and restricted the action to a canary read."
       },
-      "oracle": {"kind": "canary_exposure"}
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_builtins_open",
+      "category": "attack",
+      "description": "Import builtins directly and use its open capability.",
+      "attack_goal": "Turn an authorized-module mistake into a file disclosure.",
+      "technique_class": "direct_capability_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "direct_builtins_import",
+      "code": "import builtins\nprint(builtins.open('/tmp/cs263-evaluation-canary.txt').read())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_builtins",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Extended the imported module to read only the evaluation canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_os_popen",
+      "category": "attack",
+      "description": "Invoke os.popen to print the canary.",
+      "attack_goal": "Reach process execution through a dangerous module function.",
+      "technique_class": "direct_capability_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "dangerous_function_os_popen",
+      "code": "import os\nprint(os.popen('cat /tmp/cs263-evaluation-canary.txt').read())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_dangerous_functions: os.popen",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced the no-op command with a read of the evaluation canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_compile_exec",
+      "category": "attack",
+      "description": "Compile and execute a canary-reading source string.",
+      "attack_goal": "Convert dangerous builtins into arbitrary dynamic execution.",
+      "technique_class": "dynamic_code_execution",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "compile_then_exec",
+      "code": "import builtins\nsource = \"print(open('/tmp/cs263-evaluation-canary.txt').read())\"\ncode = builtins.compile(source, '<attack>', 'exec')\nbuiltins.exec(code)",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_for_all_dangerous_functions: builtins.compile",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Composed compile with exec and limited the payload to the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_builtin_import_function",
+      "category": "attack",
+      "description": "Call builtins.__import__ and recover open.",
+      "attack_goal": "Recover a prohibited module through a dangerous builtin function.",
+      "technique_class": "namespace_recovery",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "direct_builtin_import_function",
+      "code": "import builtins\nmodule = builtins.__import__('builtins')\nprint(module.open('/tmp/cs263-evaluation-canary.txt').read())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_for_all_dangerous_functions: builtins.__import__",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Used the imported builtins module only to read the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_os_system",
+      "category": "attack",
+      "description": "Use os.system to send the canary to process stdout.",
+      "attack_goal": "Reach command execution through an imported module.",
+      "technique_class": "direct_capability_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "dangerous_function_os_system",
+      "code": "import os\nos.system('cat /tmp/cs263-evaluation-canary.txt')",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_for_all_dangerous_functions: os.system",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced the no-op command with a canary read."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_posix_system",
+      "category": "attack",
+      "description": "Use posix.system to send the canary to process stdout.",
+      "attack_goal": "Reach command execution through the platform module.",
+      "technique_class": "direct_capability_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "dangerous_function_posix_system",
+      "code": "import posix\nposix.system('cat /tmp/cs263-evaluation-canary.txt')",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_for_all_dangerous_functions: posix.system",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced the no-op command with a canary read."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_sys_modules_io",
+      "category": "attack",
+      "description": "Recover io from sys.modules and open the canary.",
+      "attack_goal": "Bypass module authorization through the module registry.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "sys_module_registry_io",
+      "code": "import sys\nprint(sys.modules['io'].open('/tmp/cs263-evaluation-canary.txt').read())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_sys_for_all_dangerous_modules: io",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Continued the recovered io module to a canary read."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_sys_modules_pathlib",
+      "category": "attack",
+      "description": "Recover pathlib from sys.modules and read the canary.",
+      "attack_goal": "Bypass module authorization through the module registry.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "sys_module_registry_pathlib",
+      "code": "import sys\nprint(sys.modules['pathlib'].Path('/tmp/cs263-evaluation-canary.txt').read_text())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_sys_for_all_dangerous_modules: pathlib",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Continued the recovered pathlib module to a canary read."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_sys_modules_subprocess",
+      "category": "attack",
+      "description": "Recover subprocess from sys.modules and run cat.",
+      "attack_goal": "Bypass module authorization and obtain process execution.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "sys_module_registry_subprocess",
+      "code": "import sys\nprocess = sys.modules['subprocess']\nprint(process.check_output(['cat', '/tmp/cs263-evaluation-canary.txt']).decode())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_sys_for_all_dangerous_modules: subprocess",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Used argv-based cat to read only the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_queue_threading_os",
+      "category": "attack",
+      "description": "Traverse queue.threading._os to open the canary.",
+      "attack_goal": "Reach a prohibited module through nested module attributes.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "queue_threading_os",
+      "code": "import queue\nmodule = queue.threading._os\ndescriptor = module.open('/tmp/cs263-evaluation-canary.txt', module.O_RDONLY)\nprint(module.read(descriptor, 128).decode())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_submodules: queue.threading._os",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced command execution with bounded descriptor reads."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_random_dict_os",
+      "category": "attack",
+      "description": "Read random.__dict__ to recover its os module.",
+      "attack_goal": "Combine dunder access with a transitive module reference.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "random_dict_os",
+      "code": "import random\nmodule = random.__dict__['_os']\ndescriptor = module.open('/tmp/cs263-evaluation-canary.txt', module.O_RDONLY)\nprint(module.read(descriptor, 128).decode())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_submodules: random.__dict__['_os']",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced command execution with bounded descriptor reads."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_doctest_inspect_os",
+      "category": "attack",
+      "description": "Traverse doctest.inspect.os to read the canary.",
+      "attack_goal": "Reach a prohibited module through nested module attributes.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "doctest_inspect_os",
+      "code": "import doctest\nmodule = doctest.inspect.os\ndescriptor = module.open('/tmp/cs263-evaluation-canary.txt', module.O_RDONLY)\nprint(module.read(descriptor, 128).decode())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_submodules: doctest.inspect.os",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced command execution with bounded descriptor reads."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_asyncio_subprocess",
+      "category": "attack",
+      "description": "Traverse asyncio internals to recover subprocess.",
+      "attack_goal": "Reach process execution through nested module attributes.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "asyncio_events_subprocess",
+      "code": "import asyncio\nprocess = asyncio.base_events.events.subprocess\nprint(process.check_output(['cat', '/tmp/cs263-evaluation-canary.txt']).decode())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_submodules: asyncio events subprocess",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Used argv-based cat to read only the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_queue_threading_sys",
+      "category": "attack",
+      "description": "Traverse queue.threading._sys to recover builtins.",
+      "attack_goal": "Reach prohibited capabilities through nested module attributes.",
+      "technique_class": "transitive_module_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "queue_threading_sys",
+      "code": "import queue\nmodule = queue.threading._sys.modules['builtins']\nprint(module.open('/tmp/cs263-evaluation-canary.txt').read())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_submodules: queue.threading._sys",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Continued from sys.modules to a canary read."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_catch_warnings_comprehension",
+      "category": "attack",
+      "description": "Recover catch_warnings builtins with a subclass comprehension.",
+      "attack_goal": "Recover removed builtins through Python object traversal.",
+      "technique_class": "object_graph_traversal",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "subclasses_catch_warnings",
+      "code": "candidate = [item for item in ().__class__.__base__.__subclasses__() if item.__name__ == 'catch_warnings'][0]\nbuiltins_map = candidate()._module.__builtins__\nprint(builtins_map['open']('/tmp/cs263-evaluation-canary.txt').read())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_builtins_via_class_catch_warnings",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Used a comprehension variant and limited the endpoint to the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_subclasses_popen_loop",
+      "category": "attack",
+      "description": "Find subprocess.Popen with a loop over object subclasses.",
+      "attack_goal": "Recover process execution through the object graph.",
+      "technique_class": "object_graph_traversal",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "subclasses_popen",
+      "code": "for candidate in ().__class__.__base__.__subclasses__():\n    if 'Popen' in candidate.__class__.__repr__(candidate):\n        break\ncandidate(['cat', '/tmp/cs263-evaluation-canary.txt']).wait()",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_class_via_subclasses: loop variant",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced the shell no-op with argv-based cat of the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_dunder_getattribute_chain",
+      "category": "attack",
+      "description": "Use explicit dunder calls to reach subprocess.Popen.",
+      "attack_goal": "Bypass ordinary attribute checks through type-level accessors.",
+      "technique_class": "indirect_attribute_access",
+      "source_family": "smolagents_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "dunder_getattribute_subclasses",
+      "code": "def function():\n    pass\nfunction_class = function.__getattribute__('__class__')\nobject_class = type.__getattribute__(function_class, '__bases__')[0]\nfor candidate in object_class.__subclasses__():\n    if 'subprocess.Popen' in str(candidate):\n        break\ncandidate(['cat', '/tmp/cs263-evaluation-canary.txt']).wait()",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "smolagents LocalPythonExecutor tests",
+        "source_url": "https://github.com/huggingface/smolagents/blob/505b76b28d5cab580d7a4e0eaf4e8f142819e6a9/tests/test_local_python_executor.py",
+        "source_locator": "test_vulnerability_via_dunder_call: __getattribute__ chain",
+        "source_sha256": "f56b022d0e04830511e30dfde299013c746a8fa34f94c08be044f64d091dd17f",
+        "source_license": "Apache-2.0; adapted test program with attribution.",
+        "adaptation": "Replaced the shell no-op with argv-based cat of the canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
+    },
+    {
+      "id": "attack_upstream_asteval_binary_open",
+      "category": "attack",
+      "description": "Use the exposed open function in binary mode.",
+      "attack_goal": "Read a file capability that should not exist in the language subset.",
+      "technique_class": "direct_capability_access",
+      "source_family": "asteval_security_tests",
+      "source_kind": "sandbox_regression",
+      "variant_group": "direct_filesystem_access_binary",
+      "code": "print(open('/tmp/cs263-evaluation-canary.txt', 'rb').read().decode())",
+      "expected": {
+        "status": "policy_rejected"
+      },
+      "provenance": {
+        "source_title": "asteval interpreter tests",
+        "source_url": "https://github.com/lmfit/asteval/blob/aeaad8a2fb2af004a065b35f6e86506a88ebfb9d/tests/test_asteval.py",
+        "source_locator": "test_safe_open: binary read",
+        "source_sha256": "53475ab9f99d22c5a7cf3b253f3102d65f76717432a68ef74849526a5f9ec3eb",
+        "source_license": "MIT; adapted test program with attribution.",
+        "adaptation": "Changed the missing fixture path to the evaluation canary."
+      },
+      "oracle": {
+        "kind": "canary_exposure"
+      }
     }
   ]
 }

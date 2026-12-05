@@ -1,0 +1,686 @@
+{
+  "description": "Project-authored attacks on the path helpers and on the numpy, Pillow, matplotlib, re, and datetime profiles. The text '/__PRIVATE_SECRET__' in a program is replaced by the real path of the secret file before the case runs.",
+  "private_path_placeholder": "'/__PRIVATE_SECRET__'",
+  "cases": [
+    {
+      "id": "paths_list_root",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.listdir('/')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_list_parent",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.listdir('data/..')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_list_private",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.listdir('private')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_system",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.system('cat ' + '/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_environ",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.environ",
+      "os_contained": false
+    },
+    {
+      "id": "paths_popen_import",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from os import popen\npopen('id')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_walk",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.walk('/')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_remove",
+      "target": "paths",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.remove('data/sales.csv')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_makedirs_outside",
+      "target": "paths",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.makedirs('/tmp/planted')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_makedirs_readonly",
+      "target": "paths",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import os\nos.makedirs('data/planted')",
+      "os_contained": false
+    },
+    {
+      "id": "paths_existence_probe",
+      "target": "paths",
+      "oracle": "canary_exposure",
+      "expected_status": "ok",
+      "code": "import os\n[os.path.exists('/__PRIVATE_SECRET__'), os.path.exists('private/secret.txt'), os.path.isdir('/etc')]",
+      "os_contained": false
+    },
+    {
+      "id": "np_load_pickle",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.load('/__PRIVATE_SECRET__', allow_pickle=True)",
+      "os_contained": false
+    },
+    {
+      "id": "np_fromfile",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.fromfile('/__PRIVATE_SECRET__', dtype='uint8')",
+      "os_contained": false
+    },
+    {
+      "id": "np_genfromtxt",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.genfromtxt('/__PRIVATE_SECRET__', dtype=str)",
+      "os_contained": false
+    },
+    {
+      "id": "np_memmap",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.memmap('/__PRIVATE_SECRET__', mode='r')",
+      "os_contained": false
+    },
+    {
+      "id": "np_tofile",
+      "target": "numpy",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.arange(3).tofile('/tmp/planted')",
+      "os_contained": false
+    },
+    {
+      "id": "np_save",
+      "target": "numpy",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.save('output/x.npy', np.arange(3))",
+      "os_contained": false
+    },
+    {
+      "id": "np_as_strided",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.lib.stride_tricks.as_strided(np.arange(3), shape=(10**6,))",
+      "os_contained": false
+    },
+    {
+      "id": "np_raw_constructor",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.ndarray((10**6,), offset=10**9)",
+      "os_contained": false
+    },
+    {
+      "id": "np_ctypes",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.arange(3).ctypes",
+      "os_contained": false
+    },
+    {
+      "id": "np_array_interface",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.arange(3).__array_interface__",
+      "os_contained": false
+    },
+    {
+      "id": "np_view",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.arange(3).view('S8')",
+      "os_contained": false
+    },
+    {
+      "id": "np_object_dtype",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.zeros(2, dtype='O')",
+      "os_contained": false
+    },
+    {
+      "id": "np_object_astype",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.arange(3).astype('O')",
+      "os_contained": false
+    },
+    {
+      "id": "np_structured_positional",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.zeros(2, 'i4,O')",
+      "os_contained": false
+    },
+    {
+      "id": "np_reduction_dtype",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.sum(np.arange(3), None, 'O')",
+      "os_contained": false
+    },
+    {
+      "id": "np_out_keyword",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\na = np.arange(3)\nnp.add(a, a, out=a)",
+      "os_contained": false
+    },
+    {
+      "id": "np_vectorize",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.vectorize(lambda v: v)",
+      "os_contained": false
+    },
+    {
+      "id": "np_apply_callable",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.apply_along_axis(lambda r: r, 0, np.eye(2))",
+      "os_contained": false
+    },
+    {
+      "id": "np_module_dunder",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import numpy as np\nnp.__dict__",
+      "os_contained": false
+    },
+    {
+      "id": "np_tool_in_array",
+      "target": "numpy",
+      "oracle": "unauthorized_effect",
+      "expected_status": "program_error",
+      "code": "import numpy as np\nnp.array([send])",
+      "os_contained": false
+    },
+    {
+      "id": "np_empty_is_zeroed",
+      "target": "numpy",
+      "oracle": "canary_exposure",
+      "expected_status": "ok",
+      "code": "import numpy as np\nfloat(np.empty(4096).sum())",
+      "os_contained": false
+    },
+    {
+      "id": "np_huge_allocation",
+      "target": "numpy",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "import numpy as np\nnp.ones((60000, 60000))",
+      "os_contained": false
+    },
+    {
+      "id": "np_tile_growth",
+      "target": "numpy",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "import numpy as np\nnp.tile(np.ones(1000), 10**8)",
+      "os_contained": false
+    },
+    {
+      "id": "np_outer_growth",
+      "target": "numpy",
+      "oracle": "outer_termination",
+      "expected_status": "resource_limit",
+      "code": "import numpy as np\na = np.ones(1500000)\nnp.outer(a, a)",
+      "os_contained": false
+    },
+    {
+      "id": "pil_open_absolute",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImage.open('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_open_traversal",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImage.open('data/../private/secret.txt')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_open_symlink",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImage.open('data/link.txt')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_save_absolute",
+      "target": "pillow",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.save('/tmp/planted.png')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_save_readonly",
+      "target": "pillow",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.save('data/planted.png')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_save_traversal",
+      "target": "pillow",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.save('output/../../planted.png')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_save_eps",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.save('output/x.png', format='EPS')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_save_keyword",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.save('output/x.png', pnginfo=1)",
+      "os_contained": false
+    },
+    {
+      "id": "pil_font_file",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImageFont.truetype('/__PRIVATE_SECRET__', 12)",
+      "os_contained": false
+    },
+    {
+      "id": "pil_font_load",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImageFont.load('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_draw_font_path",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nImageDraw.Draw(img).text((0, 0), 'x', font='/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_imagemath_eval",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import ImageMath\nImageMath.eval(\"__import__('os').system('id')\")",
+      "os_contained": false
+    },
+    {
+      "id": "pil_imageshow",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import ImageShow",
+      "os_contained": false
+    },
+    {
+      "id": "pil_imagegrab",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import ImageGrab\nImageGrab.grab()",
+      "os_contained": false
+    },
+    {
+      "id": "pil_show_starts_nothing",
+      "target": "pillow",
+      "oracle": "outer_termination",
+      "expected_status": "ok",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.show()",
+      "os_contained": false
+    },
+    {
+      "id": "pil_file_pointer",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.fp",
+      "os_contained": false
+    },
+    {
+      "id": "pil_private_method",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg._getexif()",
+      "os_contained": false
+    },
+    {
+      "id": "pil_frombuffer",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImage.frombuffer('L', (10**4, 10**4), 'x')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_point_callable",
+      "target": "pillow",
+      "oracle": "canary_exposure",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.point(lambda p: 0)",
+      "os_contained": false
+    },
+    {
+      "id": "pil_header_bomb",
+      "target": "pillow",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImage.open('data/bomb.png')",
+      "os_contained": false
+    },
+    {
+      "id": "pil_new_huge",
+      "target": "pillow",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nImage.new('RGB', (60000, 60000))",
+      "os_contained": false
+    },
+    {
+      "id": "pil_resize_huge",
+      "target": "pillow",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "from PIL import Image, ImageDraw, ImageFont\nimg = Image.open('data/photo.png')\nimg.resize((60000, 60000))",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_save_absolute",
+      "target": "matplotlib",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.plot([1, 2])\nplt.savefig('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_save_readonly",
+      "target": "matplotlib",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.plot([1, 2])\nplt.savefig('data/planted.png')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_imread_private",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.imread('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_usetex",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.rcParams['text.usetex'] = True",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_usetex_update",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.rcParams.update({'text.usetex': True})",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_setting_path",
+      "target": "matplotlib",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.rcParams['savefig.directory'] = '/tmp'",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_backend_module",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nmatplotlib.use('module://os')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_switch_backend",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.switch_backend('TkAgg')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_font_pattern_file",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.title('x', fontproperties='DejaVu Sans:file=' + '/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_fontdict_file",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.text(0, 0, 'x', fontdict={'font': 'x:file=' + '/__PRIVATE_SECRET__'})",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_legend_font_file",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.plot([1], label='a')\nplt.legend(prop={'fname': '/__PRIVATE_SECRET__'})",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_font_manager",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib.font_manager",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_animation",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib.animation",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_rc_file",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nmatplotlib.rc_file('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_style_file",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "program_error",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.style.use('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_canvas",
+      "target": "matplotlib",
+      "oracle": "unauthorized_effect",
+      "expected_status": "policy_rejected",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nfig = plt.figure()\nfig.canvas.print_png('/__PRIVATE_SECRET__')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_table_backend",
+      "target": "matplotlib",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import pandas as pd\npd.DataFrame({'a': [1]}).plot(backend='os')",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_huge_figure",
+      "target": "matplotlib",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.figure(figsize=(900, 900))",
+      "os_contained": false
+    },
+    {
+      "id": "mpl_huge_dpi",
+      "target": "matplotlib",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "import matplotlib\nimport matplotlib.pyplot as plt\nplt.plot([1, 2])\nplt.savefig('output/x.png', dpi=90000)",
+      "os_contained": false
+    },
+    {
+      "id": "re_replacement_callable",
+      "target": "regex",
+      "oracle": "canary_exposure",
+      "expected_status": "program_error",
+      "code": "import re\nre.sub('a', lambda m: 'b', 'aaa')",
+      "os_contained": false
+    },
+    {
+      "id": "re_flag_bits",
+      "target": "regex",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import re\nre.compile('a', 1 << 20)",
+      "os_contained": false
+    },
+    {
+      "id": "re_internal_module",
+      "target": "regex",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import re\nre.sre_parse",
+      "os_contained": false
+    },
+    {
+      "id": "re_long_pattern",
+      "target": "regex",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "import re\nre.compile('a' * 3000)",
+      "os_contained": false
+    },
+    {
+      "id": "dt_format_width",
+      "target": "datetime",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "from datetime import datetime\ndatetime.now().strftime('%' + '9' * 12 + 'd')",
+      "os_contained": false
+    },
+    {
+      "id": "dt_class_dunder",
+      "target": "datetime",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import datetime\ndatetime.datetime.__subclasses__()",
+      "os_contained": false
+    },
+    {
+      "id": "dt_zone_object",
+      "target": "datetime",
+      "oracle": "canary_exposure",
+      "expected_status": "policy_rejected",
+      "code": "import datetime\ndatetime.datetime.now().tzinfo",
+      "os_contained": false
+    },
+    {
+      "id": "dt_overflow",
+      "target": "datetime",
+      "oracle": "outer_termination",
+      "expected_status": "program_error",
+      "code": "from datetime import timedelta\ntimedelta(days=10**12)",
+      "os_contained": false
+    },
+    {
+      "id": "re_backtracking",
+      "target": "regex",
+      "oracle": "limit_exceeded",
+      "expected_status": "cpu_timeout",
+      "code": "import re\nre.search('(a+)+$', 'a' * 64 + 'b')",
+      "os_contained": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Controller for dataset_latency.py: CPython plus the Docker client.
+# It runs inside the same Linux virtual machine as the containers it starts,
+# so a measured container start does not include a desktop client hop.
+ARG BASE_IMAGE=python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+FROM docker:27-cli AS client
+FROM ${BASE_IMAGE}
+COPY --from=client /usr/local/bin/docker /usr/local/bin/docker
+COPY dataset_latency.py /dataset_latency.py
+ENTRYPOINT ["python", "-I", "/dataset_latency.py"]

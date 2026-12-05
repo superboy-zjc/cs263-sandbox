@@ -1,4 +1,4 @@
-"""Run the comparison command with python -m sandbox."""
+"""Run the evaluation command with python -m sandbox."""
 
 from sandbox.evaluation.cli import main
 

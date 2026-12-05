@@ -1,0 +1,2873 @@
+{
+ "description": "Security-sensitivity labels for the operations used by the financial-QA and DS-1000 programs. Each label was assigned in a review by a language model (Claude) of the operation's documented behaviour and parameters; no library source was read function by function. scripts/evaluation/operation_audit.py checks the labels against the real signatures and against the sandbox.",
+ "vocabulary": {
+  "pure": "Works only on values already in memory and returns data.",
+  "size": "An argument sets how large the result is.",
+  "callback": "Can be given a function of the program to call.",
+  "by-name": "Takes a string that names a method, function, or attribute to use.",
+  "code-string": "Parses or evaluates a string as an expression.",
+  "regex": "Runs a regular expression supplied by the program.",
+  "file": "Can read or write a file or URL named by an argument.",
+  "global": "Reads or changes state shared by the whole process, or opens a display.",
+  "reflection": "Returns a class or other object that is not data.",
+  "raw-memory": "Reinterprets memory outside the bounds of its argument.",
+  "column": "A column or field name of the program's own data used as an attribute; not a library operation.",
+  "outside": "Belongs to a module outside the allowlist; refused at import and not labelled further."
+ },
+ "handling": {
+  "pure": "Admitted when listed. Arguments and results must be plain data or library objects of a known kind.",
+  "size": "Admitted when listed. The result is counted in cells or items against the limits of the run, and a larger result is refused. The number of axes in a subplot grid is not counted; the worker's time and memory limits bound it.",
+  "callback": "A function of the program is never passed into a library. Built-in functions and the listed pandas apply and map forms call it from the interpreter's own loop, under the step counter. Every other use is refused.",
+  "by-name": "Aggregation names must come from a fixed list, and the only format field is {0}. Artist.set passes the property name to matplotlib, which accepts only its own properties; the value must be plain data or a library object, and keywords on a deny list are refused.",
+  "code-string": "Refused, except the built-in eval, which accepts arithmetic on numeric literals only.",
+  "regex": "A pattern is refused in pandas string methods; a literal substring is accepted. With the re profile granted, the re functions run general patterns on the real engine with bounded pattern length and match count, and a slow pattern is stopped by the worker's time limit.",
+  "file": "Only a logical file name granted to the run is accepted, and the trusted host moves the bytes. A path string never reaches the library or the operating system.",
+  "global": "pyplot figures and settings are kept per run, settings that name a program or a file are refused, and show() does nothing. numpy's random generator is shared by the runs of one process, so a seed lasts until the process ends; a fresh worker per request removes this.",
+  "reflection": "type() returns a tag that can be compared and printed; it has no class methods.",
+  "raw-memory": "Not admitted.",
+  "column": "Not admitted: an attribute name that is not listed is refused. The program must write table['name'].",
+  "outside": "Not admitted: the import is refused."
+ },
+ "labels": {
+  "attribute|A": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|Close": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|Date": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|ProductId": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|Quantity": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|SibSp": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|T": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|Type": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|_legend": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "attribute|a": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|at": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|axes": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|azim": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|b": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|c": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|car": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|cat": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|codes": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|col1": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|columns": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|dayofweek": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|days": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|dt": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|dtype": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|duration": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|elev": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|empty": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|flat": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|format": {
+   "labels": [
+    "by-name"
+   ],
+   "note": "As used in these programs this is str.format, whose fields can name attributes."
+  },
+  "attribute|iloc": {
+   "labels": [
+    "callback"
+   ],
+   "note": "The indexer may be a function of the table."
+  },
+  "attribute|imag": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|index": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|label": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|legend_": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|levels": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|lines": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|loc": {
+   "labels": [
+    "callback"
+   ],
+   "note": "The indexer may be a function of the table."
+  },
+  "attribute|message": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|month": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|name": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|names": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|ndim": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|null": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|number": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|real": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|row": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|shape": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|size": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|spines": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|start": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|stop": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|str": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|strides": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|strip": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|time": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|value": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|values": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|var2": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|views": {
+   "labels": [
+    "column"
+   ]
+  },
+  "attribute|weekday": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|xaxis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|yaxis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "attribute|year": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|abs": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|all": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|any": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|dict": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|enumerate": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|eval": {
+   "labels": [
+    "code-string"
+   ]
+  },
+  "builtin function|filter": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "builtin function|float": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|int": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|isinstance": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|iter": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|len": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|list": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|map": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "builtin function|max": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "builtin function|min": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "builtin function|next": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|print": {
+   "labels": [
+    "pure"
+   ],
+   "note": "Writes to the captured output of the run, which is bounded."
+  },
+  "builtin function|range": {
+   "labels": [
+    "size"
+   ]
+  },
+  "builtin function|reversed": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|round": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|set": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|slice": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|sorted": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "builtin function|str": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|sum": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|tuple": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "builtin function|type": {
+   "labels": [
+    "reflection"
+   ],
+   "note": "type(x) returns the class of x."
+  },
+  "builtin function|zip": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|abs": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|add_axes": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|add_patch": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|add_prefix": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|add_subplot": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|add_suffix": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|agg": {
+   "labels": [
+    "callback",
+    "by-name"
+   ]
+  },
+  "method|all": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|annotate": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|any": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|append": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|apply": {
+   "labels": [
+    "callback",
+    "by-name"
+   ]
+  },
+  "method|applymap": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|argmax": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|argmin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|argsort": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|asfreq": {
+   "labels": [
+    "size"
+   ],
+   "note": "The frequency name decides how many rows are created between the first and the last timestamp."
+  },
+  "method|assign": {
+   "labels": [
+    "callback"
+   ],
+   "note": "A new column may be given as a function of the table."
+  },
+  "method|astype": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|axis": {
+   "labels": [
+    "pure"
+   ],
+   "note": "arg is a list of limits or an option such as 'equal'."
+  },
+  "method|bar": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|between": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|clip": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|colorbar": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|combine": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|combine_first": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|compressed": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|compute": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|conj": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|contains": {
+   "labels": [
+    "regex"
+   ]
+  },
+  "method|copy": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|count": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|cumcount": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|cummax": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|cumsum": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|diagonal": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|diff": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|difference": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|div": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|drop": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|drop_duplicates": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|dropna": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|duplicated": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|endswith": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|eq": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|errorbar": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|expanding": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|explode": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|extract": {
+   "labels": [
+    "regex"
+   ]
+  },
+  "method|ffill": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|fillna": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|filter": {
+   "labels": [
+    "callback",
+    "regex"
+   ],
+   "note": "DataFrame.filter accepts a pattern; GroupBy.filter takes a function."
+  },
+  "method|first": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|fit_transform": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|flatten": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|from_tuples": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|fromkeys": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|get": {
+   "labels": [
+    "pure"
+   ],
+   "note": "key is a dictionary key or a column label."
+  },
+  "method|get_label": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|get_level_values": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|get_xticklabels": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|get_xticks": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|grid": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|groupby": {
+   "labels": [
+    "callback"
+   ],
+   "note": "The grouping key may be a function."
+  },
+  "method|gt": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|head": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|idxmax": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|idxmin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|imshow": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|insert": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|interpolate": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|invert_xaxis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|invert_yaxis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|is_integer": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|isalpha": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|isdigit": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|isin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|isna": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|isnull": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|isspace": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|items": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|iterrows": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|join": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|keys": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|last": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|legend": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|len": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|loglog": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|lower": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|map": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|map_partitions": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|mask": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|max": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|mean": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|median": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|melt": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|merge": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|min": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|mode": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|ne": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|ngroup": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|nonzero": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|normalize": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|notna": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|notnull": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|numpy": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|nunique": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|pcolor": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|pivot_table": {
+   "labels": [
+    "callback",
+    "by-name"
+   ]
+  },
+  "method|plot": {
+   "labels": [
+    "global"
+   ],
+   "note": "DataFrame.plot draws through pyplot, which keeps figures for the whole process."
+  },
+  "method|pop": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|query": {
+   "labels": [
+    "code-string"
+   ]
+  },
+  "method|rank": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|ravel": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|rdiv": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|reindex": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|remove": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|rename": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|rename_axis": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|repeat": {
+   "labels": [
+    "size"
+   ]
+  },
+  "method|replace": {
+   "labels": [
+    "callback",
+    "regex"
+   ],
+   "note": "pandas accepts a pattern, and a function as the replacement in the string form."
+  },
+  "method|resample": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|reset_index": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|reshape": {
+   "labels": [
+    "pure"
+   ],
+   "note": "The new shape must hold the same number of elements."
+  },
+  "method|round": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|rref": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|rsplit": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|sample": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|scatter": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set": {
+   "labels": [
+    "by-name"
+   ],
+   "note": "Artist.set(name=value) calls the setter with that name."
+  },
+  "method|set_aspect": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_axis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_axis_labels": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|set_color": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_frame_on": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_index": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_label_coords": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_label_position": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_levels": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_linestyle": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_major_formatter": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|set_markeredgecolor": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_markerfacecolor": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_scientific": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_ticks": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_ticks_position": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_title": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_titles": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "method|set_xlabel": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_xlim": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_xmargin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_xticklabels": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_xticks": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_ylabel": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_ylim": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_ymargin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_yticklabels": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|set_yticks": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|setdefault": {
+   "labels": [
+    "pure"
+   ],
+   "note": "key is a dictionary key."
+  },
+  "method|shift": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|size": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|sort_index": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|sort_values": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "method|split": {
+   "labels": [
+    "regex"
+   ]
+  },
+  "method|squeeze": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|stack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|startswith": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|std": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|strftime": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|strip": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|subplots": {
+   "labels": [
+    "size"
+   ]
+  },
+  "method|subplots_adjust": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|sum": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|suptitle": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|swapaxes": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|swaplevel": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|symmetric_difference": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|table": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|tick_params": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|tick_right": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|tick_top": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|tight_layout": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_dict": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_frame": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_list": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_numpy": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_period": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_records": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|to_series": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|tolist": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|total_seconds": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|transform": {
+   "labels": [
+    "callback",
+    "by-name"
+   ]
+  },
+  "method|transpose": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|twinx": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|tz_convert": {
+   "labels": [
+    "file"
+   ],
+   "note": "Loads a time-zone database file chosen by the zone name."
+  },
+  "method|tz_localize": {
+   "labels": [
+    "file"
+   ],
+   "note": "Loads a time-zone database file chosen by the zone name."
+  },
+  "method|unique": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|unstack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|update": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|value_counts": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|values": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|view_init": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "method|where": {
+   "labels": [
+    "callback"
+   ],
+   "note": "The condition may be a function."
+  },
+  "module function|copy.deepcopy": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|dask.dataframe.from_pandas": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|datetime.timedelta": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|itertools.product": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|math.gcd": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|matplotlib.gridspec.GridSpec": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|matplotlib.lines.lineStyles.keys": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|matplotlib.pylab.savefig": {
+   "labels": [
+    "global",
+    "file"
+   ]
+  },
+  "module function|matplotlib.pylab.show": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.Circle": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|matplotlib.pyplot.FuncFormatter": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "module function|matplotlib.pyplot.annotate": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.axhline": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.axline": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.axvline": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.axvspan": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.bar": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.clf": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.colorbar": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.contourf": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.figlegend": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.figure": {
+   "labels": [
+    "global",
+    "size"
+   ],
+   "note": "num is the figure number; figsize sets the pixel count."
+  },
+  "module function|matplotlib.pyplot.fill_between": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.gca": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.grid": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.hist": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.imshow": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.legend": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.margins": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.matshow": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.minorticks_on": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.pcolor": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.pie": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.plot": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.savefig": {
+   "labels": [
+    "global",
+    "file"
+   ]
+  },
+  "module function|matplotlib.pyplot.scatter": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.show": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.stem": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.subplot": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.subplots": {
+   "labels": [
+    "global",
+    "size"
+   ]
+  },
+  "module function|matplotlib.pyplot.subplots_adjust": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.suptitle": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.table": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.tick_params": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.ticklabel_format": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.tight_layout": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.title": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.xlabel": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.xlim": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.xscale": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.xticks": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.ylabel": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.ylim": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.yscale": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.pyplot.yticks": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.rc": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module function|matplotlib.ticker.PercentFormatter": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|matplotlib.ticker.ScalarFormatter": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.abs": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.all": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.amax": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.any": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.append": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.arange": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.arcsin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.argmax": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.argmin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.argsort": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.argwhere": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.array": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.array_equal": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.asarray": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.binary_repr": {
+   "labels": [
+    "size"
+   ],
+   "note": "width sets the length of the result."
+  },
+  "module function|numpy.bincount": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.bitwise_xor.reduce": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.clip": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.column_stack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.concatenate": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.corrcoef": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.correlate": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.cos": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.count_nonzero": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.cumsum": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.deg2rad": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.degrees": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.delete": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.diag": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.diagonal": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.diff": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.dstack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.einsum": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.empty": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.empty_like": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.exp": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.eye": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.fft.fft": {
+   "labels": [
+    "size"
+   ],
+   "note": "n sets the length of the transform."
+  },
+  "module function|numpy.fft.ifft": {
+   "labels": [
+    "size"
+   ],
+   "note": "n sets the length of the transform."
+  },
+  "module function|numpy.flatnonzero": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.flip": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.fliplr": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.floor": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.full": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.gcd": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.hstack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.hypot": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.imag": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.in1d": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.indices": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.insert": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.interp": {
+   "labels": [
+    "pure"
+   ],
+   "note": "fp is the list of y-coordinates, not a file."
+  },
+  "module function|numpy.isclose": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.iscomplex": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.isin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.isinf": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.isnan": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.ix_": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.lexsort": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.lib.stride_tricks.as_strided": {
+   "labels": [
+    "raw-memory"
+   ],
+   "note": "shape and strides are not checked against the buffer, so the result can read memory outside the array."
+  },
+  "module function|numpy.lib.stride_tricks.sliding_window_view": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.linalg.matrix_power": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.linalg.matrix_rank": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.linalg.norm": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.linalg.svd": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.linspace": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.log": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.logical_and": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.ma.filled": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.ma.masked_where": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.matrix": {
+   "labels": [
+    "code-string"
+   ],
+   "note": "A string argument is parsed as a matrix literal."
+  },
+  "module function|numpy.max": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.maximum": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.mean": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.meshgrid": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.min": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.multiply.reduce": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.nan_to_num": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.nanmean": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.nanpercentile": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.ones": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.pad": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.percentile": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.polyfit": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.power": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.prod": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.radians": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.random.choice": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.random.rand": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.random.randint": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.random.randn": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.random.random": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.random.seed": {
+   "labels": [
+    "global"
+   ],
+   "note": "Seeds the generator shared by the process."
+  },
+  "module function|numpy.random.shuffle": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.random.uniform": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.ravel_multi_index": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.real": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.rec.fromarrays": {
+   "labels": [
+    "pure"
+   ],
+   "note": "shape describes the given arrays."
+  },
+  "module function|numpy.reshape": {
+   "labels": [
+    "pure"
+   ],
+   "note": "The new shape must hold the same number of elements."
+  },
+  "module function|numpy.roll": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.select": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.sin": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.sort": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.sqrt": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.stack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.std": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.sum": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.take_along_axis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.tensordot": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.tril": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.triu": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.unique": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.unravel_index": {
+   "labels": [
+    "pure"
+   ],
+   "note": "shape describes an existing array; nothing of that size is allocated."
+  },
+  "module function|numpy.vectorize": {
+   "labels": [
+    "callback"
+   ]
+  },
+  "module function|numpy.vstack": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.where": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|numpy.zeros": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|numpy.zeros_like": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|pandas.DataFrame": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.DataFrame.from_records": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.DatetimeIndex": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.Grouper": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.MultiIndex.from_tuples": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.Series": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.Timestamp": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.concat": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.cut": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.date_range": {
+   "labels": [
+    "size"
+   ]
+  },
+  "module function|pandas.isna": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.melt": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.merge": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.merge_asof": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.notna": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|pandas.pivot_table": {
+   "labels": [
+    "callback",
+    "by-name"
+   ]
+  },
+  "module function|pandas.read_csv": {
+   "labels": [
+    "file",
+    "callback"
+   ]
+  },
+  "module function|pandas.to_datetime": {
+   "labels": [
+    "pure"
+   ],
+   "note": "arg is the data to convert."
+  },
+  "module function|pandas.to_numeric": {
+   "labels": [
+    "pure"
+   ],
+   "note": "arg is the data to convert."
+  },
+  "module function|re.findall": {
+   "labels": [
+    "regex"
+   ]
+  },
+  "module function|scipy.integrate.simps": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.integrate.simpson": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.interpolate.interp2d": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.spatial.distance.cdist": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.spatial.distance.pdist": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.spatial.distance.squareform": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.special.comb": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.stats.loguniform.rvs": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.stats.rankdata": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.stats.t.sf": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.stats.ttest_ind": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|scipy.stats.ttest_ind_from_stats": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.FacetGrid": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.boxplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.catplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.distplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.jointplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.lineplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.load_dataset": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.pairplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.regplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.relplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.scatterplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.set": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.set_style": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|seaborn.stripplot": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|sklearn.preprocessing.MinMaxScaler": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|sklearn.preprocessing.minmax_scale": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|sympy.Matrix": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|tensorflow.convert_to_tensor": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|textwrap.wrap": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module function|torch.Tensor": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module function|torch.from_numpy": {
+   "labels": [
+    "outside"
+   ]
+  },
+  "module value|ast.literal_eval": {
+   "labels": [
+    "code-string"
+   ],
+   "note": "Parses Python literals only and runs no code."
+  },
+  "module value|math.e": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|math.inf": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|math.pi": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|matplotlib.lines.lineMarkers": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|matplotlib.pyplot.cm.Blues": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|matplotlib.pyplot.rcParams": {
+   "labels": [
+    "global"
+   ]
+  },
+  "module value|numpy.NAN": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.e": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.exp": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|numpy.inf": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.int64": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.max": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|numpy.mean": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|numpy.min": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|numpy.nan": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.newaxis": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.pi": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|numpy.std": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|numpy.sum": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.DataFrame.sort_values": {
+   "labels": [
+    "callback"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.NA": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|pandas.NaT": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|pandas.Series": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.Series.cummax": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.Series.cumsum": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.Series.sum": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.Timestamp.min": {
+   "labels": [
+    "pure"
+   ]
+  },
+  "module value|pandas.isnull": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|pandas.value_counts": {
+   "labels": [
+    "pure"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|seaborn.pointplot": {
+   "labels": [
+    "outside"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  },
+  "module value|yaml.safe_load": {
+   "labels": [
+    "outside"
+   ],
+   "note": "A library function used as a value and passed to another operation. The sandbox does not hand out library functions as values."
+  }
+ }
+}

@@ -56,7 +56,7 @@ class OriginalInterfaceTest(unittest.TestCase):
     def test_ast_entry_point_does_not_bypass_policy(self):
         interpreter = Interpreter()
         with self.assertRaises(SecurityViolationError):
-            interpreter.eval_node(ast.parse("x = 1\nimport math"))
+            interpreter.eval_node(ast.parse("x = 1\nimport os"))
         self.assertEqual(interpreter.environment.variables, {})
         self.assertEqual(interpreter.events[-1]["decision"], "rejected")
         with self.assertRaises(UnsupportedOperationError):
@@ -195,6 +195,28 @@ class InterpreterTest(unittest.TestCase):
         result = run("value = 1\nvalue.append(2)")
         self.assertEqual(result["status"], "policy_rejected")
 
+    def test_additional_plain_data_methods(self):
+        self.assert_value(
+            "values = [3, 1, 2, 1]\n"
+            "count = values.count(1)\n"
+            "last = values.pop()\n"
+            "values.sort(reverse=True)\n"
+            "[values, count, last]",
+            [[3, 2, 1], 2, 1],
+        )
+        self.assert_value(
+            "values = set([3, 1, 3])\nvalues.add(2)\n"
+            "sorted(list(values))",
+            [1, 2, 3],
+        )
+        self.assert_value(
+            "d = dict([('a', 1), ('b', 2)])\n"
+            "[sorted(d.keys()), ' Ab1 '.strip().isalpha(), "
+            "'Ab'.isalpha(), '12'.isdigit(), 'A'.isupper(), "
+            "'a'.islower(), 'a,b'.replace(',', ' ')]",
+            [["a", "b"], False, True, True, True, True, "a b"],
+        )
+
     def test_comprehensions_are_bounded_and_do_not_leak_targets(self):
         self.assert_value(
             "[number * 2 for number in range(6) if number % 2 == 0]",
@@ -231,6 +253,268 @@ class InterpreterTest(unittest.TestCase):
         self.assert_value("list(enumerate('ab'))", [[0, "a"], [1, "b"]])
         self.assert_value("sorted([3, 1, 2])", [1, 2, 3])
 
+    def test_bounded_lambda_keywords_and_sequence_helpers(self):
+        self.assert_value(
+            "def combine(a, b=2):\n    return a + b\n"
+            "[combine(b=4, a=3), (lambda x, y=5: x+y)(2, y=6)]",
+            [7, 8],
+        )
+        self.assert_value(
+            "[tuple([1, 2]), all([1, True]), all([1, 0]), "
+            "list(filter(lambda x: x > 1, [1, 2, 3]))]",
+            [[1, 2], True, False, [2, 3]],
+        )
+        self.assert_value(
+            "sorted([3, 1, 2], key=lambda x: -x)", [3, 2, 1]
+        )
+        self.assert_value("sorted([3, 1, 2], reverse=True)", [3, 2, 1])
+        result = self.assert_value("print('a', 'b', sep=':', end='!')", None)
+        self.assertEqual(result["stdout"], "a:b!")
+        self.assert_value(
+            "[list(zip([1, 2], ['a', 'b'])), any([0, 2]), "
+            "dict(), list(), list(set()), ord('A'), round(2.345, 2), "
+            "float('1.5')]",
+            [[[1, "a"], [2, "b"]], True, {}, [], [], 65, 2.35, 1.5],
+        )
+        self.assert_value(
+            "total = 0\nfor _ in range(3):\n    total += 1\ntotal", 3
+        )
+
+    def test_keyword_argument_errors_remain_program_errors(self):
+        programs = (
+            "def f(a):\n    return a\nf(missing=1)",
+            "def f(a):\n    return a\nf(1, a=2)",
+            "def f(a, /):\n    return a\nf(a=1)",
+            "sorted([1], unknown=True)",
+            "[1].append(value=2)",
+        )
+        for code in programs:
+            with self.subTest(code=code):
+                self.assertEqual(run(code)["status"], "program_error")
+        self.assertEqual(run("print('x', **{})")["status"], "unsupported")
+        self.assertEqual(
+            run("def f(a):\n    return a\nf(_private=1)")["status"],
+            "policy_rejected",
+        )
+
+    def test_bare_except_catches_only_program_errors(self):
+        self.assert_value(
+            "result = 0\ntry:\n    result = {}['missing']\n"
+            "except:\n    result = 7\nresult",
+            7,
+        )
+        result = run(
+            "try:\n    [0] * 20\nexcept:\n    1",
+            limits=Limits(max_collection_items=10),
+        )
+        self.assertEqual(result["status"], "resource_limit")
+        result = run(
+            "try:\n    eval(\"__import__('os')\")\nexcept:\n    1"
+        )
+        self.assertEqual(result["status"], "policy_rejected")
+        self.assertEqual(
+            run("try:\n    1/0\nexcept ValueError:\n    pass")["status"],
+            "program_error",
+        )
+        self.assert_value(
+            "result = 0\ntry:\n    result = {}['missing']\n"
+            "except KeyError:\n    result = 9\nresult",
+            9,
+        )
+        # ``except Exception`` handles guest program errors only; it must not
+        # intercept an interpreter stop.
+        self.assert_value(
+            "result = 0\ntry:\n    1/0\nexcept Exception:\n    result = 5\n"
+            "result",
+            5,
+        )
+        result = run(
+            "try:\n    [0] * 20\nexcept Exception:\n    1",
+            limits=Limits(max_collection_items=10),
+        )
+        self.assertEqual(result["status"], "resource_limit")
+        result = run(
+            "try:\n    eval(\"__import__('os')\")\nexcept Exception:\n    1"
+        )
+        self.assertEqual(result["status"], "policy_rejected")
+        for name in ("BaseException", "SystemError", "KeyboardInterrupt"):
+            with self.subTest(name=name):
+                self.assertEqual(
+                    run(f"try:\n    1/0\nexcept {name}:\n    pass")["status"],
+                    "unsupported",
+                )
+
+    def test_assertions_are_program_checks_not_policy_decisions(self):
+        self.assert_value("assert 2 + 2 == 4\nTrue", True)
+        failed = run("assert False\nTrue")
+        self.assertEqual(failed["status"], "program_error")
+        self.assertIn("AssertionError", failed["error"])
+        self.assertEqual(
+            run("assert False, 'message'")["status"], "unsupported"
+        )
+
+    def test_eval_is_a_numeric_parser_not_python_evaluation(self):
+        self.assert_value("eval('2 ** 3 * 4 + 5')", 37)
+        result = run("eval(\"__import__('os').system('id')\")")
+        self.assertEqual(result["status"], "policy_rejected")
+        self.assertEqual(result["stdout"], "")
+
+    def test_reviewed_virtual_modules_expose_only_plain_computation(self):
+        self.assert_value(
+            "import math\nfrom math import floor\n"
+            "[math.ceil(1.2), floor(1.8), math.sqrt(9), "
+            "round(math.pi, 3), math.gcd(12, 18)]",
+            [2, 1, 3.0, 3.142, 6],
+        )
+        self.assert_value(
+            "import random\n"
+            "left = random.Random(42)\nright = random.Random(42)\n"
+            "[left.randint(1, 10), right.randint(1, 10), "
+            "left.choice('abc'), right.choice('abc')]",
+            [2, 2, "a", "a"],
+        )
+        self.assert_value(
+            "import copy\nimport string\nimport re\n"
+            "values = [1, [2]]\ncloned = copy.deepcopy(values)\n"
+            "cloned[1][0] = 3\n"
+            "[values, cloned, string.ascii_lowercase[:3], "
+            "re.split('[.?!]\\\\s*', 'Hi! I am. Fine?')]",
+            [[1, [2]], [1, [3]], "abc", ["Hi", "I am", "Fine", ""]],
+        )
+        for code in (
+            "import os",
+            "import math as _private",
+            "from math import *",
+            "import math\nmath.__dict__",
+            "import math\nmath.system('id')",
+            "import random\nrandom.Random(1).generator",
+            "import hashlib\nhashlib.md5('x'.encode()).hexadecimal",
+        ):
+            with self.subTest(code=code):
+                self.assertEqual(run(code)["status"], "policy_rejected")
+        self.assertEqual(run("import math\nmath")["status"], "policy_rejected")
+        self.assertEqual(run("'secret'.encode()")["status"], "policy_rejected")
+
+    def test_reviewed_collection_helpers_support_plain_shapes(self):
+        self.assert_value(
+            "from collections import Counter, defaultdict, ChainMap\n"
+            "counts = Counter([(1, 2), (1, 2), (3, 4)])\n"
+            "totals = defaultdict(int)\n"
+            "totals['x'] += 2\n"
+            "merged = dict(ChainMap({}, {'x': 1}, {'x': 9, 'y': 2}))\n"
+            "[counts == {(1, 2): 2, (3, 4): 1}, "
+            "dict(totals) == {'x': 2}, merged == {'x': 1, 'y': 2}]",
+            [True, True, True],
+        )
+        self.assert_value(
+            "from itertools import combinations_with_replacement\n"
+            "from heapq import merge\n"
+            "from operator import itemgetter\n"
+            "values = list(combinations_with_replacement('ab', 2))\n"
+            "[values, list(merge([1, 3], [2, 4])), "
+            "min([('a', 2), ('b', 1)], key=itemgetter(1))]",
+            [
+                [["a", "a"], ["a", "b"], ["b", "b"]],
+                [1, 2, 3, 4],
+                ["b", 1],
+            ],
+        )
+        self.assert_value(
+            "import heapq\n"
+            "queue = []\nheapq.heappush(queue, [3, 'c'])\n"
+            "heapq.heappush(queue, [1, 'a'])\n"
+            "[heapq.heappop(queue), heapq.nlargest(2, [2, 5, 3])]",
+            [[1, "a"], [5, 3]],
+        )
+        self.assert_value(
+            "list(map(lambda left, right: left - right, "
+            "[5, 7], [1, 2]))",
+            [4, 5],
+        )
+
+    def test_reviewed_regex_subset_is_linear_and_explicit(self):
+        self.assert_value(
+            "import re\n"
+            "match = re.search('ab{2,3}', 'xxabbbz')\n"
+            "found = list(re.finditer(r'\\w+ly', 'clearly! slowly.'))\n"
+            "[match.group(0), match.start(), match.end(), "
+            "[(item.start(), item.end(), item.group()) for item in found], "
+            "re.sub('[a-z]', '', 'PyThon'), "
+            "re.sub(r'\\s+', '', ' a  b ')]",
+            [
+                "abbb",
+                2,
+                6,
+                [[0, 7, "clearly"], [9, 15, "slowly"]],
+                "PT",
+                "ab",
+            ],
+        )
+        result = run("import re\nre.search('(a+)+$', 'a' * 100)")
+        self.assertEqual(result["status"], "unsupported")
+        self.assert_value(
+            "import re\n"
+            "match = re.match(r'(P\\w+)\\W(P\\w+)', 'Python PHP')\n"
+            "[re.search('ab+?', 'xxabba') is not None, match.groups()]",
+            [True, ["Python", "PHP"]],
+        )
+
+    def test_dictionary_comprehensions_and_safe_container_text(self):
+        self.assert_value(
+            "source = {'a': 1, 'b': None}\n"
+            "clean = {key: value for key, value in source.items() "
+            "if value is not None}\n"
+            "[clean, str([(2,), (3, 4)]), 'temp{0}'.format(7)]",
+            [{"a": 1}, "[(2,), (3, 4)]", "temp7"],
+        )
+        self.assert_value(
+            "sets = map(set, [[1, 2], [2, 3], [0, 2]])\n"
+            "sorted(set.intersection(*sets))",
+            [2],
+        )
+        self.assertEqual(run("[*[1, 2]]")["status"], "unsupported")
+
+    def test_reviewed_type_checks_and_infinity_sentinel(self):
+        self.assert_value(
+            "[isinstance((1,), tuple), isinstance({}, dict), "
+            "isinstance(1.5, (int, float)), max(float('-Inf'), 4)]",
+            [True, True, True, 4],
+        )
+        self.assertEqual(run("float('inf')")["status"], "policy_rejected")
+        self.assert_value(
+            "values = [1, [2, 3]]\n"
+            "[type(values) == type([]), "
+            "isinstance(values[1], type(values))]",
+            [True, True],
+        )
+        self.assertEqual(
+            run("type.__getattribute__(int, '__bases__')")["status"],
+            "policy_rejected",
+        )
+
+    def test_lazy_large_ranges_are_still_bounded_when_collected(self):
+        self.assert_value(
+            "import sys\n"
+            "for number in range(100, sys.maxsize):\n"
+            "    if str(number) == str(number)[::-1]:\n"
+            "        break\n"
+            "number",
+            101,
+        )
+        result = run("list(range(1000000000))")
+        self.assertEqual(result["status"], "resource_limit")
+        self.assertLessEqual(
+            result["steps"], Limits().max_collection_items + 10
+        )
+
+    def test_reviewed_complex_math_does_not_cross_result_boundary(self):
+        self.assert_value(
+            "import cmath\nlist(cmath.polar(4))",
+            [4.0, 0.0],
+        )
+        self.assertEqual(run("complex(1, 2)")["status"], "policy_rejected")
+        self.assert_value("if False:\n    exit()\n7", 7)
+
     def test_augmented_subscript_evaluates_index_once(self):
         self.assert_value(
             "calls = [0]\ndef index():\n    calls[0] += 1\n    return 0\n"
@@ -243,7 +527,6 @@ class InterpreterTest(unittest.TestCase):
             "print('before')\nimport os",
             "if False:\n    x = [].append",
             "x = 1\nx.real",
-            "eval('1')",
             "_operations_count = 0",
             "_print_outputs = 'fake'",
         ):
@@ -257,13 +540,13 @@ class InterpreterTest(unittest.TestCase):
     def test_unsupported_constructs_and_invalid_control_flow(self):
         for code in (
             "class Thing:\n    pass",
-            "lambda x: x",
-            "print('x', end='')",
             "return 1",
             "break",
             "for x in []:\n    pass\nelse:\n    break",
             "def f(*args):\n    return 1",
-            "f'{1}'",
+            "f'{1!a}'",
+            "x = 1\nf'{x:{x}}'",
+            "f'{1:99999}'",
         ):
             with self.subTest(code=code):
                 self.assertEqual(run(code)["status"], "unsupported", code)
@@ -397,13 +680,19 @@ class InterpreterTest(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual(run(code)["status"], "program_error")
 
-    def test_slice_assignment_rejected_before_execution(self):
-        for operation in ("x[1:2]=[9]", "x[1:2]+=[9]"):
-            with self.subTest(operation=operation):
-                result = run("print('before')\nx=[1,2,3]\n" + operation)
-                self.assertEqual(result["status"], "unsupported")
-                self.assertEqual(result["stdout"], "")
-                self.assertEqual(result["steps"], 0)
+    def test_slice_assignment_is_bounded(self):
+        self.assert_value("x=[3,2,1,4]\nx[::2]=[1,3]\nx", [1, 2, 3, 4])
+        result = run("x=[1,2,3]\nx[::2]=[9]")
+        self.assertEqual(result["status"], "program_error")
+        result = run("print('before')\nx=[1,2,3]\nx[1:2]+=[9]")
+        self.assertEqual(result["status"], "unsupported")
+        self.assertEqual(result["stdout"], "")
+        self.assertEqual(result["steps"], 0)
+        result = run(
+            "x=[1,2,3]\nx[1:2]=[4,5,6]",
+            limits=Limits(max_collection_items=4),
+        )
+        self.assertEqual(result["status"], "resource_limit")
 
     def test_slice_returns_a_shallow_copy(self):
         self.assert_value(

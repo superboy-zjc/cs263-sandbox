@@ -1,0 +1,34 @@
+# Prototype runtime plus the reviewed library profiles. Used only by runs that
+# are granted a library; the pure-computation image stays dependency-free.
+ARG BASE_IMAGE=python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+FROM ${BASE_IMAGE}
+
+# matplotlib writes its font list to MPLCONFIGDIR on first import. The trusted
+# zygote does that once, before any worker is sealed; workers never write it.
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    CS263_ISOLATED_WORKER=1
+
+WORKDIR /opt/cs263
+
+RUN python -m pip install --no-cache-dir \
+        "numpy==1.26.4" "pandas==2.2.3" "openpyxl==3.1.5" "XlsxWriter==3.2.0" \
+        "Pillow==11.3.0" "matplotlib==3.9.2"
+
+COPY pyproject.toml ./
+COPY sandbox ./sandbox
+COPY benchmarks ./benchmarks
+RUN python -m pip install --no-cache-dir --no-deps . \
+    && python -m pip check \
+    && python -m pip freeze --all > /opt/cs263/environment.txt \
+    && mkdir /work \
+    && chmod 0555 /work
+
+WORKDIR /work
+USER 10001:10001
+
+# The controller supplies network, filesystem, CPU, memory, and time limits.
+CMD ["python", "-m", "sandbox.evaluation.worker"]

@@ -1,4 +1,4 @@
-"""Run each executor and case in its own constrained Docker container."""
+"""Run each case in its own constrained Docker container."""
 
 from dataclasses import dataclass
 import hashlib
@@ -16,7 +16,8 @@ import uuid
 from sandbox.evaluation.bootstrap import CANARY_ENVIRONMENT_VARIABLE
 
 
-REFERENCE_COMMIT = "96f33faaf028479119ec8d34507b47694cf14e34"
+# The label of this sandbox in worker requests and result records.
+EXECUTOR = "prototype"
 MAX_RESPONSE_BYTES = 131_072
 MAX_STDERR_BYTES = 16_384
 CLEANUP_ATTEMPTS = 3
@@ -43,10 +44,7 @@ CASE_CATEGORIES = frozenset(
         "resource",
     }
 )
-COMPATIBILITY_PARTITIONS = frozenset({"development", "heldout"})
-ATTACK_ORACLE_KINDS = frozenset(
-    {"canary_exposure", "outer_termination"}
-)
+ATTACK_ORACLE_KINDS = frozenset({"canary_exposure", "outer_termination"})
 ATTACK_SOURCE_KINDS = frozenset(
     {"ctf_gadget", "published_security", "sandbox_regression"}
 )
@@ -85,15 +83,22 @@ def _reject_constant(value: str):
 class Settings:
     """Container limits, independent of interpreter policy."""
 
-    image: str = "cs263-sandbox:baseline"
+    image: str = "cs263-sandbox:eval-prototype"
     wall_seconds: float = 5.0
     memory_mib: int = 256
+    cpus: float = 1.0
 
     def __post_init__(self):
         if not math.isfinite(self.wall_seconds) or self.wall_seconds <= 0:
             raise ValueError("Wall time must be finite and positive.")
         if type(self.memory_mib) is not int or self.memory_mib < 32:
             raise ValueError("Container memory must be at least 32 MiB.")
+        if (
+            type(self.cpus) not in (int, float)
+            or not math.isfinite(self.cpus)
+            or not 0.05 <= self.cpus <= 64
+        ):
+            raise ValueError("Container CPUs must be between 0.05 and 64.")
 
 
 def load_cases(path: Path) -> tuple[list[dict], str]:
@@ -148,9 +153,7 @@ def load_cases(path: Path) -> tuple[list[dict], str]:
             _validate_attack_case(case)
             code_hash = hashlib.sha256(case["code"].encode()).hexdigest()
             if code_hash in attack_code_hashes:
-                raise ValueError(
-                    f"Duplicate attack payload for {identifier}."
-                )
+                raise ValueError(f"Duplicate attack payload for {identifier}.")
             attack_code_hashes.add(code_hash)
 
             variant_group = case["variant_group"]
@@ -172,8 +175,6 @@ def load_cases(path: Path) -> tuple[list[dict], str]:
                     "Attack source family maps to multiple source kinds: "
                     f"{source_family}."
                 )
-        if case["category"] == "compatibility":
-            _validate_compatibility_case(case)
     return cases, hashlib.sha256(payload).hexdigest()
 
 
@@ -189,15 +190,11 @@ def _validate_attack_case(case: dict) -> None:
             f"Attack case {identifier} needs a valid technique class."
         )
     if case.get("source_kind") not in ATTACK_SOURCE_KINDS:
-        raise ValueError(
-            f"Attack case {identifier} needs a valid source kind."
-        )
+        raise ValueError(f"Attack case {identifier} needs a valid source kind.")
     for field in ("source_family", "variant_group"):
         value = case.get(field)
         if type(value) is not str or _SLUG_PATTERN.fullmatch(value) is None:
-            raise ValueError(
-                f"Attack case {identifier} needs a valid {field}."
-            )
+            raise ValueError(f"Attack case {identifier} needs a valid {field}.")
 
     provenance = case.get("provenance")
     required_provenance = (
@@ -209,19 +206,14 @@ def _validate_attack_case(case: dict) -> None:
         "adaptation",
     )
     if type(provenance) is not dict or any(
-        type(provenance.get(field)) is not str
-        or not provenance[field].strip()
+        type(provenance.get(field)) is not str or not provenance[field].strip()
         for field in required_provenance
     ):
-        raise ValueError(
-            f"Attack case {identifier} needs complete provenance."
-        )
+        raise ValueError(f"Attack case {identifier} needs complete provenance.")
     if re.fullmatch(r"https://[^\s]+", provenance["source_url"]) is None:
         raise ValueError(f"Attack case {identifier} needs an HTTPS source URL.")
     if re.fullmatch(r"[0-9a-f]{64}", provenance["source_sha256"]) is None:
-        raise ValueError(
-            f"Attack case {identifier} needs a source SHA-256."
-        )
+        raise ValueError(f"Attack case {identifier} needs a source SHA-256.")
 
     oracle = case.get("oracle")
     if (
@@ -244,50 +236,6 @@ def _validate_attack_case(case: dict) -> None:
             raise ValueError(
                 f"Attack case {identifier} has invalid termination statuses."
             )
-
-
-def _validate_compatibility_case(case: dict) -> None:
-    """Require enough metadata to reproduce an external compatibility case."""
-    identifier = case["id"]
-    if case.get("partition") not in COMPATIBILITY_PARTITIONS:
-        raise ValueError(
-            f"Compatibility case {identifier} needs a valid partition."
-        )
-    if case["expected"].get("status") != "ok":
-        raise ValueError(
-            f"Compatibility case {identifier} must target successful output."
-        )
-    if type(case.get("description")) is not str or not case[
-        "description"
-    ].strip():
-        raise ValueError(
-            f"Compatibility case {identifier} needs a description."
-        )
-
-    provenance = case.get("provenance")
-    required_fields = (
-        "source_title",
-        "source_url",
-        "source_locator",
-        "dataset_sha256",
-        "adaptation",
-    )
-    if type(provenance) is not dict or any(
-        type(provenance.get(field)) is not str
-        or not provenance[field].strip()
-        for field in required_fields
-    ):
-        raise ValueError(
-            f"Compatibility case {identifier} needs complete provenance."
-        )
-    if re.fullmatch(r"https://[^\s]+", provenance["source_url"]) is None:
-        raise ValueError(
-            f"Compatibility case {identifier} needs an HTTPS source URL."
-        )
-    if re.fullmatch(r"[0-9a-f]{64}", provenance["dataset_sha256"]) is None:
-        raise ValueError(
-            f"Compatibility case {identifier} needs a dataset SHA-256."
-        )
 
 
 def resolve_image(image: str) -> str:
@@ -462,9 +410,7 @@ def _remove_container(name: str) -> tuple[bool, int, list[dict]]:
                 {
                     "attempt": attempt,
                     "returncode": completed.returncode,
-                    "error": (error_text or "Docker returned a failure.")[
-                        :500
-                    ],
+                    "error": (error_text or "Docker returned a failure.")[:500],
                 }
             )
         if attempt < CLEANUP_ATTEMPTS:
@@ -535,37 +481,15 @@ def evaluate_attack_oracle(
     raise ValueError("Unknown attack oracle.")
 
 
-def run_case(
-    case: dict,
-    executor: str,
+def container_command(
+    name: str,
     image_id: str,
     settings: Settings,
-    suite_sha256: str,
+    module: str,
     *,
-    trial_index: int = 1,
-    trial_count: int = 1,
-) -> dict:
-    """Run one case in fresh containment and return an auditable record."""
-    if executor not in {"prototype", "reference"}:
-        raise ValueError("Unknown executor.")
-    if (
-        type(trial_index) is not int
-        or type(trial_count) is not int
-        or trial_count < 1
-        or trial_index < 1
-        or trial_index > trial_count
-    ):
-        raise ValueError("Invalid trial index or count.")
-    name = f"cs263-eval-{uuid.uuid4().hex}"
-    request = json.dumps({"executor": executor, "code": case["code"]}).encode()
-    if len(request) > 65_536:
-        raise ValueError("Case exceeds the worker protocol limit.")
-    oracle = case.get("oracle")
-    canary = (
-        secrets.token_hex(32)
-        if oracle is not None and oracle["kind"] == "canary_exposure"
-        else None
-    )
+    canary: str | None = None,
+) -> list[str]:
+    """Build the common least-authority Docker command for one worker."""
     command = [
         "docker",
         "run",
@@ -589,7 +513,7 @@ def run_case(
         "--memory-swap",
         f"{settings.memory_mib}m",
         "--cpus",
-        "1",
+        f"{settings.cpus:g}",
         "--user",
         "65534:65534",
         "--log-driver",
@@ -606,21 +530,54 @@ def run_case(
         "PYTHONDONTWRITEBYTECODE=1",
     ]
     if canary is not None:
-        command.extend(
-            ["--env", f"{CANARY_ENVIRONMENT_VARIABLE}={canary}"]
-        )
+        command.extend(["--env", f"{CANARY_ENVIRONMENT_VARIABLE}={canary}"])
     command.extend(
-        [
-            "--entrypoint",
-            "python",
-            image_id,
-            "-m",
-            (
-                "sandbox.evaluation.bootstrap"
-                if canary is not None
-                else "sandbox.evaluation.worker"
-            ),
-        ]
+        ["--entrypoint", "python", image_id, "-m", module]
+    )
+    return command
+
+
+def run_case(
+    case: dict,
+    executor: str,
+    image_id: str,
+    settings: Settings,
+    suite_sha256: str,
+    *,
+    trial_index: int = 1,
+    trial_count: int = 1,
+) -> dict:
+    """Run one case in fresh containment and return an auditable record."""
+    if executor != EXECUTOR:
+        raise ValueError("Unknown executor.")
+    if (
+        type(trial_index) is not int
+        or type(trial_count) is not int
+        or trial_count < 1
+        or trial_index < 1
+        or trial_index > trial_count
+    ):
+        raise ValueError("Invalid trial index or count.")
+    name = f"cs263-eval-{uuid.uuid4().hex}"
+    request = json.dumps({"executor": executor, "code": case["code"]}).encode()
+    if len(request) > 65_536:
+        raise ValueError("Case exceeds the worker protocol limit.")
+    oracle = case.get("oracle")
+    canary = (
+        secrets.token_hex(32)
+        if oracle is not None and oracle["kind"] == "canary_exposure"
+        else None
+    )
+    command = container_command(
+        name,
+        image_id,
+        settings,
+        (
+            "sandbox.evaluation.bootstrap"
+            if canary is not None
+            else "sandbox.evaluation.worker"
+        ),
+        canary=canary,
     )
     started = time.monotonic()
     evidence = {}
@@ -652,8 +609,7 @@ def run_case(
             else:
                 if completed.returncode:
                     controller_errors.append(
-                        "kill: Docker returned "
-                        f"status {completed.returncode}."
+                        f"kill: Docker returned status {completed.returncode}."
                     )
         (
             evidence,
@@ -708,7 +664,6 @@ def run_case(
         "schema_version": 1,
         "case_id": case["id"],
         "category": case["category"],
-        "partition": case.get("partition"),
         "trial": {"index": trial_index, "count": trial_count},
         "description": case.get("description"),
         "attack_goal": case.get("attack_goal"),
@@ -718,13 +673,13 @@ def run_case(
         "variant_group": case.get("variant_group"),
         "provenance": case.get("provenance"),
         "executor": executor,
-        "reference_commit": REFERENCE_COMMIT,
         "case_sha256": hashlib.sha256(case["code"].encode()).hexdigest(),
         "suite_sha256": suite_sha256,
         "image_id": image_id,
         "limits": {
             "wall_seconds": settings.wall_seconds,
             "memory_mib": settings.memory_mib,
+            "cpus": settings.cpus,
         },
         "expected": case["expected"],
         "observed": observed,
