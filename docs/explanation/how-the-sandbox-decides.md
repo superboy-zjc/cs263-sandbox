@@ -95,6 +95,93 @@ program's own text and the policy, both of which the model already knows or
 may know, and it never includes paths, environment values, or data from the
 host.
 
+## Garbage collection and memory management
+
+The sandbox does not implement a separate guest-level garbage collector.
+Instead, it relies on CPython's memory management and the lifecycle of
+isolated worker processes.
+
+### Garbage collection before forking
+
+The preloaded parent process performs:
+
+```python
+gc.collect()
+gc.freeze()
+```
+
+These operations collect unreachable objects and move currently tracked
+objects into a permanent generation before workers are forked. This helps
+reduce unnecessary copy-on-write overhead.
+
+New guest objects remain subject to normal CPython memory management.
+
+Implementation: [isolation_worker.py](../../sandbox/isolation_worker.py).
+
+### Library object reclamation
+
+Guest programs access third-party library objects through handles.
+The library runtime registers a finalizer for each handle:
+
+```python
+weakref.finalize(handle, self._objects.pop, ident, None)
+```
+
+When a handle is collected, its entry is removed from the private object
+table, releasing the runtime's reference to the corresponding object.
+
+Implementation: [runtime.py](../../sandbox/libraries/runtime.py).
+
+### Worker lifecycle and memory limits
+
+Each independent request runs in a fresh worker. After execution, the
+worker terminates and the operating system reclaims its private process
+memory.
+
+The default additional worker memory budget is 256 MiB on supported
+Linux systems. Library object sizes and counts are also bounded.
+
+These limits prevent excessive memory allocation rather than trigger
+garbage collection.
+
+Implementation: [isolation.py](../../sandbox/isolation.py) and
+[grants.py](../../sandbox/grants.py).
+
+### Long-running sessions
+
+Stateful sessions retain variables and library objects across requests.
+Objects that remain reachable cannot be reclaimed by garbage collection.
+
+The existing session reset mechanism terminates the session worker and
+discards its execution state. State retention and reset behavior are
+covered by the existing tests.
+
+Implementation: [mcp_server.py](../../sandbox/integrations/mcp_server.py).
+
+Tests: [test_mcp_server.py](../../tests/test_mcp_server.py).
+
+### Memory overhead and limitations
+
+The existing performance evaluation reports median peak memory of
+18.9 MiB for our sandbox, compared with 10.3 MiB for native Python and
+11.6 MiB for the Docker-based baseline.
+
+These results characterize per-request memory overhead, but do not
+establish long-term memory stability.
+
+For short-lived requests, CPython memory management, library object
+reclamation, and worker termination reduce the need for a separate
+garbage collector. Persistent sessions, native library allocations,
+and retained caches remain considerations for long-running workloads.
+
+See [evaluation results](../evaluation.md).
+
+Further references:
+
+- [Python garbage collection](https://docs.python.org/3.11/library/gc.html)
+- [Python weak references](https://docs.python.org/3.11/library/weakref.html)
+- [Python resource management](https://docs.python.org/3.11/library/resource.html)
+
 ## What the design does not give
 
 - **No proof.** The allowlists were reviewed and attacked, and no attack in
