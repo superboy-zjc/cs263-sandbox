@@ -196,4 +196,4 @@ framework.
   [execution policy](docs/policy.md).
 - Explanation: [how the sandbox
   decides](docs/explanation/how-the-sandbox-decides.md),
-  [storyline](docs/storyline.md), [financial QA](docs/financial-report-qa.md).
+  [storyline](docs/storyline.md), [financial QA](docs/financial-report-qa.md), [Threat model](docs/threat-model.md).
