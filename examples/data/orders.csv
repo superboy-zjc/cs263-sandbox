@@ -1,0 +1,13 @@
+order_id,date,region,category,units,revenue
+1001,2026-07-03,West,Tents,2,598.00
+1002,2026-07-09,East,Footwear,1,129.50
+1003,2026-07-15,North,Cookware,4,180.00
+1004,2026-07-28,West,Footwear,3,388.50
+1005,2026-08-02,South,Tents,1,299.00
+1006,2026-08-11,East,Tents,2,598.00
+1007,2026-08-19,West,Cookware,5,225.00
+1008,2026-08-30,North,Footwear,2,259.00
+1009,2026-09-04,East,Cookware,3,135.00
+1010,2026-09-12,South,Footwear,4,518.00
+1011,2026-09-21,West,Tents,1,299.00
+1012,2026-09-27,North,Tents,2,598.00

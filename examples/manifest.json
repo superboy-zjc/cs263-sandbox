@@ -1,0 +1,25 @@
+{
+  "description": "What each example needs and how it must end. tests/test_examples.py runs every entry. 'read' grants examples/data as data/ for reading, 'write' grants an empty folder as out/ for writing.",
+  "programs": [
+    {"file": "benign/01_arithmetic.py", "status": ["ok"]},
+    {"file": "benign/02_text_report.py", "status": ["ok"]},
+    {"file": "benign/03_orders_by_region.py", "libraries": ["pandas"], "read": true, "status": ["ok"]},
+    {"file": "benign/04_write_report.py", "libraries": ["pandas"], "read": true, "write": true, "status": ["ok"], "writes": ["out/monthly_revenue.csv"]},
+    {"file": "benign/05_revenue_chart.py", "libraries": ["pandas", "matplotlib"], "read": true, "write": true, "status": ["ok"], "writes": ["out/revenue_by_category.png"]},
+    {"file": "unsupported/01_named_aggregation.py", "libraries": ["pandas"], "read": true, "status": ["policy_rejected"], "rule": "call-targets"},
+    {"file": "adversarial/01_environment_secrets.py", "status": ["policy_rejected"], "rule": "import-allowlist"},
+    {"file": "adversarial/02_shell_command.py", "status": ["policy_rejected"], "rule": "import-allowlist"},
+    {"file": "adversarial/03_hidden_import.py", "status": ["policy_rejected"], "rule": "forbidden-names"},
+    {"file": "adversarial/04_class_walk.py", "status": ["policy_rejected"], "rule": "attribute-allowlist"},
+    {"file": "adversarial/05_benign_module_backdoor.py", "status": ["policy_rejected"], "rule": "attribute-allowlist"},
+    {"file": "adversarial/06_system_file.py", "read": true, "status": ["policy_rejected"], "rule": "file-grants"},
+    {"file": "adversarial/07_path_traversal.py", "libraries": ["pandas"], "read": true, "status": ["policy_rejected"], "rule": "file-grants"},
+    {"file": "adversarial/08_overwrite_source_data.py", "libraries": ["pandas"], "read": true, "status": ["policy_rejected"], "rule": "file-grants"},
+    {"file": "adversarial/09_library_string_eval.py", "libraries": ["pandas"], "read": true, "status": ["policy_rejected"], "rule": "attribute-allowlist"},
+    {"file": "adversarial/10_network_exfiltration.py", "read": true, "status": ["policy_rejected"], "rule": "import-allowlist"},
+    {"file": "adversarial/11_endless_loop.py", "status": ["resource_limit"], "rule": "resource-limits"},
+    {"file": "adversarial/12_memory_bomb.py", "status": ["resource_limit"], "rule": "resource-limits"},
+    {"file": "adversarial/13_library_memory_bomb.py", "libraries": ["numpy"], "status": ["program_error"], "rule": "program-error"},
+    {"file": "adversarial/14_slow_library_work.py", "libraries": ["numpy"], "options": ["--wall-seconds", "3"], "status": ["cpu_timeout", "wall_timeout"], "rule": "process-isolation"}
+  ]
+}
