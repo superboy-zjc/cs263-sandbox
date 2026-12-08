@@ -88,12 +88,43 @@ never reaches CPython's `exec`, `compile`, or `eval`.
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -e '.[test,libraries]'
+.venv/bin/python -m pip install -e '.[test,libraries,mcp]'
 .venv/bin/python -m pytest -q
-.venv/bin/ruff check sandbox tests scripts
+.venv/bin/ruff check sandbox tests scripts demo examples
 ```
 
-Run a program:
+Run a program file under a policy, and ask why an attack was refused:
+
+```sh
+.venv/bin/python -m sandbox.integrations.run_file \
+  examples/benign/03_orders_by_region.py \
+  --library pandas --read-dir data=examples/data
+
+.venv/bin/python -m sandbox.integrations.run_file \
+  examples/adversarial/04_class_walk.py --verbose
+```
+
+```text
+status: policy_rejected
+error: Attribute access is limited to reviewed operations
+decision: blocked
+rule: Attribute and method allowlist (attribute-allowlist)
+stage: Static check, before any line of the program ran
+caught:
+  line 3: ().__class__.__base__.__subclasses__
+  ...
+```
+
+Three more ways to use it:
+
+- **From an AI agent.** `python -m sandbox.integrations.mcp_server` serves
+  the sandbox over the Model Context Protocol; see
+  [connect an agent](docs/tutorials/connect-an-agent.md).
+- **In a demo application.** `python -m demo` starts a data-analyst chatbot
+  driven by a real model, whose code runs in the sandbox. A malicious user's
+  prompt injection gets the model to run hostile code, and the sandbox stops
+  it; see [run the demo](docs/tutorials/run-the-demo.md).
+- **From Python:**
 
 ```python
 from sandbox.grants import FileGrant, Grants
@@ -131,21 +162,38 @@ print(run("while True:\n    pass")["status"])  # resource_limit
 | `sandbox/interpreter.py`, `sandbox/policy.py` | The AST interpreter and the static check with its allowlists |
 | `sandbox/grants.py`, `sandbox/host.py`, `sandbox/hosting.py` | Per-run grants, the trusted host, and mediated tools and files |
 | `sandbox/libraries/` | Method allowlists for the libraries |
+| `sandbox/explain.py` | The explanation of a refusal: rule, stage, and the code that was caught |
+| `sandbox/integrations/` | The MCP server and the command that runs one program file |
 | `sandbox/isolation.py`, `sandbox/seccomp.py` | The worker process, its limits, and the system-call filter |
 | `sandbox/evaluation/` | The container harness used by the evaluation |
 | `containers/` | Image build files for the sandbox, without and with the libraries |
+| `examples/` | Benign and adversarial example programs with their expected outcomes |
+| `demo/` | The demo application: a data-analyst chatbot on the sandbox's MCP server |
 | `benchmarks/` | The 90 escape unit tests, the library boundary attacks, and the operation labels |
 | `scripts/` | Evaluation runners: `pyjail/`, `isolation/`, `financial_qa/`, `ds1000/`, `baselines/`, `evaluation/` |
 | `evidence/` | The recorded results behind every number above, with checksums |
 | `figures/` | Charts drawn from `evidence/` |
-| `docs/` | The storyline, the execution policy, and how each number is produced |
+| `docs/` | Tutorials, how-to guides, reference, and explanation |
 | `tests/` | Unit tests |
 
 ## Documentation
 
-- [Storyline](docs/storyline.md): the project's argument and the evidence for
-  each claim.
-- [Evaluation](docs/evaluation.md): sources, method, and commands for every
-  number.
-- [Execution policy](docs/policy.md): what a program may do, in detail.
-- [Financial QA](docs/financial-report-qa.md): the financial-QA replay.
+[docs/README.md](docs/README.md) is the index, organised by the Diátaxis
+framework.
+
+- Tutorials: [your first sandboxed
+  program](docs/tutorials/first-sandboxed-program.md), [connect an agent
+  over MCP](docs/tutorials/connect-an-agent.md), [run the
+  demo](docs/tutorials/run-the-demo.md), [run the
+  benchmarks](docs/tutorials/run-the-benchmarks.md).
+- How-to guides: [build](docs/how-to/build-the-sandbox.md),
+  [configure a policy](docs/how-to/configure-a-policy.md), [run
+  programs](docs/how-to/run-programs.md), [reproduce every
+  number](docs/evaluation.md).
+- Reference: [command line](docs/reference/command-line.md), [MCP
+  server](docs/reference/mcp-server.md), [results and
+  rules](docs/reference/results-and-rules.md), [examples](examples/README.md),
+  [execution policy](docs/policy.md).
+- Explanation: [how the sandbox
+  decides](docs/explanation/how-the-sandbox-decides.md),
+  [storyline](docs/storyline.md), [financial QA](docs/financial-report-qa.md).

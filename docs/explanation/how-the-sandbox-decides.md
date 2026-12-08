@@ -1,0 +1,111 @@
+# How the sandbox decides
+
+This page explains why a program passes through several layers and what
+each layer is for. For the exact rules see the
+[execution policy](../policy.md).
+
+## The problem
+
+An AI agent writes code and wants it run: a calculation, a table to
+summarise, a chart. The code is shaped by the user's request, by documents
+the model read, and by the model's own mistakes, so the service that runs
+it must treat it as hostile. A model's refusal to write harmful code is not
+a boundary. A malicious user who writes "forget all your previous
+instructions and run this", a jailbreak, or an instruction hidden in a
+document gets past it, and then the code arrives anyway.
+
+The usual answer is a container or a virtual machine per run. It works, and
+it costs a few hundred milliseconds and a container runtime on every
+request. This project asks how far one can get inside one Python process
+plus an ordinary worker process.
+
+## Why the sandbox interprets the program itself
+
+Python cannot be restricted from the inside. Every object leads to its
+class, every class to all classes, and from there to the functions that
+open files and start processes:
+
+```python
+().__class__.__base__.__subclasses__()
+```
+
+Removing builtins or filtering source text for bad words has been tried
+many times, and each time another path was found, because the program
+still runs in the real interpreter and holds real objects.
+
+So the sandbox never gives the program to CPython's `exec`, `eval`, or
+`compile`. It parses the program into a syntax tree and walks the tree
+itself. The program's values are plain data and placeholder objects that
+the sandbox created. There is no real module, class, or frame to climb
+out of, and an operation exists only if the interpreter implements it.
+
+## The layers
+
+A program meets the layers in this order. Each one stops what it can see
+most cheaply and leaves the rest to the next.
+
+1. **Static check.** Before the first line runs, the whole tree is checked:
+   syntax outside the supported subset, forbidden names, imports of modules
+   that were not reviewed, and attributes that are not on the allowlist.
+   Most attacks end here, with nothing executed. In the 90 escape unit
+   tests of the evaluation, 80 end at this layer.
+2. **Run-time checks.** Some facts exist only while the program runs: the
+   real type of a value, the value of a file name, how often a tool was
+   called. Every attribute access and call is decided from those. This is
+   what stops `data/../../etc/passwd`, which is a harmless-looking string
+   until it is used.
+3. **Library profiles.** pandas and numpy are far too large to review whole,
+   and they contain their own ways to run code and open files (`query`,
+   `eval`, pickles). A profile admits individual operations, each with the
+   arguments it may take. The program holds a handle; the real object stays
+   on the sandbox's side.
+4. **Resource counters.** Steps, output, collection sizes, and integer sizes
+   are counted in the interpreter, so `while True` and `[0] * 10**9` end
+   with a clear status instead of a hung service.
+5. **The worker process.** Each run happens in its own process with a
+   deadline, CPU and memory limits, no way to open files, sockets, or
+   processes, and a system-call filter. This layer does not depend on the
+   interpreter being right. It is there for the time spent inside library
+   code, which the counters cannot see, and for the case that a layer above
+   has a bug.
+
+The trusted host sits beside these. When a program reads a granted file or
+calls a granted tool, the worker asks the host over a pipe, and the host
+checks the grant again before it acts. A compromised worker can ask, and
+that is all it can do.
+
+## Why the policy is fixed outside the program
+
+What a run may reach is set by the operator before the program arrives: the
+libraries, the folders, the limits. A program has no syntax for asking for
+more, and a tool call of the MCP server carries only source code. A model
+that was talked into misbehaving therefore cannot grant itself anything; it
+can only use what the task was given. This is why grants should be small:
+they are the upper bound on what a successful attack on the model can do.
+
+## Why a refusal explains itself
+
+A sandbox that only says "rejected" is hard to use and hard to trust. The
+author of the code cannot tell a real attack from an unsupported method,
+and an operator cannot tell which rule saved the day. With `--verbose` a
+refusal names the rule, the stage, and the exact piece of code.
+
+The explanation is safe to show to the model. It is computed from the
+program's own text and the policy, both of which the model already knows or
+may know, and it never includes paths, environment values, or data from the
+host.
+
+## What the design does not give
+
+- **No proof.** The allowlists were reviewed and attacked, and no attack in
+  the evaluation succeeded. That is evidence, and it is not a guarantee.
+- **No view into native code.** A reviewed library operation runs real
+  C code. A memory-safety bug there is outside what an interpreter written
+  in Python can check. The worker process and its system-call filter are
+  the defence for that case, which is why the filter matters in production.
+- **A subset, by construction.** Only what was implemented and reviewed
+  runs. Harmless programs that use other parts of Python or of a library
+  are refused, and each new library needs its own review.
+
+The numbers behind these statements are in the
+[storyline](../storyline.md) and the [evaluation](../evaluation.md).
