@@ -61,6 +61,12 @@ interpretation, and LLM-assisted generation of third-party API allowlists.
   sandbox.
 - Scalability is limited, as every module needs to be audited and whitelisted.
 - Security cannot be formally proven or fully guaranteed.
+- Memory management relies on CPython garbage collection, library object
+  reclamation, and worker termination. Long-running sessions may retain
+  objects across requests, and their long-term memory behavior has not
+  been systematically evaluated. See [garbage collection and memory
+  management](explanation/how-the-sandbox-decides.md#garbage-collection-and-memory-management).
+
 
 ## How the design answers the four challenges
 
