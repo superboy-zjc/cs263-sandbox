@@ -73,6 +73,7 @@ total = reduce(lambda a, b: a + b, values)
 [\ufb01eld, total, counts['a'], digest, match.group(), message]
 """
 _EXIT_INTERNAL_ERROR = 70
+_MAX_DETAIL_CHARS = 200
 # Text codecs are imported lazily by CPython. Loading the reviewed ones here
 # keeps a worker from needing to open a file after the filter is installed.
 _PRELOADED_CODECS = (
@@ -213,12 +214,14 @@ def _spawn(command: dict[str, Any], control_fd: int, frame_limit: int) -> None:
             _serve(command, frame_limit)
             code = 0
         except BaseException as error:  # Report, then leave without cleanup.
+            report = {"type": "worker_error", "error": type(error).__name__}
+            if isinstance(error, IsolationError):
+                # Raised by the trusted set-up with a fixed message, such as
+                # a required system-call filter that the host lacks. Other
+                # errors may carry text of the program and stay unnamed.
+                report["detail"] = str(error)[:_MAX_DETAIL_CHARS]
             try:
-                write_frame(
-                    RESPONSE_FD,
-                    {"type": "worker_error", "error": type(error).__name__},
-                    frame_limit,
-                )
+                write_frame(RESPONSE_FD, report, frame_limit)
             except BaseException:
                 pass
         finally:

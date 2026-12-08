@@ -20,6 +20,8 @@ libraries = [
     "Pillow>=10.1",
     "matplotlib>=3.9,<3.11",
 ]
+# Needed only by the Model Context Protocol server (the trusted side).
+mcp = ["mcp>=1.2"]
 
 [project.scripts]
 cs263-sandbox = "sandbox.evaluation.cli:main"
@@ -29,6 +31,10 @@ where = ["."]
 include = ["sandbox*"]
 exclude = ["tests*"]
 namespaces = false
+
+[tool.pytest.ini_options]
+# The demo has its own requirements; run its tests with "pytest demo/tests".
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 80

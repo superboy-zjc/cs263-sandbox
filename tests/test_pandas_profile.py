@@ -1,6 +1,8 @@
 """Tests for the reviewed pandas profile; skipped when pandas is absent."""
 
 import io
+import subprocess
+import sys
 import unittest
 
 from sandbox.grants import FileGrant, Grants
@@ -20,6 +22,45 @@ CSV = (
 )
 BOOK = "import pandas as pd\npd.read_excel('data/book.xlsx')['a'].sum()"
 PRE = "import pandas as pd\ndf = pd.read_csv('data/sales.csv')\n"
+
+
+# Runs in a fresh interpreter: the modules a warm worker holds must already
+# cover these operations, because a sealed worker cannot open another file.
+_LAZY_IMPORT_PROBE = """
+import sys
+from sandbox.libraries import load_profile
+
+load_profile("pandas").warm_up()
+import pandas as pd
+
+before = set(sys.modules)
+frame = pd.DataFrame(
+    {"k": ["a", "b", "a"], "c": ["x", "y", "y"], "v": [1.0, 2.0, 3.0]}
+)
+wide = frame.pivot_table(index="k", columns="c", values="v", aggfunc="sum")
+wide.unstack()
+wide.stack()
+frame.pivot(index="v", columns="c", values="k")
+frame.melt(id_vars="k", value_vars=["v"])
+pd.crosstab(frame["k"], frame["c"])
+frame.to_dict("records")
+frame.groupby(["k", "c"]).agg({"v": ["sum", "mean"]}).reset_index()
+print(sorted(set(sys.modules) - before))
+"""
+
+
+@unittest.skipIf(pandas is None, "pandas is not installed")
+class PandasWarmUpTest(unittest.TestCase):
+    def test_reviewed_reshaping_needs_no_import_after_warm_up(self):
+        completed = subprocess.run(
+            [sys.executable, "-c", _LAZY_IMPORT_PROBE],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr[-500:])
+        self.assertEqual(completed.stdout.strip(), "[]")
 
 
 @unittest.skipIf(pandas is None, "pandas is not installed")

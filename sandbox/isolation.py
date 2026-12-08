@@ -571,8 +571,13 @@ class IsolatedRunner:
         kind, ready = self._wait_any(started + _ZYGOTE_START_SECONDS)
         if kind != "data" or ready.get("type") != "ready":
             self.close()
-            detail = ready.get("error", "") if ready else ""
-            raise IsolationError(f"The isolated worker did not start {detail}")
+            detail = ""
+            if ready:
+                detail = ready.get("detail") or ready.get("error", "")
+            raise IsolationError(
+                "The isolated worker did not start"
+                + (f": {detail}" if detail else "")
+            )
         ready["spawn_ms"] = round((time.monotonic() - started) * 1000, 3)
         return IsolatedSession(
             self, host if host is not None else Host(), ready, keep_state

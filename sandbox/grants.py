@@ -65,8 +65,11 @@ def normalize_file_name(name: Any) -> str:
 
     Logical names are relative POSIX-style names. They are never passed to the
     operating system by the guest side; the host maps a granted name to bytes.
-    Absolute paths, parent references, and control characters are refused so a
-    guest string can only ever select one of the explicitly granted names.
+    The name is normalised, so ``data/../hr/x`` means ``hr/x`` and is then
+    subject to the grants like any other name. Absolute paths, names that
+    climb above the root of the logical names, and control characters are
+    refused so a guest string can only ever select one of the explicitly
+    granted names.
     """
     if type(name) is not str or not name or len(name) > MAX_NAME_CHARS:
         raise GrantViolation("File name must be a short non-empty string")

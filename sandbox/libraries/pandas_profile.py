@@ -787,6 +787,15 @@ class PandasProfile(Profile):
         frame.groupby("key").agg({"value": ["sum", "mean"]})
         frame.merge(frame, on="key")
         frame.pivot_table(index="key", values="value", aggfunc="sum")
+        # Reshaping and dictionary export live in modules that pandas
+        # imports on first use; a sealed worker can no longer open them.
+        counted = frame.assign(count=1)
+        wide = counted.pivot_table(
+            index="key", columns="value", values="count", aggfunc="sum"
+        )
+        wide.unstack()
+        counted.pivot(columns="key", values="count")
+        frame.to_dict("records")
         frame["key"].str.contains("a", regex=False)
         frame["when"].dt.strftime("%Y-%m-%d")
         frame["value"].rolling(2).mean()

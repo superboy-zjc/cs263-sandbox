@@ -357,6 +357,9 @@ class Interpreter:
         event = {
             "line": getattr(node, "lineno", None),
             "column": getattr(node, "col_offset", None),
+            # The end of the node lets a report quote the exact expression.
+            "end_line": getattr(node, "end_lineno", None),
+            "end_column": getattr(node, "end_col_offset", None),
             "operation": operation,
             "decision": decision,
             "reason": reason,
@@ -1065,11 +1068,12 @@ class Interpreter:
                 set(names),
             )
         if isinstance(node, ast.BinOp):
-            return self.binary(
-                node.op,
-                self.evaluate(node.left, scope),
-                self.evaluate(node.right, scope),
-            )
+            left = self.evaluate(node.left, scope)
+            right = self.evaluate(node.right, scope)
+            # A refusal of the operation is reported at the whole
+            # expression, not at the operand that was evaluated last.
+            self.current_node = node
+            return self.binary(node.op, left, right)
         if isinstance(node, ast.UnaryOp):
             value = self.evaluate(node.operand, scope)
             if isinstance(node.op, ast.Not):
@@ -1101,6 +1105,7 @@ class Interpreter:
             left = self.evaluate(node.left, scope)
             for op, child in zip(node.ops, node.comparators):
                 right = self.evaluate(child, scope)
+                self.current_node = node
                 if type(left) is Handle or type(right) is Handle:
                     if len(node.ops) != 1:
                         raise TypeError(
@@ -1272,9 +1277,9 @@ class Interpreter:
             # Evaluate a subscript target exactly once, before the RHS.
             if isinstance(node.target, ast.Name):
                 old = self.lookup(node.target.id, scope)
-                value = self.binary(
-                    node.op, old, self.evaluate(node.value, scope)
-                )
+                operand = self.evaluate(node.value, scope)
+                self.current_node = node
+                value = self.binary(node.op, old, operand)
                 if type(old) is list and isinstance(
                     node.op, (ast.Add, ast.Mult)
                 ):
@@ -1313,9 +1318,9 @@ class Interpreter:
                     if type(container) is _DefaultDict
                     else container[index]
                 )
-                value = self.binary(
-                    node.op, old, self.evaluate(node.value, scope)
-                )
+                operand = self.evaluate(node.value, scope)
+                self.current_node = node
+                value = self.binary(node.op, old, operand)
                 if type(old) is list and isinstance(
                     node.op, (ast.Add, ast.Mult)
                 ):
