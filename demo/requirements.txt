@@ -1,0 +1,14 @@
+# The demo web application. The sandbox itself needs none of these.
+fastapi==0.165.2
+uvicorn==0.55.0
+mcp==2.3.0
+anthropic==2.17.0
+openai==3.65.0
+
+# Library profiles granted to sandboxed code by the default policy.
+numpy==1.26.4
+pandas==2.2.3
+matplotlib==3.9.2
+openpyxl==3.1.5
+XlsxWriter==3.2.0
+Pillow==11.3.0

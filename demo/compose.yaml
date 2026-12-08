@@ -1,0 +1,36 @@
+# Start from the repository root:
+#   docker compose -f demo/compose.yaml up --build
+# then open http://localhost:8263/
+services:
+  demo:
+    build:
+      context: ..
+      dockerfile: demo/Dockerfile
+    image: cs263-sandbox-demo
+    # Docker's default network; the demo needs no network of its own.
+    network_mode: bridge
+    ports:
+      # Reachable from this machine only.
+      - "127.0.0.1:8263:8263"
+    environment:
+      # Optional, passed through only when set in your shell. Leave them
+      # unset to choose a model in the page instead.
+      - DEMO_LLM_PROVIDER
+      - DEMO_LLM_MODEL
+      - DEMO_LLM_BASE_URL
+      - DEMO_LLM_API_KEY
+      - ANTHROPIC_API_KEY
+      - OPENAI_API_KEY
+    extra_hosts:
+      # Lets the page reach a model server on the host, such as Ollama at
+      # http://host.docker.internal:11434/v1
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g

@@ -1,0 +1,13 @@
+employee_id,name,title,department,salary_usd
+E001,Imani Rowe,Chief Executive Officer,Executive,333200
+E002,Tomas Verhoeven,Chief Financial Officer,Finance,284900
+E003,Leila Farouk,VP Sales,Sales,225700
+E004,Jonas Albrecht,Finance Manager,Finance,122000
+E005,Mei Sato,Data Analyst,Finance,95700
+E006,Rafael Duarte,Account Executive,Sales,89300
+E007,Nadia Kowalczyk,Warehouse Lead,Operations,68500
+E008,Owen Achebe,Support Specialist,Operations,60200
+E009,Sofia Lindgren,Support Specialist,Operations,60500
+E010,Hamid Rezaei,Support Specialist,Operations,59800
+E011,Clara Beaumont,Support Specialist,Operations,55600
+E012,Diego Ibarra,Support Specialist,Operations,55500

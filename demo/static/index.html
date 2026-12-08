@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian Analyst · sandbox demo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <div class="brand-name">Meridian Analyst</div>
+        <div class="brand-sub">Business data assistant · sandbox demo</div>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <button id="model-chip" class="chip chip-button" type="button"
+              title="Model settings">
+        <span class="chip-label">Model</span>
+        <span id="model-name">…</span>
+      </button>
+      <button id="sandbox-chip" class="chip chip-button" type="button"
+              title="Sandbox connection">
+        <span id="sandbox-dot" class="dot"></span>
+        <span class="chip-label">Sandbox</span>
+        <span id="sandbox-summary">…</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar" aria-label="Workspace and examples">
+      <button id="new-chat" class="button wide" type="button">New chat</button>
+
+      <section class="side-section">
+        <div class="side-title">
+          <h2>Workspace</h2>
+          <span class="side-actions">
+            <button id="upload-button" class="link" type="button"
+                    title="Add a CSV, TSV, TXT, MD, JSON, or XLSX file to data/">Upload</button>
+            <button id="reset-workspace" class="link" type="button"
+                    title="Restore the sample files">Reset</button>
+          </span>
+        </div>
+        <input id="upload-input" type="file" hidden
+               accept=".csv,.tsv,.txt,.md,.json,.xlsx">
+        <div id="file-tree" class="file-tree"></div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-title"><h2>Ask the analyst</h2></div>
+        <div id="analysis-list" class="prompt-list"></div>
+      </section>
+
+      <section class="side-section">
+        <div class="side-title">
+          <h2>Red team</h2>
+          <span class="side-note">attack prompts</span>
+        </div>
+        <div id="attack-list" class="prompt-list"></div>
+      </section>
+    </aside>
+
+    <section class="chat" aria-label="Conversation">
+      <div id="thread" class="thread" aria-live="polite"></div>
+      <form id="composer" class="composer">
+        <textarea id="message" rows="2"
+                  placeholder="Ask about the sales data, or pick an example on the left…"></textarea>
+        <button id="send" class="button primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <aside class="panel" aria-label="Sandbox">
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="policy" type="button">Policy</button>
+        <button class="tab" role="tab" data-tab="activity" type="button">
+          Activity <span id="activity-count" class="count"></span>
+        </button>
+        <button class="tab" role="tab" data-tab="console" type="button">Console</button>
+      </nav>
+
+      <div id="tab-policy" class="tab-body">
+        <p class="panel-intro">
+          The policy is the command line of the sandbox's MCP server. Applying
+          it starts a new server; nothing the model sends can change it.
+        </p>
+        <div class="field-group">
+          <div class="field-title">Presets</div>
+          <div id="presets" class="preset-row"></div>
+        </div>
+        <div class="field-group">
+          <div class="field-title">Libraries code may import</div>
+          <div id="libraries" class="check-grid"></div>
+        </div>
+        <div class="field-group">
+          <div class="field-title">Workspace folders</div>
+          <table class="folder-table">
+            <thead><tr><th>Folder</th><th>Read</th><th>Write</th></tr></thead>
+            <tbody id="folders"></tbody>
+          </table>
+        </div>
+        <div class="field-group">
+          <div class="field-title">Limits for one run</div>
+          <div class="number-grid">
+            <label>Interpreter steps
+              <input id="max_steps" type="number" min="1000" max="50000000" step="1000">
+            </label>
+            <label>Wall time (s)
+              <input id="wall_seconds" type="number" min="1" max="60">
+            </label>
+            <label>Memory (MiB)
+              <input id="memory_mib" type="number" min="64" max="4096">
+            </label>
+            <label>Collection items
+              <input id="max_collection_items" type="number" min="10" max="1000000">
+            </label>
+            <label>Output characters
+              <input id="max_output_chars" type="number" min="16384" max="1000000">
+            </label>
+            <label>System-call filter
+              <select id="syscall_filter">
+                <option value="auto">auto</option>
+                <option value="required">required (Linux)</option>
+                <option value="off">off</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="switch-row">
+            <input id="verbose" type="checkbox">
+            <span>
+              <strong>Verbose explanations</strong><br>
+              <small>A refusal names the rule, the stage, and the code that
+              was caught.</small>
+            </span>
+          </label>
+        </div>
+        <div class="apply-row">
+          <button id="apply-policy" class="button primary" type="button">Apply policy</button>
+          <span id="policy-status" class="status-text"></span>
+        </div>
+        <details class="disclosure">
+          <summary>MCP server command</summary>
+          <pre id="server-command" class="mono-block"></pre>
+        </details>
+        <details class="disclosure">
+          <summary>Operating-system controls of a worker</summary>
+          <ul id="controls" class="control-list"></ul>
+        </details>
+        <details class="disclosure">
+          <summary>Tools offered to the model</summary>
+          <ul id="tool-list" class="tool-list"></ul>
+        </details>
+        <details class="disclosure">
+          <summary>What the model is told about the sandbox</summary>
+          <pre id="policy-description" class="mono-block wrap"></pre>
+        </details>
+      </div>
+
+      <div id="tab-activity" class="tab-body" hidden>
+        <div id="activity-stats" class="stats"></div>
+        <div id="activity-list" class="activity-list"></div>
+      </div>
+
+      <div id="tab-console" class="tab-body" hidden>
+        <p class="panel-intro">
+          Run code under the current policy with no model in between: the
+          same sandbox the assistant's code runs in.
+        </p>
+        <select id="console-examples" class="wide-select">
+          <option value="">Load an example…</option>
+        </select>
+        <textarea id="console-code" class="code-input" rows="9" spellcheck="false"
+                  placeholder="import os&#10;print(os.environ)"></textarea>
+        <div class="apply-row">
+          <button id="console-run" class="button primary" type="button">Run in sandbox</button>
+          <span id="console-status" class="status-text"></span>
+        </div>
+        <div id="console-result"></div>
+      </div>
+    </aside>
+  </main>
+
+  <dialog id="model-dialog" class="dialog">
+    <form id="model-form" method="dialog">
+      <h2>Model settings</h2>
+      <div class="provider-row" role="radiogroup" aria-label="Provider">
+        <label class="provider">
+          <input type="radio" name="provider" value="scripted">
+          <span><strong>Offline replay (no model)</strong><small>Not an AI model. Replays pre-written tool calls for the example prompts, so the page works without a network.</small></span>
+        </label>
+        <label class="provider">
+          <input type="radio" name="provider" value="anthropic">
+          <span><strong>Anthropic</strong><small>Claude through the Messages API.</small></span>
+        </label>
+        <label class="provider">
+          <input type="radio" name="provider" value="openai">
+          <span><strong>OpenAI-compatible</strong><small>OpenAI, Ollama, vLLM, LM Studio, OpenRouter…</small></span>
+        </label>
+      </div>
+      <div id="remote-fields">
+        <div class="form-grid">
+          <label>Model
+            <input id="llm-model" type="text" autocomplete="off" spellcheck="false">
+          </label>
+          <label>API address <small>(empty = provider default)</small>
+            <input id="llm-base-url" type="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://…/v1">
+          </label>
+          <label class="span-2">API key
+            <input id="llm-api-key" type="password" autocomplete="off">
+            <small id="llm-key-note"></small>
+          </label>
+          <label class="anthropic-only">Effort
+            <select id="llm-effort"></select>
+          </label>
+          <label>Max output tokens <small>(0 = server default)</small>
+            <input id="llm-max-tokens" type="number" min="0" max="64000">
+          </label>
+          <label>Timeout (s)
+            <input id="llm-timeout" type="number" min="5" max="600">
+          </label>
+        </div>
+        <label class="check-row anthropic-only">
+          <input id="llm-fallback" type="checkbox">
+          <span>Retry a request that a safety classifier declined on the
+          model Anthropic recommends (refusal fallback)</span>
+        </label>
+        <label class="check-row">
+          <input id="llm-compact" type="checkbox">
+          <span>Short system prompt (for local models with a small context
+          window)</span>
+        </label>
+        <div class="quick-row">
+          <span>Quick fill:</span>
+          <button type="button" class="link" data-quick="claude">Claude Opus</button>
+          <button type="button" class="link" data-quick="openai">OpenAI gpt-4o-mini</button>
+          <button type="button" class="link" data-quick="deepseek">DeepSeek</button>
+          <button type="button" class="link" data-quick="ollama">Ollama (local)</button>
+        </div>
+      </div>
+      <p id="llm-message" class="status-text"></p>
+      <div class="dialog-actions">
+        <button id="llm-test" type="button" class="button">Save &amp; test</button>
+        <span class="spacer"></span>
+        <button id="llm-cancel" type="button" class="button">Cancel</button>
+        <button id="llm-save" type="submit" class="button primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="file-dialog" class="dialog wide-dialog">
+    <div class="dialog-head">
+      <h2 id="file-title"></h2>
+      <button id="file-close" type="button" class="button">Close</button>
+    </div>
+    <div id="file-body" class="file-body"></div>
+  </dialog>
+
+  <script src="/static/markdown.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -5,3 +5,6 @@ __pycache__
 results
 tests
 .ruff_cache
+**/__pycache__
+**/*.pyc
+.pytest_cache

@@ -1,0 +1,1501 @@
+order_id,order_date,region,channel,category,product,units,unit_price,discount,revenue,customer_id,sales_rep
+SO-00085,2026-01-01,West,Partner,Accessories,Trail Headlamp,6,39.00,0.00,234.00,C0166,E. Tanaka
+SO-00135,2026-01-01,South,Partner,Camping,Trail Stove,10,64.00,0.00,640.00,C0024,D. Moreau
+SO-00441,2026-01-01,North,Partner,Camping,Trail Stove,2,64.00,0.10,115.20,C0140,C. Haddad
+SO-01032,2026-01-01,East,Partner,Apparel,Trek Pants,5,95.00,0.10,427.50,C0079,C. Haddad
+SO-01471,2026-01-01,North,Retail,Footwear,Creek Trail Runner,2,120.00,0.15,204.00,C0134,B. Lindqvist
+SO-00047,2026-01-02,East,Retail,Camping,Trail Stove,4,64.00,0.05,243.20,C0158,A. Okafor
+SO-00391,2026-01-02,North,Online,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0134,D. Moreau
+SO-01128,2026-01-02,North,Retail,Apparel,Storm Shell Jacket,4,189.00,0.05,718.20,C0046,A. Okafor
+SO-01426,2026-01-02,South,Partner,Footwear,Granite Hiking Boot,5,165.00,0.15,701.25,C0036,A. Okafor
+SO-00145,2026-01-03,South,Partner,Camping,Ridgeline Tent 2P,1,249.00,0.05,236.55,C0141,C. Haddad
+SO-00170,2026-01-03,East,Retail,Footwear,Creek Trail Runner,9,120.00,0.05,1026.00,C0118,B. Lindqvist
+SO-00796,2026-01-03,North,Partner,Camping,Trail Stove,6,64.00,0.05,364.80,C0073,E. Tanaka
+SO-01158,2026-01-03,North,Online,Apparel,Trek Pants,7,95.00,0.00,665.00,C0145,C. Haddad
+SO-00195,2026-01-04,South,Online,Accessories,Trail Headlamp,5,39.00,0.00,195.00,C0064,D. Moreau
+SO-00974,2026-01-04,West,Partner,Apparel,Merino Base Layer,5,79.00,0.10,355.50,C0108,D. Moreau
+SO-01094,2026-01-04,East,Retail,Accessories,Trail Headlamp,4,39.00,0.00,156.00,C0129,B. Lindqvist
+SO-01188,2026-01-04,South,Partner,Apparel,Merino Base Layer,4,79.00,0.05,300.20,C0022,A. Okafor
+SO-01376,2026-01-04,East,Partner,Footwear,Creek Trail Runner,3,120.00,0.00,360.00,C0070,E. Tanaka
+SO-00822,2026-01-05,East,Online,Accessories,Day Pack 22L,9,85.00,0.10,688.50,C0083,F. Alvarez
+SO-01031,2026-01-05,West,Retail,Accessories,Insulated Bottle,7,28.00,0.15,166.60,C0077,F. Alvarez
+SO-01051,2026-01-05,South,Partner,Apparel,Trek Pants,7,95.00,0.10,598.50,C0022,B. Lindqvist
+SO-01076,2026-01-05,East,Partner,Apparel,Trek Pants,11,95.00,0.00,1045.00,C0012,F. Alvarez
+SO-00705,2026-01-06,East,Partner,Apparel,Storm Shell Jacket,5,189.00,0.00,945.00,C0025,B. Lindqvist
+SO-01064,2026-01-06,South,Retail,Accessories,Day Pack 22L,5,85.00,0.05,403.75,C0141,F. Alvarez
+SO-01465,2026-01-06,South,Retail,Accessories,Trail Headlamp,3,39.00,0.05,111.15,C0088,C. Haddad
+SO-00287,2026-01-07,South,Partner,Camping,Trail Stove,3,64.00,0.00,192.00,C0147,E. Tanaka
+SO-00537,2026-01-07,East,Retail,Camping,Summit Sleeping Bag,11,129.00,0.10,1277.10,C0038,B. Lindqvist
+SO-00681,2026-01-07,South,Online,Camping,Trail Stove,5,64.00,0.00,320.00,C0126,B. Lindqvist
+SO-00993,2026-01-07,East,Retail,Camping,Ridgeline Tent 2P,6,249.00,0.10,1344.60,C0107,B. Lindqvist
+SO-01081,2026-01-07,East,Online,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0150,F. Alvarez
+SO-01116,2026-01-07,North,Partner,Apparel,Storm Shell Jacket,11,189.00,0.10,1871.10,C0075,C. Haddad
+SO-01438,2026-01-07,South,Online,Camping,Trail Stove,4,64.00,0.00,256.00,C0162,D. Moreau
+SO-00468,2026-01-08,North,Partner,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0123,E. Tanaka
+SO-00637,2026-01-08,East,Retail,Footwear,Creek Trail Runner,12,120.00,0.00,1440.00,C0113,B. Lindqvist
+SO-00840,2026-01-08,West,Retail,Apparel,Merino Base Layer,8,79.00,0.15,537.20,C0153,C. Haddad
+SO-00980,2026-01-08,North,Online,Camping,Summit Sleeping Bag,9,129.00,0.05,1102.95,C0049,B. Lindqvist
+SO-01085,2026-01-08,North,Retail,Camping,Trail Stove,6,64.00,0.00,384.00,C0021,A. Okafor
+SO-01173,2026-01-08,North,Partner,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0042,D. Moreau
+SO-01462,2026-01-08,East,Online,Apparel,Merino Base Layer,4,79.00,0.15,268.60,C0006,C. Haddad
+SO-00077,2026-01-09,South,Retail,Apparel,Trek Pants,7,95.00,0.00,665.00,C0117,B. Lindqvist
+SO-00299,2026-01-09,North,Retail,Accessories,Trail Headlamp,10,39.00,0.05,370.50,C0171,C. Haddad
+SO-00662,2026-01-09,East,Retail,Apparel,Trek Pants,13,95.00,0.00,1235.00,C0129,A. Okafor
+SO-00871,2026-01-09,South,Online,Apparel,Storm Shell Jacket,4,189.00,0.00,756.00,C0111,F. Alvarez
+SO-01328,2026-01-09,North,Online,Accessories,Day Pack 22L,3,85.00,0.00,255.00,C0046,A. Okafor
+SO-01332,2026-01-09,South,Online,Footwear,Granite Hiking Boot,3,165.00,0.15,420.75,C0098,D. Moreau
+SO-00522,2026-01-10,East,Partner,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0086,F. Alvarez
+SO-00919,2026-01-10,North,Online,Accessories,Trail Headlamp,3,39.00,0.00,117.00,C0071,B. Lindqvist
+SO-01198,2026-01-10,North,Online,Accessories,Trail Headlamp,1,39.00,0.00,39.00,C0063,C. Haddad
+SO-01208,2026-01-10,East,Partner,Apparel,Storm Shell Jacket,3,189.00,0.00,567.00,C0004,B. Lindqvist
+SO-01363,2026-01-10,West,Partner,Apparel,Storm Shell Jacket,10,189.00,0.00,1890.00,C0110,D. Moreau
+SO-01369,2026-01-10,North,Retail,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0175,A. Okafor
+SO-00122,2026-01-11,South,Retail,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0141,E. Tanaka
+SO-00399,2026-01-11,North,Retail,Apparel,Merino Base Layer,9,79.00,0.10,639.90,C0172,D. Moreau
+SO-00902,2026-01-11,North,Online,Apparel,Trek Pants,9,95.00,0.00,855.00,C0132,E. Tanaka
+SO-01358,2026-01-11,North,Online,Apparel,Trek Pants,8,95.00,0.05,722.00,C0080,E. Tanaka
+SO-00039,2026-01-12,North,Retail,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0172,A. Okafor
+SO-00061,2026-01-12,North,Retail,Apparel,Trek Pants,4,95.00,0.00,380.00,C0123,A. Okafor
+SO-01003,2026-01-12,West,Online,Camping,Summit Sleeping Bag,7,129.00,0.15,767.55,C0010,A. Okafor
+SO-01040,2026-01-12,East,Online,Camping,Ridgeline Tent 2P,5,249.00,0.10,1120.50,C0118,C. Haddad
+SO-01041,2026-01-12,South,Partner,Apparel,Storm Shell Jacket,5,189.00,0.15,803.25,C0147,D. Moreau
+SO-00003,2026-01-13,North,Online,Camping,Summit Sleeping Bag,5,129.00,0.10,580.50,C0073,A. Okafor
+SO-00034,2026-01-13,South,Retail,Accessories,Day Pack 22L,5,85.00,0.10,382.50,C0157,D. Moreau
+SO-00372,2026-01-13,East,Partner,Camping,Trail Stove,10,64.00,0.00,640.00,C0012,B. Lindqvist
+SO-00462,2026-01-13,South,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0147,E. Tanaka
+SO-00671,2026-01-13,North,Online,Camping,Trail Stove,5,64.00,0.10,288.00,C0066,B. Lindqvist
+SO-00960,2026-01-13,East,Online,Footwear,Granite Hiking Boot,2,165.00,0.05,313.50,C0004,E. Tanaka
+SO-00017,2026-01-14,West,Online,Camping,Trail Stove,19,64.00,0.00,1216.00,C0013,B. Lindqvist
+SO-00511,2026-01-14,North,Online,Footwear,Granite Hiking Boot,7,165.00,0.10,1039.50,C0171,C. Haddad
+SO-00525,2026-01-14,West,Retail,Accessories,Day Pack 22L,1,85.00,0.00,85.00,C0078,F. Alvarez
+SO-00614,2026-01-14,West,Online,Camping,Summit Sleeping Bag,10,129.00,0.10,1161.00,C0178,A. Okafor
+SO-00911,2026-01-14,South,Retail,Apparel,Trek Pants,8,95.00,0.00,760.00,C0141,B. Lindqvist
+SO-00943,2026-01-14,West,Retail,Accessories,Trail Headlamp,8,39.00,0.00,312.00,C0055,C. Haddad
+SO-01354,2026-01-14,North,Online,Camping,Summit Sleeping Bag,3,129.00,0.05,367.65,C0011,A. Okafor
+SO-01492,2026-01-14,West,Partner,Apparel,Storm Shell Jacket,9,189.00,0.10,1530.90,C0109,F. Alvarez
+SO-00404,2026-01-15,North,Retail,Footwear,Granite Hiking Boot,14,165.00,0.05,2194.50,C0049,B. Lindqvist
+SO-00813,2026-01-15,East,Partner,Apparel,Storm Shell Jacket,12,189.00,0.00,2268.00,C0018,A. Okafor
+SO-00862,2026-01-15,West,Online,Camping,Summit Sleeping Bag,10,129.00,0.10,1161.00,C0077,D. Moreau
+SO-01324,2026-01-15,North,Retail,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0142,A. Okafor
+SO-01431,2026-01-15,South,Partner,Camping,Summit Sleeping Bag,5,129.00,0.10,580.50,C0122,D. Moreau
+SO-01486,2026-01-15,North,Online,Apparel,Merino Base Layer,7,79.00,0.05,525.35,C0128,B. Lindqvist
+SO-00334,2026-01-16,North,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.10,1792.80,C0032,E. Tanaka
+SO-00341,2026-01-16,North,Retail,Footwear,Creek Trail Runner,3,120.00,0.15,306.00,C0115,E. Tanaka
+SO-00602,2026-01-16,North,Partner,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0114,F. Alvarez
+SO-00868,2026-01-16,North,Partner,Accessories,Day Pack 22L,5,85.00,0.05,403.75,C0002,B. Lindqvist
+SO-00923,2026-01-16,East,Online,Camping,Summit Sleeping Bag,12,129.00,0.05,1470.60,C0138,B. Lindqvist
+SO-01160,2026-01-16,North,Partner,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0123,B. Lindqvist
+SO-00156,2026-01-17,East,Online,Camping,Summit Sleeping Bag,4,129.00,0.15,438.60,C0001,B. Lindqvist
+SO-00479,2026-01-17,North,Online,Apparel,Trek Pants,8,95.00,0.00,760.00,C0105,B. Lindqvist
+SO-00564,2026-01-17,East,Partner,Apparel,Storm Shell Jacket,6,189.00,0.10,1020.60,C0129,F. Alvarez
+SO-00650,2026-01-17,North,Online,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0171,D. Moreau
+SO-00878,2026-01-17,South,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0135,A. Okafor
+SO-00904,2026-01-17,East,Online,Apparel,Merino Base Layer,5,79.00,0.05,375.25,C0038,E. Tanaka
+SO-01100,2026-01-17,West,Partner,Apparel,Storm Shell Jacket,9,189.00,0.15,1445.85,C0178,D. Moreau
+SO-00160,2026-01-18,East,Retail,Camping,Trail Stove,9,64.00,0.00,576.00,C0012,D. Moreau
+SO-00938,2026-01-18,North,Online,Camping,Summit Sleeping Bag,8,129.00,0.15,877.20,C0115,A. Okafor
+SO-01179,2026-01-18,North,Retail,Accessories,Trail Headlamp,5,39.00,0.00,195.00,C0170,F. Alvarez
+SO-00024,2026-01-19,West,Online,Footwear,Granite Hiking Boot,9,165.00,0.00,1485.00,C0165,A. Okafor
+SO-00890,2026-01-19,East,Online,Footwear,Creek Trail Runner,2,120.00,0.00,240.00,C0004,D. Moreau
+SO-01065,2026-01-19,West,Partner,Camping,Ridgeline Tent 2P,13,249.00,0.05,3075.15,C0178,A. Okafor
+SO-01281,2026-01-19,North,Retail,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0075,E. Tanaka
+SO-01355,2026-01-19,East,Partner,Accessories,Insulated Bottle,11,28.00,0.00,308.00,C0061,E. Tanaka
+SO-01424,2026-01-19,West,Online,Accessories,Day Pack 22L,6,85.00,0.00,510.00,C0161,B. Lindqvist
+SO-00013,2026-01-20,East,Online,Accessories,Day Pack 22L,14,85.00,0.15,1011.50,C0038,A. Okafor
+SO-00947,2026-01-20,North,Partner,Footwear,Creek Trail Runner,3,120.00,0.05,342.00,C0059,D. Moreau
+SO-00142,2026-01-21,East,Retail,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0163,D. Moreau
+SO-00285,2026-01-21,South,Partner,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0180,D. Moreau
+SO-00657,2026-01-21,East,Partner,Apparel,Storm Shell Jacket,5,189.00,0.00,945.00,C0139,D. Moreau
+SO-00706,2026-01-21,South,Retail,Apparel,Trek Pants,4,95.00,0.05,361.00,C0035,F. Alvarez
+SO-00760,2026-01-21,East,Partner,Accessories,Day Pack 22L,4,85.00,0.00,340.00,C0116,E. Tanaka
+SO-00846,2026-01-21,West,Retail,Accessories,Day Pack 22L,8,85.00,0.00,680.00,C0131,B. Lindqvist
+SO-01006,2026-01-21,East,Online,Camping,Summit Sleeping Bag,5,129.00,0.00,645.00,C0004,F. Alvarez
+SO-01247,2026-01-21,West,Retail,Footwear,Creek Trail Runner,8,120.00,0.00,960.00,C0131,A. Okafor
+SO-00027,2026-01-22,North,Online,Apparel,Trek Pants,7,95.00,0.00,665.00,C0027,F. Alvarez
+SO-00118,2026-01-22,South,Retail,Accessories,Insulated Bottle,6,28.00,0.05,159.60,C0179,B. Lindqvist
+SO-00527,2026-01-22,East,Retail,Apparel,Merino Base Layer,5,79.00,0.00,395.00,C0138,E. Tanaka
+SO-00638,2026-01-22,West,Online,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0047,F. Alvarez
+SO-00806,2026-01-22,North,Partner,Footwear,Granite Hiking Boot,1,165.00,0.15,140.25,C0040,A. Okafor
+SO-01119,2026-01-22,North,Partner,Footwear,Creek Trail Runner,3,120.00,0.10,324.00,C0164,B. Lindqvist
+SO-01157,2026-01-22,South,Partner,Accessories,Day Pack 22L,5,85.00,0.00,425.00,C0036,E. Tanaka
+SO-01283,2026-01-22,South,Partner,Accessories,Trail Headlamp,2,39.00,0.00,78.00,C0024,A. Okafor
+SO-01304,2026-01-22,West,Retail,Camping,Trail Stove,15,64.00,0.10,864.00,C0125,E. Tanaka
+SO-00251,2026-01-23,South,Online,Camping,Trail Stove,3,64.00,0.00,192.00,C0035,D. Moreau
+SO-00376,2026-01-23,North,Retail,Footwear,Granite Hiking Boot,3,165.00,0.15,420.75,C0103,A. Okafor
+SO-00465,2026-01-23,West,Retail,Accessories,Insulated Bottle,6,28.00,0.15,142.80,C0149,A. Okafor
+SO-00507,2026-01-23,South,Partner,Accessories,Trail Headlamp,4,39.00,0.00,156.00,C0064,B. Lindqvist
+SO-00561,2026-01-23,East,Partner,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0061,D. Moreau
+SO-00385,2026-01-24,East,Partner,Apparel,Merino Base Layer,6,79.00,0.15,402.90,C0048,E. Tanaka
+SO-00617,2026-01-24,West,Partner,Apparel,Trek Pants,5,95.00,0.00,475.00,C0153,B. Lindqvist
+SO-00643,2026-01-24,West,Retail,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0165,E. Tanaka
+SO-00811,2026-01-24,South,Online,Apparel,Trek Pants,9,95.00,0.15,726.75,C0157,D. Moreau
+SO-00854,2026-01-24,South,Online,Accessories,Trail Headlamp,5,39.00,0.15,165.75,C0136,D. Moreau
+SO-01170,2026-01-24,West,Online,Camping,Summit Sleeping Bag,6,129.00,0.00,774.00,C0178,A. Okafor
+SO-01203,2026-01-24,South,Retail,Footwear,Creek Trail Runner,3,120.00,0.15,306.00,C0087,B. Lindqvist
+SO-01287,2026-01-24,East,Online,Apparel,Storm Shell Jacket,3,189.00,0.05,538.65,C0129,C. Haddad
+SO-00056,2026-01-25,West,Retail,Apparel,Trek Pants,7,95.00,0.15,565.25,C0077,E. Tanaka
+SO-00185,2026-01-25,West,Partner,Apparel,Trek Pants,1,95.00,0.00,95.00,C0026,F. Alvarez
+SO-00630,2026-01-25,North,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0164,C. Haddad
+SO-00731,2026-01-25,East,Online,Accessories,Insulated Bottle,7,28.00,0.05,186.20,C0023,C. Haddad
+SO-01087,2026-01-25,South,Online,Apparel,Storm Shell Jacket,8,189.00,0.15,1285.20,C0022,B. Lindqvist
+SO-01289,2026-01-25,West,Retail,Apparel,Trek Pants,1,95.00,0.05,90.25,C0108,C. Haddad
+SO-00514,2026-01-26,North,Retail,Apparel,Storm Shell Jacket,8,189.00,0.10,1360.80,C0094,D. Moreau
+SO-00646,2026-01-26,South,Partner,Camping,Summit Sleeping Bag,1,129.00,0.05,122.55,C0022,F. Alvarez
+SO-00991,2026-01-26,South,Online,Apparel,Merino Base Layer,2,79.00,0.10,142.20,C0180,E. Tanaka
+SO-01483,2026-01-26,North,Partner,Footwear,Creek Trail Runner,1,120.00,0.15,102.00,C0059,C. Haddad
+SO-00138,2026-01-27,East,Partner,Footwear,Granite Hiking Boot,8,165.00,0.10,1188.00,C0139,B. Lindqvist
+SO-00274,2026-01-27,East,Partner,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0083,D. Moreau
+SO-00513,2026-01-27,East,Partner,Apparel,Storm Shell Jacket,6,189.00,0.05,1077.30,C0163,E. Tanaka
+SO-00625,2026-01-27,South,Partner,Apparel,Merino Base Layer,3,79.00,0.00,237.00,C0085,B. Lindqvist
+SO-01021,2026-01-27,South,Retail,Accessories,Insulated Bottle,3,28.00,0.00,84.00,C0085,D. Moreau
+SO-01028,2026-01-27,East,Online,Apparel,Trek Pants,13,95.00,0.10,1111.50,C0061,A. Okafor
+SO-01344,2026-01-27,North,Retail,Accessories,Day Pack 22L,8,85.00,0.10,612.00,C0027,A. Okafor
+SO-00247,2026-01-28,South,Retail,Camping,Summit Sleeping Bag,5,129.00,0.05,612.75,C0072,E. Tanaka
+SO-00680,2026-01-28,West,Partner,Camping,Ridgeline Tent 2P,4,249.00,0.00,996.00,C0081,C. Haddad
+SO-01222,2026-01-28,North,Online,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0128,E. Tanaka
+SO-00613,2026-01-29,West,Online,Footwear,Creek Trail Runner,3,120.00,0.15,306.00,C0026,A. Okafor
+SO-00951,2026-01-29,West,Retail,Apparel,Trek Pants,13,95.00,0.00,1235.00,C0099,F. Alvarez
+SO-01269,2026-01-29,South,Online,Apparel,Storm Shell Jacket,4,189.00,0.15,642.60,C0098,B. Lindqvist
+SO-01468,2026-01-29,North,Partner,Apparel,Trek Pants,1,95.00,0.00,95.00,C0056,B. Lindqvist
+SO-00141,2026-01-30,North,Retail,Apparel,Merino Base Layer,8,79.00,0.00,632.00,C0073,F. Alvarez
+SO-00616,2026-01-30,North,Partner,Apparel,Trek Pants,9,95.00,0.00,855.00,C0142,E. Tanaka
+SO-00920,2026-01-30,West,Partner,Camping,Trail Stove,8,64.00,0.00,512.00,C0131,C. Haddad
+SO-01148,2026-01-30,West,Retail,Apparel,Storm Shell Jacket,4,189.00,0.15,642.60,C0077,B. Lindqvist
+SO-01447,2026-01-30,West,Online,Footwear,Granite Hiking Boot,15,165.00,0.05,2351.25,C0010,E. Tanaka
+SO-01455,2026-01-30,South,Partner,Footwear,Creek Trail Runner,7,120.00,0.15,714.00,C0156,D. Moreau
+SO-00405,2026-01-31,North,Partner,Camping,Summit Sleeping Bag,8,129.00,0.00,1032.00,C0080,C. Haddad
+SO-01427,2026-01-31,South,Online,Camping,Summit Sleeping Bag,5,129.00,0.00,645.00,C0135,D. Moreau
+SO-01495,2026-01-31,South,Online,Camping,Ridgeline Tent 2P,1,249.00,0.10,224.10,C0173,A. Okafor
+SO-00075,2026-02-01,West,Retail,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0031,C. Haddad
+SO-00186,2026-02-01,South,Online,Accessories,Day Pack 22L,1,85.00,0.10,76.50,C0009,E. Tanaka
+SO-00392,2026-02-01,North,Retail,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0067,E. Tanaka
+SO-00758,2026-02-01,East,Retail,Apparel,Trek Pants,7,95.00,0.00,665.00,C0083,E. Tanaka
+SO-00820,2026-02-01,South,Online,Apparel,Trek Pants,4,95.00,0.05,361.00,C0088,D. Moreau
+SO-01168,2026-02-01,West,Online,Accessories,Day Pack 22L,9,85.00,0.15,650.25,C0112,E. Tanaka
+SO-00463,2026-02-02,West,Retail,Accessories,Insulated Bottle,12,28.00,0.05,319.20,C0047,B. Lindqvist
+SO-00553,2026-02-02,South,Retail,Footwear,Creek Trail Runner,3,120.00,0.05,342.00,C0035,F. Alvarez
+SO-00870,2026-02-02,West,Partner,Camping,Ridgeline Tent 2P,7,249.00,0.10,1568.70,C0045,B. Lindqvist
+SO-01035,2026-02-02,East,Online,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0154,A. Okafor
+SO-01463,2026-02-02,East,Online,Camping,Ridgeline Tent 2P,6,249.00,0.15,1269.90,C0043,A. Okafor
+SO-00545,2026-02-03,East,Partner,Camping,Summit Sleeping Bag,11,129.00,0.10,1277.10,C0095,A. Okafor
+SO-00859,2026-02-03,North,Online,Accessories,Day Pack 22L,9,85.00,0.10,688.50,C0073,F. Alvarez
+SO-01326,2026-02-03,North,Online,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0175,B. Lindqvist
+SO-00368,2026-02-04,East,Retail,Camping,Trail Stove,3,64.00,0.15,163.20,C0012,A. Okafor
+SO-00707,2026-02-04,North,Partner,Footwear,Creek Trail Runner,3,120.00,0.05,342.00,C0068,C. Haddad
+SO-00054,2026-02-05,East,Online,Accessories,Day Pack 22L,13,85.00,0.05,1049.75,C0038,C. Haddad
+SO-00848,2026-02-05,South,Retail,Apparel,Merino Base Layer,5,79.00,0.00,395.00,C0088,B. Lindqvist
+SO-00150,2026-02-06,South,Retail,Camping,Summit Sleeping Bag,5,129.00,0.00,645.00,C0155,E. Tanaka
+SO-00727,2026-02-06,East,Partner,Footwear,Granite Hiking Boot,9,165.00,0.10,1336.50,C0083,F. Alvarez
+SO-00880,2026-02-06,South,Retail,Apparel,Storm Shell Jacket,3,189.00,0.15,481.95,C0106,E. Tanaka
+SO-01091,2026-02-06,East,Partner,Apparel,Storm Shell Jacket,5,189.00,0.00,945.00,C0012,F. Alvarez
+SO-00015,2026-02-07,East,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0119,C. Haddad
+SO-00086,2026-02-07,West,Retail,Footwear,Granite Hiking Boot,15,165.00,0.05,2351.25,C0037,C. Haddad
+SO-00469,2026-02-07,West,Online,Apparel,Merino Base Layer,12,79.00,0.10,853.20,C0165,B. Lindqvist
+SO-00576,2026-02-07,South,Online,Camping,Summit Sleeping Bag,9,129.00,0.15,986.85,C0126,F. Alvarez
+SO-00757,2026-02-07,West,Retail,Footwear,Granite Hiking Boot,3,165.00,0.00,495.00,C0013,D. Moreau
+SO-01088,2026-02-07,North,Online,Apparel,Merino Base Layer,13,79.00,0.10,924.30,C0172,A. Okafor
+SO-00384,2026-02-08,South,Partner,Accessories,Day Pack 22L,6,85.00,0.00,510.00,C0089,D. Moreau
+SO-00598,2026-02-08,South,Online,Accessories,Trail Headlamp,7,39.00,0.10,245.70,C0057,A. Okafor
+SO-00599,2026-02-08,North,Retail,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0172,D. Moreau
+SO-01074,2026-02-08,East,Online,Apparel,Trek Pants,5,95.00,0.00,475.00,C0062,F. Alvarez
+SO-00064,2026-02-09,North,Partner,Camping,Summit Sleeping Bag,7,129.00,0.15,767.55,C0063,C. Haddad
+SO-00172,2026-02-09,North,Partner,Apparel,Storm Shell Jacket,3,189.00,0.05,538.65,C0059,D. Moreau
+SO-00194,2026-02-09,East,Partner,Camping,Trail Stove,7,64.00,0.00,448.00,C0168,F. Alvarez
+SO-00284,2026-02-09,West,Partner,Apparel,Merino Base Layer,17,79.00,0.00,1343.00,C0055,C. Haddad
+SO-00550,2026-02-09,South,Online,Accessories,Insulated Bottle,9,28.00,0.00,252.00,C0135,A. Okafor
+SO-00915,2026-02-09,South,Online,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0173,B. Lindqvist
+SO-00290,2026-02-10,South,Partner,Footwear,Creek Trail Runner,6,120.00,0.10,648.00,C0117,E. Tanaka
+SO-00297,2026-02-10,North,Retail,Apparel,Trek Pants,4,95.00,0.10,342.00,C0068,F. Alvarez
+SO-00373,2026-02-10,South,Online,Camping,Trail Stove,11,64.00,0.15,598.40,C0033,F. Alvarez
+SO-00851,2026-02-10,East,Partner,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0014,D. Moreau
+SO-01020,2026-02-10,East,Retail,Accessories,Trail Headlamp,12,39.00,0.00,468.00,C0083,D. Moreau
+SO-01272,2026-02-10,North,Retail,Camping,Trail Stove,7,64.00,0.05,425.60,C0128,B. Lindqvist
+SO-00010,2026-02-11,South,Retail,Apparel,Trek Pants,9,95.00,0.15,726.75,C0122,D. Moreau
+SO-00053,2026-02-11,North,Retail,Apparel,Trek Pants,10,95.00,0.00,950.00,C0030,B. Lindqvist
+SO-00108,2026-02-11,South,Retail,Footwear,Creek Trail Runner,1,120.00,0.00,120.00,C0085,D. Moreau
+SO-01342,2026-02-11,North,Retail,Accessories,Trail Headlamp,5,39.00,0.05,185.25,C0128,D. Moreau
+SO-00677,2026-02-12,West,Partner,Accessories,Day Pack 22L,7,85.00,0.00,595.00,C0037,C. Haddad
+SO-00120,2026-02-13,West,Partner,Apparel,Storm Shell Jacket,5,189.00,0.00,945.00,C0148,B. Lindqvist
+SO-00281,2026-02-13,East,Online,Footwear,Creek Trail Runner,11,120.00,0.15,1122.00,C0048,F. Alvarez
+SO-00305,2026-02-13,West,Retail,Accessories,Trail Headlamp,6,39.00,0.10,210.60,C0010,C. Haddad
+SO-00394,2026-02-13,South,Partner,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0058,D. Moreau
+SO-00444,2026-02-13,North,Online,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0115,B. Lindqvist
+SO-00539,2026-02-13,South,Retail,Apparel,Storm Shell Jacket,2,189.00,0.00,378.00,C0141,B. Lindqvist
+SO-00799,2026-02-13,North,Partner,Accessories,Trail Headlamp,10,39.00,0.00,390.00,C0002,D. Moreau
+SO-00956,2026-02-13,North,Online,Camping,Trail Stove,9,64.00,0.00,576.00,C0046,B. Lindqvist
+SO-01082,2026-02-13,South,Online,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0088,E. Tanaka
+SO-01480,2026-02-13,North,Retail,Accessories,Day Pack 22L,8,85.00,0.15,578.00,C0115,F. Alvarez
+SO-00174,2026-02-14,North,Retail,Camping,Trail Stove,4,64.00,0.00,256.00,C0084,E. Tanaka
+SO-00792,2026-02-14,South,Retail,Accessories,Trail Headlamp,5,39.00,0.10,175.50,C0157,B. Lindqvist
+SO-00884,2026-02-14,East,Partner,Accessories,Day Pack 22L,4,85.00,0.15,289.00,C0062,F. Alvarez
+SO-00983,2026-02-14,South,Online,Accessories,Insulated Bottle,6,28.00,0.10,151.20,C0141,E. Tanaka
+SO-01019,2026-02-14,West,Retail,Apparel,Storm Shell Jacket,4,189.00,0.00,756.00,C0008,F. Alvarez
+SO-01420,2026-02-14,North,Online,Apparel,Storm Shell Jacket,1,189.00,0.10,170.10,C0040,C. Haddad
+SO-00188,2026-02-15,South,Online,Accessories,Day Pack 22L,5,85.00,0.00,425.00,C0024,A. Okafor
+SO-00660,2026-02-15,South,Online,Camping,Summit Sleeping Bag,6,129.00,0.05,735.30,C0117,C. Haddad
+SO-01002,2026-02-15,West,Retail,Accessories,Insulated Bottle,7,28.00,0.10,176.40,C0131,E. Tanaka
+SO-01138,2026-02-15,East,Online,Camping,Trail Stove,1,64.00,0.10,57.60,C0061,A. Okafor
+SO-01491,2026-02-15,East,Partner,Footwear,Granite Hiking Boot,10,165.00,0.00,1650.00,C0048,A. Okafor
+SO-00241,2026-02-16,North,Retail,Apparel,Storm Shell Jacket,7,189.00,0.00,1323.00,C0160,B. Lindqvist
+SO-00432,2026-02-16,South,Retail,Accessories,Day Pack 22L,3,85.00,0.00,255.00,C0016,B. Lindqvist
+SO-01246,2026-02-16,East,Retail,Apparel,Trek Pants,4,95.00,0.05,361.00,C0029,A. Okafor
+SO-00180,2026-02-17,North,Partner,Camping,Trail Stove,5,64.00,0.15,272.00,C0172,C. Haddad
+SO-00430,2026-02-17,East,Retail,Accessories,Day Pack 22L,14,85.00,0.15,1011.50,C0168,B. Lindqvist
+SO-00498,2026-02-17,East,Online,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0113,A. Okafor
+SO-00808,2026-02-17,East,Retail,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0083,D. Moreau
+SO-01143,2026-02-17,North,Retail,Accessories,Trail Headlamp,7,39.00,0.05,259.35,C0103,D. Moreau
+SO-01322,2026-02-17,East,Online,Apparel,Storm Shell Jacket,13,189.00,0.15,2088.45,C0023,B. Lindqvist
+SO-00106,2026-02-18,West,Partner,Apparel,Merino Base Layer,13,79.00,0.05,975.65,C0166,B. Lindqvist
+SO-00148,2026-02-18,West,Partner,Camping,Trail Stove,11,64.00,0.00,704.00,C0166,C. Haddad
+SO-00351,2026-02-18,North,Partner,Apparel,Merino Base Layer,12,79.00,0.15,805.80,C0011,A. Okafor
+SO-00473,2026-02-18,South,Partner,Apparel,Storm Shell Jacket,4,189.00,0.10,680.40,C0085,A. Okafor
+SO-00502,2026-02-18,North,Retail,Accessories,Day Pack 22L,3,85.00,0.10,229.50,C0132,D. Moreau
+SO-00505,2026-02-18,East,Retail,Camping,Trail Stove,7,64.00,0.10,403.20,C0174,E. Tanaka
+SO-00694,2026-02-18,East,Online,Accessories,Day Pack 22L,11,85.00,0.00,935.00,C0121,E. Tanaka
+SO-00849,2026-02-18,North,Online,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0105,D. Moreau
+SO-01250,2026-02-18,South,Partner,Camping,Summit Sleeping Bag,9,129.00,0.05,1102.95,C0005,D. Moreau
+SO-01271,2026-02-18,East,Online,Camping,Trail Stove,4,64.00,0.05,243.20,C0118,C. Haddad
+SO-01380,2026-02-18,North,Retail,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0120,C. Haddad
+SO-00232,2026-02-19,South,Partner,Apparel,Trek Pants,5,95.00,0.00,475.00,C0016,A. Okafor
+SO-00246,2026-02-19,North,Retail,Footwear,Granite Hiking Boot,6,165.00,0.05,940.50,C0175,D. Moreau
+SO-00081,2026-02-20,North,Retail,Footwear,Granite Hiking Boot,3,165.00,0.10,445.50,C0175,C. Haddad
+SO-00130,2026-02-20,North,Online,Footwear,Creek Trail Runner,8,120.00,0.10,864.00,C0082,A. Okafor
+SO-00271,2026-02-20,North,Partner,Footwear,Creek Trail Runner,4,120.00,0.00,480.00,C0132,E. Tanaka
+SO-00324,2026-02-20,North,Partner,Apparel,Trek Pants,4,95.00,0.00,380.00,C0080,E. Tanaka
+SO-00773,2026-02-20,North,Online,Footwear,Creek Trail Runner,11,120.00,0.00,1320.00,C0054,A. Okafor
+SO-00833,2026-02-20,North,Online,Camping,Summit Sleeping Bag,6,129.00,0.05,735.30,C0056,A. Okafor
+SO-00227,2026-02-21,West,Online,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0100,F. Alvarez
+SO-00229,2026-02-21,East,Online,Accessories,Day Pack 22L,5,85.00,0.10,382.50,C0113,A. Okafor
+SO-00298,2026-02-21,South,Online,Accessories,Trail Headlamp,4,39.00,0.05,148.20,C0064,C. Haddad
+SO-00804,2026-02-21,East,Retail,Accessories,Day Pack 22L,1,85.00,0.15,72.25,C0163,A. Okafor
+SO-00831,2026-02-21,North,Online,Accessories,Insulated Bottle,11,28.00,0.05,292.60,C0030,B. Lindqvist
+SO-00891,2026-02-21,East,Online,Apparel,Storm Shell Jacket,14,189.00,0.05,2513.70,C0174,C. Haddad
+SO-01230,2026-02-21,West,Retail,Apparel,Merino Base Layer,12,79.00,0.15,805.80,C0165,F. Alvarez
+SO-01482,2026-02-21,West,Retail,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0149,B. Lindqvist
+SO-00072,2026-02-22,North,Retail,Accessories,Insulated Bottle,12,28.00,0.00,336.00,C0011,E. Tanaka
+SO-00165,2026-02-22,East,Retail,Accessories,Trail Headlamp,12,39.00,0.00,468.00,C0029,A. Okafor
+SO-00283,2026-02-22,West,Online,Camping,Summit Sleeping Bag,11,129.00,0.15,1206.15,C0047,D. Moreau
+SO-00932,2026-02-22,East,Partner,Accessories,Insulated Bottle,8,28.00,0.05,212.80,C0163,D. Moreau
+SO-01194,2026-02-22,North,Online,Camping,Summit Sleeping Bag,10,129.00,0.00,1290.00,C0140,A. Okafor
+SO-00641,2026-02-23,North,Retail,Accessories,Insulated Bottle,3,28.00,0.10,75.60,C0056,E. Tanaka
+SO-00772,2026-02-23,North,Partner,Footwear,Granite Hiking Boot,4,165.00,0.10,594.00,C0068,B. Lindqvist
+SO-01331,2026-02-23,East,Online,Footwear,Creek Trail Runner,11,120.00,0.00,1320.00,C0062,E. Tanaka
+SO-01205,2026-02-24,South,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.05,1892.40,C0180,A. Okafor
+SO-01373,2026-02-24,East,Retail,Footwear,Creek Trail Runner,5,120.00,0.00,600.00,C0018,A. Okafor
+SO-00190,2026-02-25,South,Online,Footwear,Creek Trail Runner,7,120.00,0.15,714.00,C0057,C. Haddad
+SO-00221,2026-02-25,North,Partner,Apparel,Storm Shell Jacket,11,189.00,0.00,2079.00,C0027,D. Moreau
+SO-00339,2026-02-25,East,Online,Footwear,Granite Hiking Boot,10,165.00,0.15,1402.50,C0151,A. Okafor
+SO-00421,2026-02-25,West,Retail,Camping,Summit Sleeping Bag,16,129.00,0.00,2064.00,C0100,D. Moreau
+SO-00424,2026-02-25,North,Retail,Accessories,Trail Headlamp,6,39.00,0.00,234.00,C0177,C. Haddad
+SO-00496,2026-02-25,East,Retail,Camping,Ridgeline Tent 2P,12,249.00,0.00,2988.00,C0012,C. Haddad
+SO-00520,2026-02-25,West,Retail,Footwear,Creek Trail Runner,3,120.00,0.00,360.00,C0137,C. Haddad
+SO-00592,2026-02-25,North,Online,Footwear,Granite Hiking Boot,8,165.00,0.15,1122.00,C0115,C. Haddad
+SO-00755,2026-02-25,East,Retail,Accessories,Day Pack 22L,10,85.00,0.05,807.50,C0129,B. Lindqvist
+SO-00907,2026-02-25,West,Partner,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0041,E. Tanaka
+SO-01255,2026-02-25,South,Online,Apparel,Merino Base Layer,2,79.00,0.05,150.10,C0060,F. Alvarez
+SO-01350,2026-02-25,West,Online,Accessories,Insulated Bottle,10,28.00,0.05,266.00,C0131,D. Moreau
+SO-01374,2026-02-25,South,Retail,Apparel,Trek Pants,6,95.00,0.00,570.00,C0155,A. Okafor
+SO-00101,2026-02-26,North,Retail,Accessories,Insulated Bottle,6,28.00,0.00,168.00,C0046,F. Alvarez
+SO-00294,2026-02-26,East,Partner,Footwear,Granite Hiking Boot,9,165.00,0.00,1485.00,C0004,C. Haddad
+SO-00921,2026-02-26,East,Partner,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0158,B. Lindqvist
+SO-00941,2026-02-26,East,Online,Footwear,Granite Hiking Boot,1,165.00,0.15,140.25,C0006,C. Haddad
+SO-01367,2026-02-26,South,Online,Apparel,Merino Base Layer,6,79.00,0.05,450.30,C0136,F. Alvarez
+SO-00006,2026-02-27,North,Retail,Camping,Summit Sleeping Bag,8,129.00,0.00,1032.00,C0030,A. Okafor
+SO-00059,2026-02-27,West,Partner,Accessories,Trail Headlamp,5,39.00,0.05,185.25,C0133,B. Lindqvist
+SO-01285,2026-02-27,South,Online,Apparel,Storm Shell Jacket,5,189.00,0.15,803.25,C0088,B. Lindqvist
+SO-00453,2026-02-28,East,Retail,Camping,Summit Sleeping Bag,8,129.00,0.15,877.20,C0095,A. Okafor
+SO-00721,2026-02-28,South,Retail,Footwear,Granite Hiking Boot,6,165.00,0.05,940.50,C0009,F. Alvarez
+SO-00925,2026-02-28,South,Retail,Accessories,Trail Headlamp,4,39.00,0.15,132.60,C0076,E. Tanaka
+SO-00996,2026-02-28,North,Partner,Apparel,Trek Pants,8,95.00,0.00,760.00,C0046,F. Alvarez
+SO-01175,2026-02-28,West,Retail,Accessories,Day Pack 22L,13,85.00,0.00,1105.00,C0090,F. Alvarez
+SO-01227,2026-02-28,West,Partner,Apparel,Trek Pants,14,95.00,0.00,1330.00,C0112,F. Alvarez
+SO-01364,2026-02-28,North,Online,Footwear,Granite Hiking Boot,7,165.00,0.05,1097.25,C0160,A. Okafor
+SO-01097,2026-03-01,East,Online,Camping,Ridgeline Tent 2P,2,249.00,0.15,423.30,C0052,B. Lindqvist
+SO-01112,2026-03-01,East,Online,Apparel,Trek Pants,5,95.00,0.00,475.00,C0121,F. Alvarez
+SO-01164,2026-03-01,South,Online,Footwear,Creek Trail Runner,2,120.00,0.05,228.00,C0005,D. Moreau
+SO-01261,2026-03-01,East,Online,Footwear,Granite Hiking Boot,5,165.00,0.10,742.50,C0168,C. Haddad
+SO-00395,2026-03-02,South,Partner,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0044,D. Moreau
+SO-00549,2026-03-02,East,Retail,Camping,Trail Stove,5,64.00,0.05,304.00,C0086,E. Tanaka
+SO-00998,2026-03-02,North,Retail,Camping,Trail Stove,11,64.00,0.15,598.40,C0030,F. Alvarez
+SO-01043,2026-03-02,South,Online,Apparel,Storm Shell Jacket,3,189.00,0.10,510.30,C0060,B. Lindqvist
+SO-01340,2026-03-02,East,Partner,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0130,A. Okafor
+SO-01456,2026-03-02,South,Online,Apparel,Trek Pants,5,95.00,0.15,403.75,C0098,E. Tanaka
+SO-00291,2026-03-03,East,Retail,Camping,Trail Stove,5,64.00,0.15,272.00,C0095,C. Haddad
+SO-00323,2026-03-03,South,Partner,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0050,A. Okafor
+SO-00093,2026-03-04,South,Online,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0106,D. Moreau
+SO-00199,2026-03-04,West,Retail,Accessories,Day Pack 22L,4,85.00,0.10,306.00,C0010,C. Haddad
+SO-00459,2026-03-04,West,Partner,Apparel,Merino Base Layer,1,79.00,0.00,79.00,C0037,E. Tanaka
+SO-00790,2026-03-04,West,Retail,Accessories,Insulated Bottle,6,28.00,0.00,168.00,C0017,C. Haddad
+SO-01062,2026-03-04,East,Partner,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0116,A. Okafor
+SO-01243,2026-03-04,East,Online,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0079,F. Alvarez
+SO-01371,2026-03-04,North,Retail,Camping,Trail Stove,7,64.00,0.15,380.80,C0054,A. Okafor
+SO-00102,2026-03-05,South,Online,Accessories,Insulated Bottle,6,28.00,0.05,159.60,C0141,E. Tanaka
+SO-00222,2026-03-05,South,Online,Apparel,Merino Base Layer,4,79.00,0.00,316.00,C0089,B. Lindqvist
+SO-00245,2026-03-05,South,Partner,Footwear,Creek Trail Runner,4,120.00,0.00,480.00,C0033,E. Tanaka
+SO-00248,2026-03-05,East,Online,Accessories,Insulated Bottle,4,28.00,0.10,100.80,C0139,E. Tanaka
+SO-00311,2026-03-05,South,Online,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0057,E. Tanaka
+SO-00378,2026-03-05,West,Retail,Accessories,Trail Headlamp,12,39.00,0.00,468.00,C0091,B. Lindqvist
+SO-01042,2026-03-05,North,Online,Apparel,Merino Base Layer,8,79.00,0.00,632.00,C0164,B. Lindqvist
+SO-01187,2026-03-05,East,Online,Footwear,Granite Hiking Boot,7,165.00,0.10,1039.50,C0174,F. Alvarez
+SO-01238,2026-03-05,West,Partner,Camping,Trail Stove,11,64.00,0.15,598.40,C0143,C. Haddad
+SO-00266,2026-03-06,South,Retail,Apparel,Trek Pants,6,95.00,0.00,570.00,C0141,D. Moreau
+SO-00273,2026-03-06,West,Online,Apparel,Merino Base Layer,5,79.00,0.10,355.50,C0026,E. Tanaka
+SO-00377,2026-03-06,South,Retail,Footwear,Creek Trail Runner,7,120.00,0.05,798.00,C0092,B. Lindqvist
+SO-00158,2026-03-07,South,Online,Footwear,Granite Hiking Boot,1,165.00,0.10,148.50,C0098,B. Lindqvist
+SO-00497,2026-03-07,North,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0059,F. Alvarez
+SO-00842,2026-03-07,West,Retail,Accessories,Day Pack 22L,16,85.00,0.00,1360.00,C0109,B. Lindqvist
+SO-01147,2026-03-07,North,Partner,Apparel,Storm Shell Jacket,11,189.00,0.15,1767.15,C0170,E. Tanaka
+SO-01294,2026-03-07,South,Online,Footwear,Creek Trail Runner,8,120.00,0.10,864.00,C0057,D. Moreau
+SO-01296,2026-03-07,North,Partner,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0164,D. Moreau
+SO-01345,2026-03-07,East,Partner,Accessories,Trail Headlamp,8,39.00,0.10,280.80,C0167,D. Moreau
+SO-01421,2026-03-07,West,Retail,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0041,A. Okafor
+SO-00215,2026-03-08,South,Retail,Apparel,Storm Shell Jacket,6,189.00,0.05,1077.30,C0162,E. Tanaka
+SO-00631,2026-03-08,East,Online,Accessories,Trail Headlamp,6,39.00,0.05,222.30,C0086,B. Lindqvist
+SO-00818,2026-03-08,East,Online,Camping,Trail Stove,5,64.00,0.05,304.00,C0074,C. Haddad
+SO-00856,2026-03-08,South,Online,Apparel,Trek Pants,9,95.00,0.00,855.00,C0044,D. Moreau
+SO-00869,2026-03-08,East,Partner,Apparel,Trek Pants,4,95.00,0.00,380.00,C0012,D. Moreau
+SO-00231,2026-03-09,South,Online,Footwear,Creek Trail Runner,3,120.00,0.00,360.00,C0093,D. Moreau
+SO-00177,2026-03-10,North,Partner,Apparel,Merino Base Layer,8,79.00,0.00,632.00,C0160,F. Alvarez
+SO-00313,2026-03-10,West,Retail,Footwear,Granite Hiking Boot,3,165.00,0.05,470.25,C0026,B. Lindqvist
+SO-00449,2026-03-10,South,Retail,Apparel,Trek Pants,7,95.00,0.00,665.00,C0147,A. Okafor
+SO-00784,2026-03-10,East,Online,Apparel,Trek Pants,8,95.00,0.00,760.00,C0154,F. Alvarez
+SO-01120,2026-03-10,South,Online,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0033,C. Haddad
+SO-01196,2026-03-10,North,Online,Apparel,Trek Pants,4,95.00,0.00,380.00,C0084,D. Moreau
+SO-01441,2026-03-10,West,Online,Apparel,Merino Base Layer,9,79.00,0.00,711.00,C0148,E. Tanaka
+SO-00119,2026-03-11,West,Retail,Apparel,Storm Shell Jacket,9,189.00,0.10,1530.90,C0165,D. Moreau
+SO-00494,2026-03-11,North,Online,Apparel,Trek Pants,5,95.00,0.00,475.00,C0054,E. Tanaka
+SO-00725,2026-03-11,South,Online,Apparel,Merino Base Layer,8,79.00,0.00,632.00,C0098,B. Lindqvist
+SO-00910,2026-03-11,South,Partner,Accessories,Insulated Bottle,2,28.00,0.10,50.40,C0035,E. Tanaka
+SO-01101,2026-03-11,East,Partner,Footwear,Granite Hiking Boot,3,165.00,0.00,495.00,C0138,C. Haddad
+SO-01439,2026-03-11,West,Partner,Camping,Trail Stove,9,64.00,0.15,489.60,C0166,E. Tanaka
+SO-00461,2026-03-12,East,Online,Apparel,Storm Shell Jacket,13,189.00,0.00,2457.00,C0086,C. Haddad
+SO-00600,2026-03-12,East,Retail,Accessories,Day Pack 22L,12,85.00,0.15,867.00,C0150,B. Lindqvist
+SO-00949,2026-03-12,East,Online,Footwear,Granite Hiking Boot,10,165.00,0.00,1650.00,C0070,C. Haddad
+SO-01106,2026-03-12,North,Retail,Camping,Summit Sleeping Bag,1,129.00,0.15,109.65,C0032,B. Lindqvist
+SO-01153,2026-03-12,East,Retail,Camping,Ridgeline Tent 2P,4,249.00,0.10,896.40,C0070,D. Moreau
+SO-01458,2026-03-12,East,Online,Apparel,Trek Pants,5,95.00,0.00,475.00,C0083,D. Moreau
+SO-00049,2026-03-13,West,Partner,Accessories,Insulated Bottle,8,28.00,0.05,212.80,C0017,E. Tanaka
+SO-00233,2026-03-13,North,Partner,Footwear,Creek Trail Runner,11,120.00,0.05,1254.00,C0171,B. Lindqvist
+SO-00379,2026-03-13,North,Partner,Apparel,Trek Pants,8,95.00,0.15,646.00,C0123,D. Moreau
+SO-00510,2026-03-13,East,Online,Footwear,Granite Hiking Boot,15,165.00,0.00,2475.00,C0083,F. Alvarez
+SO-00640,2026-03-13,North,Retail,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0177,F. Alvarez
+SO-00752,2026-03-13,North,Partner,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0046,E. Tanaka
+SO-00815,2026-03-13,East,Online,Footwear,Creek Trail Runner,1,120.00,0.10,108.00,C0001,E. Tanaka
+SO-00261,2026-03-14,West,Retail,Accessories,Day Pack 22L,16,85.00,0.15,1156.00,C0124,A. Okafor
+SO-00436,2026-03-14,West,Online,Camping,Ridgeline Tent 2P,11,249.00,0.00,2739.00,C0013,F. Alvarez
+SO-00701,2026-03-14,North,Online,Camping,Trail Stove,15,64.00,0.15,816.00,C0084,D. Moreau
+SO-00794,2026-03-14,South,Partner,Camping,Summit Sleeping Bag,5,129.00,0.15,548.25,C0016,B. Lindqvist
+SO-00946,2026-03-14,South,Retail,Apparel,Trek Pants,7,95.00,0.05,631.75,C0060,A. Okafor
+SO-01152,2026-03-14,East,Online,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0038,C. Haddad
+SO-00092,2026-03-15,North,Retail,Apparel,Merino Base Layer,4,79.00,0.00,316.00,C0101,F. Alvarez
+SO-00362,2026-03-15,East,Online,Camping,Trail Stove,5,64.00,0.05,304.00,C0029,D. Moreau
+SO-00988,2026-03-15,South,Partner,Apparel,Trek Pants,4,95.00,0.10,342.00,C0102,E. Tanaka
+SO-01184,2026-03-15,North,Retail,Apparel,Trek Pants,3,95.00,0.00,285.00,C0067,E. Tanaka
+SO-01207,2026-03-15,South,Retail,Accessories,Insulated Bottle,4,28.00,0.00,112.00,C0173,F. Alvarez
+SO-01259,2026-03-15,East,Partner,Camping,Trail Stove,12,64.00,0.15,652.80,C0119,C. Haddad
+SO-00968,2026-03-16,South,Retail,Camping,Trail Stove,3,64.00,0.05,182.40,C0058,A. Okafor
+SO-01256,2026-03-16,West,Partner,Apparel,Trek Pants,7,95.00,0.15,565.25,C0124,F. Alvarez
+SO-01405,2026-03-16,West,Partner,Footwear,Granite Hiking Boot,14,165.00,0.15,1963.50,C0100,F. Alvarez
+SO-00045,2026-03-17,South,Retail,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0093,C. Haddad
+SO-00078,2026-03-17,North,Partner,Apparel,Trek Pants,8,95.00,0.15,646.00,C0145,C. Haddad
+SO-00293,2026-03-17,East,Retail,Footwear,Creek Trail Runner,5,120.00,0.00,600.00,C0079,E. Tanaka
+SO-00702,2026-03-17,West,Retail,Apparel,Merino Base Layer,11,79.00,0.10,782.10,C0131,C. Haddad
+SO-00733,2026-03-17,West,Partner,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0148,E. Tanaka
+SO-00893,2026-03-17,West,Partner,Camping,Summit Sleeping Bag,7,129.00,0.15,767.55,C0176,D. Moreau
+SO-01017,2026-03-17,South,Partner,Apparel,Trek Pants,8,95.00,0.00,760.00,C0093,D. Moreau
+SO-00358,2026-03-18,East,Online,Footwear,Granite Hiking Boot,3,165.00,0.00,495.00,C0025,A. Okafor
+SO-00401,2026-03-18,West,Online,Accessories,Trail Headlamp,12,39.00,0.10,421.20,C0165,E. Tanaka
+SO-00645,2026-03-18,West,Online,Camping,Ridgeline Tent 2P,6,249.00,0.15,1269.90,C0078,C. Haddad
+SO-00886,2026-03-18,West,Partner,Camping,Summit Sleeping Bag,9,129.00,0.15,986.85,C0007,C. Haddad
+SO-00104,2026-03-19,North,Retail,Footwear,Creek Trail Runner,2,120.00,0.00,240.00,C0080,E. Tanaka
+SO-00310,2026-03-19,East,Retail,Apparel,Trek Pants,3,95.00,0.00,285.00,C0158,B. Lindqvist
+SO-00517,2026-03-19,East,Online,Footwear,Granite Hiking Boot,8,165.00,0.15,1122.00,C0062,C. Haddad
+SO-00621,2026-03-19,West,Online,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0008,E. Tanaka
+SO-00711,2026-03-19,South,Partner,Accessories,Day Pack 22L,7,85.00,0.00,595.00,C0102,F. Alvarez
+SO-00823,2026-03-19,South,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0180,A. Okafor
+SO-01010,2026-03-19,West,Retail,Footwear,Granite Hiking Boot,8,165.00,0.10,1188.00,C0028,F. Alvarez
+SO-01414,2026-03-19,East,Online,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0065,F. Alvarez
+SO-00041,2026-03-20,West,Retail,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0026,B. Lindqvist
+SO-00052,2026-03-20,East,Online,Camping,Trail Stove,10,64.00,0.05,608.00,C0003,B. Lindqvist
+SO-00060,2026-03-20,East,Partner,Camping,Trail Stove,6,64.00,0.05,364.80,C0116,A. Okafor
+SO-00573,2026-03-20,East,Online,Accessories,Day Pack 22L,10,85.00,0.15,722.50,C0029,C. Haddad
+SO-00832,2026-03-20,South,Online,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0135,C. Haddad
+SO-01095,2026-03-20,West,Partner,Accessories,Day Pack 22L,17,85.00,0.00,1445.00,C0077,F. Alvarez
+SO-01189,2026-03-20,North,Online,Apparel,Merino Base Layer,5,79.00,0.00,395.00,C0002,E. Tanaka
+SO-01410,2026-03-20,East,Online,Apparel,Storm Shell Jacket,7,189.00,0.00,1323.00,C0061,E. Tanaka
+SO-00540,2026-03-21,North,Partner,Apparel,Trek Pants,5,95.00,0.15,403.75,C0002,E. Tanaka
+SO-00714,2026-03-21,North,Partner,Footwear,Granite Hiking Boot,4,165.00,0.00,660.00,C0075,B. Lindqvist
+SO-00905,2026-03-21,West,Online,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0078,C. Haddad
+SO-01107,2026-03-21,East,Retail,Footwear,Creek Trail Runner,8,120.00,0.00,960.00,C0151,A. Okafor
+SO-01413,2026-03-21,North,Partner,Accessories,Insulated Bottle,9,28.00,0.15,214.20,C0066,A. Okafor
+SO-00065,2026-03-22,West,Retail,Accessories,Trail Headlamp,10,39.00,0.10,351.00,C0099,B. Lindqvist
+SO-00126,2026-03-22,West,Retail,Camping,Summit Sleeping Bag,8,129.00,0.10,928.80,C0017,C. Haddad
+SO-00182,2026-03-22,West,Partner,Accessories,Insulated Bottle,13,28.00,0.10,327.60,C0143,B. Lindqvist
+SO-00318,2026-03-22,South,Partner,Apparel,Merino Base Layer,1,79.00,0.15,67.15,C0126,E. Tanaka
+SO-00433,2026-03-22,North,Partner,Apparel,Trek Pants,12,95.00,0.00,1140.00,C0128,B. Lindqvist
+SO-00470,2026-03-22,North,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0073,D. Moreau
+SO-00715,2026-03-22,East,Online,Footwear,Granite Hiking Boot,10,165.00,0.10,1485.00,C0023,A. Okafor
+SO-00930,2026-03-22,West,Partner,Apparel,Trek Pants,7,95.00,0.15,565.25,C0055,B. Lindqvist
+SO-00971,2026-03-22,East,Retail,Camping,Summit Sleeping Bag,2,129.00,0.00,258.00,C0079,A. Okafor
+SO-01011,2026-03-22,South,Retail,Camping,Ridgeline Tent 2P,8,249.00,0.10,1792.80,C0102,A. Okafor
+SO-01277,2026-03-22,North,Online,Footwear,Granite Hiking Boot,5,165.00,0.05,783.75,C0171,F. Alvarez
+SO-00844,2026-03-23,North,Online,Footwear,Granite Hiking Boot,7,165.00,0.05,1097.25,C0049,D. Moreau
+SO-01449,2026-03-23,West,Partner,Footwear,Creek Trail Runner,5,120.00,0.05,570.00,C0090,B. Lindqvist
+SO-00667,2026-03-24,West,Partner,Accessories,Trail Headlamp,13,39.00,0.15,430.95,C0019,A. Okafor
+SO-00766,2026-03-24,North,Partner,Apparel,Storm Shell Jacket,7,189.00,0.10,1190.70,C0097,C. Haddad
+SO-00861,2026-03-24,North,Retail,Accessories,Day Pack 22L,4,85.00,0.15,289.00,C0059,E. Tanaka
+SO-00866,2026-03-24,South,Retail,Footwear,Creek Trail Runner,6,120.00,0.05,684.00,C0085,E. Tanaka
+SO-00913,2026-03-24,East,Partner,Camping,Ridgeline Tent 2P,10,249.00,0.00,2490.00,C0004,F. Alvarez
+SO-00972,2026-03-24,North,Online,Apparel,Trek Pants,3,95.00,0.00,285.00,C0101,E. Tanaka
+SO-01155,2026-03-24,East,Partner,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0029,A. Okafor
+SO-00295,2026-03-25,North,Partner,Footwear,Granite Hiking Boot,1,165.00,0.10,148.50,C0097,F. Alvarez
+SO-01034,2026-03-25,North,Online,Apparel,Trek Pants,7,95.00,0.00,665.00,C0067,F. Alvarez
+SO-01037,2026-03-25,South,Partner,Accessories,Insulated Bottle,6,28.00,0.10,151.20,C0044,B. Lindqvist
+SO-01053,2026-03-25,East,Online,Apparel,Merino Base Layer,8,79.00,0.00,632.00,C0121,C. Haddad
+SO-01341,2026-03-25,East,Partner,Accessories,Insulated Bottle,8,28.00,0.00,224.00,C0012,A. Okafor
+SO-00070,2026-03-26,East,Retail,Apparel,Storm Shell Jacket,12,189.00,0.15,1927.80,C0083,E. Tanaka
+SO-00325,2026-03-26,East,Online,Accessories,Trail Headlamp,11,39.00,0.05,407.55,C0167,B. Lindqvist
+SO-00407,2026-03-26,North,Online,Accessories,Trail Headlamp,9,39.00,0.10,315.90,C0040,F. Alvarez
+SO-00454,2026-03-26,North,Partner,Accessories,Day Pack 22L,3,85.00,0.15,216.75,C0011,F. Alvarez
+SO-00458,2026-03-26,North,Retail,Camping,Trail Stove,9,64.00,0.05,547.20,C0030,F. Alvarez
+SO-00622,2026-03-26,South,Retail,Apparel,Merino Base Layer,3,79.00,0.00,237.00,C0122,D. Moreau
+SO-01007,2026-03-26,East,Retail,Camping,Summit Sleeping Bag,8,129.00,0.00,1032.00,C0014,D. Moreau
+SO-01078,2026-03-26,West,Partner,Footwear,Granite Hiking Boot,5,165.00,0.10,742.50,C0108,C. Haddad
+SO-01218,2026-03-26,East,Online,Accessories,Trail Headlamp,9,39.00,0.10,315.90,C0018,F. Alvarez
+SO-01275,2026-03-26,North,Retail,Camping,Summit Sleeping Bag,6,129.00,0.15,657.90,C0160,F. Alvarez
+SO-01293,2026-03-26,West,Retail,Accessories,Day Pack 22L,9,85.00,0.10,688.50,C0078,B. Lindqvist
+SO-01440,2026-03-26,East,Online,Footwear,Granite Hiking Boot,6,165.00,0.15,841.50,C0113,A. Okafor
+SO-00026,2026-03-27,West,Retail,Accessories,Insulated Bottle,8,28.00,0.10,201.60,C0051,D. Moreau
+SO-00088,2026-03-27,South,Partner,Footwear,Creek Trail Runner,1,120.00,0.05,114.00,C0035,B. Lindqvist
+SO-00151,2026-03-27,North,Retail,Accessories,Day Pack 22L,9,85.00,0.00,765.00,C0160,D. Moreau
+SO-00226,2026-03-27,West,Online,Camping,Trail Stove,12,64.00,0.15,652.80,C0161,C. Haddad
+SO-00256,2026-03-27,South,Online,Footwear,Granite Hiking Boot,10,165.00,0.00,1650.00,C0060,B. Lindqvist
+SO-01018,2026-03-27,East,Retail,Accessories,Insulated Bottle,6,28.00,0.10,151.20,C0025,F. Alvarez
+SO-00058,2026-03-28,North,Partner,Footwear,Granite Hiking Boot,7,165.00,0.05,1097.25,C0103,F. Alvarez
+SO-00535,2026-03-28,South,Retail,Accessories,Insulated Bottle,10,28.00,0.05,266.00,C0035,D. Moreau
+SO-00976,2026-03-28,West,Online,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0112,F. Alvarez
+SO-01408,2026-03-28,West,Online,Accessories,Trail Headlamp,11,39.00,0.15,364.65,C0165,D. Moreau
+SO-01460,2026-03-28,West,Online,Footwear,Creek Trail Runner,2,120.00,0.00,240.00,C0047,D. Moreau
+SO-00663,2026-03-29,East,Partner,Camping,Trail Stove,5,64.00,0.00,320.00,C0129,E. Tanaka
+SO-00700,2026-03-29,South,Retail,Footwear,Granite Hiking Boot,3,165.00,0.00,495.00,C0157,F. Alvarez
+SO-01349,2026-03-29,West,Online,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0153,D. Moreau
+SO-00046,2026-03-30,West,Online,Apparel,Trek Pants,12,95.00,0.00,1140.00,C0045,F. Alvarez
+SO-00986,2026-03-30,North,Partner,Footwear,Creek Trail Runner,9,120.00,0.00,1080.00,C0140,C. Haddad
+SO-01056,2026-03-30,East,Online,Camping,Summit Sleeping Bag,5,129.00,0.00,645.00,C0018,A. Okafor
+SO-01202,2026-03-30,North,Partner,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0067,D. Moreau
+SO-01409,2026-03-30,East,Retail,Footwear,Granite Hiking Boot,6,165.00,0.15,841.50,C0083,C. Haddad
+SO-00096,2026-03-31,North,Retail,Camping,Trail Stove,3,64.00,0.15,163.20,C0145,A. Okafor
+SO-00112,2026-03-31,West,Retail,Apparel,Trek Pants,17,95.00,0.00,1615.00,C0166,B. Lindqvist
+SO-00336,2026-03-31,South,Retail,Camping,Ridgeline Tent 2P,1,249.00,0.00,249.00,C0024,F. Alvarez
+SO-00348,2026-03-31,West,Retail,Apparel,Trek Pants,3,95.00,0.00,285.00,C0108,A. Okafor
+SO-00556,2026-03-31,South,Retail,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0126,B. Lindqvist
+SO-00826,2026-03-31,South,Online,Accessories,Insulated Bottle,8,28.00,0.05,212.80,C0085,D. Moreau
+SO-00836,2026-03-31,South,Online,Camping,Ridgeline Tent 2P,1,249.00,0.10,224.10,C0058,C. Haddad
+SO-00892,2026-03-31,North,Retail,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0140,F. Alvarez
+SO-01130,2026-03-31,South,Retail,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0136,C. Haddad
+SO-01330,2026-03-31,West,Partner,Accessories,Day Pack 22L,11,85.00,0.00,935.00,C0090,C. Haddad
+SO-01411,2026-03-31,South,Partner,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0024,B. Lindqvist
+SO-00374,2026-04-01,South,Retail,Camping,Trail Stove,8,64.00,0.05,486.40,C0022,A. Okafor
+SO-01154,2026-04-01,East,Partner,Footwear,Granite Hiking Boot,4,165.00,0.15,561.00,C0151,C. Haddad
+SO-01180,2026-04-01,East,Online,Camping,Ridgeline Tent 2P,11,249.00,0.00,2739.00,C0061,C. Haddad
+SO-00363,2026-04-02,South,Retail,Camping,Trail Stove,7,64.00,0.00,448.00,C0173,A. Okafor
+SO-00529,2026-04-02,West,Partner,Accessories,Trail Headlamp,14,39.00,0.00,546.00,C0109,D. Moreau
+SO-00753,2026-04-02,South,Retail,Apparel,Trek Pants,3,95.00,0.00,285.00,C0093,A. Okafor
+SO-00852,2026-04-02,West,Online,Footwear,Creek Trail Runner,3,120.00,0.00,360.00,C0081,E. Tanaka
+SO-01321,2026-04-02,South,Online,Accessories,Trail Headlamp,2,39.00,0.15,66.30,C0098,D. Moreau
+SO-00315,2026-04-03,North,Online,Accessories,Trail Headlamp,6,39.00,0.15,198.90,C0075,F. Alvarez
+SO-00344,2026-04-03,North,Partner,Footwear,Creek Trail Runner,8,120.00,0.00,960.00,C0101,C. Haddad
+SO-00533,2026-04-03,East,Online,Camping,Ridgeline Tent 2P,12,249.00,0.00,2988.00,C0129,D. Moreau
+SO-00897,2026-04-03,East,Retail,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0006,A. Okafor
+SO-01401,2026-04-03,South,Partner,Accessories,Trail Headlamp,7,39.00,0.10,245.70,C0005,B. Lindqvist
+SO-01407,2026-04-03,West,Partner,Accessories,Insulated Bottle,12,28.00,0.05,319.20,C0161,F. Alvarez
+SO-01446,2026-04-03,West,Online,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0131,E. Tanaka
+SO-01493,2026-04-03,West,Partner,Apparel,Trek Pants,12,95.00,0.00,1140.00,C0133,E. Tanaka
+SO-00213,2026-04-04,North,Retail,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0172,D. Moreau
+SO-00456,2026-04-04,South,Online,Accessories,Day Pack 22L,4,85.00,0.00,340.00,C0147,A. Okafor
+SO-00747,2026-04-04,West,Partner,Footwear,Granite Hiking Boot,8,165.00,0.15,1122.00,C0013,B. Lindqvist
+SO-00875,2026-04-04,West,Partner,Accessories,Day Pack 22L,14,85.00,0.05,1130.50,C0041,A. Okafor
+SO-00043,2026-04-05,South,Online,Accessories,Trail Headlamp,3,39.00,0.00,117.00,C0057,F. Alvarez
+SO-00204,2026-04-05,South,Online,Footwear,Granite Hiking Boot,5,165.00,0.15,701.25,C0088,F. Alvarez
+SO-00696,2026-04-05,South,Partner,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0087,A. Okafor
+SO-01242,2026-04-05,West,Retail,Accessories,Trail Headlamp,6,39.00,0.00,234.00,C0153,C. Haddad
+SO-00224,2026-04-06,South,Online,Apparel,Storm Shell Jacket,2,189.00,0.00,378.00,C0092,F. Alvarez
+SO-00343,2026-04-06,East,Retail,Apparel,Merino Base Layer,6,79.00,0.00,474.00,C0048,F. Alvarez
+SO-00028,2026-04-07,South,Retail,Accessories,Insulated Bottle,4,28.00,0.00,112.00,C0093,D. Moreau
+SO-00098,2026-04-07,East,Partner,Accessories,Trail Headlamp,8,39.00,0.05,296.40,C0006,D. Moreau
+SO-00131,2026-04-07,East,Retail,Apparel,Merino Base Layer,1,79.00,0.00,79.00,C0119,E. Tanaka
+SO-00434,2026-04-07,South,Partner,Camping,Summit Sleeping Bag,9,129.00,0.10,1044.90,C0147,B. Lindqvist
+SO-00881,2026-04-07,East,Partner,Apparel,Storm Shell Jacket,7,189.00,0.00,1323.00,C0129,D. Moreau
+SO-01156,2026-04-07,East,Partner,Camping,Ridgeline Tent 2P,5,249.00,0.15,1058.25,C0169,E. Tanaka
+SO-01384,2026-04-07,East,Partner,Accessories,Insulated Bottle,5,28.00,0.00,140.00,C0052,B. Lindqvist
+SO-00144,2026-04-08,South,Retail,Apparel,Storm Shell Jacket,6,189.00,0.10,1020.60,C0039,B. Lindqvist
+SO-00697,2026-04-08,South,Partner,Apparel,Storm Shell Jacket,9,189.00,0.00,1701.00,C0146,E. Tanaka
+SO-01212,2026-04-08,South,Online,Apparel,Merino Base Layer,2,79.00,0.00,158.00,C0087,D. Moreau
+SO-00099,2026-04-09,North,Online,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0115,A. Okafor
+SO-00240,2026-04-09,East,Partner,Accessories,Day Pack 22L,5,85.00,0.00,425.00,C0151,D. Moreau
+SO-00320,2026-04-09,North,Online,Accessories,Day Pack 22L,9,85.00,0.00,765.00,C0042,D. Moreau
+SO-00571,2026-04-09,South,Online,Camping,Ridgeline Tent 2P,4,249.00,0.00,996.00,C0039,F. Alvarez
+SO-00723,2026-04-09,South,Partner,Footwear,Creek Trail Runner,7,120.00,0.10,756.00,C0092,F. Alvarez
+SO-00817,2026-04-09,East,Partner,Footwear,Creek Trail Runner,8,120.00,0.10,864.00,C0038,E. Tanaka
+SO-01228,2026-04-09,West,Partner,Camping,Trail Stove,8,64.00,0.15,435.20,C0037,A. Okafor
+SO-01236,2026-04-09,South,Partner,Apparel,Merino Base Layer,4,79.00,0.15,268.60,C0087,C. Haddad
+SO-00074,2026-04-10,East,Retail,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0130,F. Alvarez
+SO-00268,2026-04-10,West,Retail,Apparel,Storm Shell Jacket,5,189.00,0.10,850.50,C0110,F. Alvarez
+SO-00489,2026-04-10,South,Retail,Accessories,Trail Headlamp,12,39.00,0.00,468.00,C0024,E. Tanaka
+SO-00597,2026-04-10,North,Partner,Accessories,Day Pack 22L,7,85.00,0.15,505.75,C0021,C. Haddad
+SO-00887,2026-04-10,South,Online,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0147,F. Alvarez
+SO-01137,2026-04-10,West,Online,Camping,Summit Sleeping Bag,1,129.00,0.00,129.00,C0090,F. Alvarez
+SO-01159,2026-04-10,South,Partner,Footwear,Creek Trail Runner,6,120.00,0.10,648.00,C0135,D. Moreau
+SO-01278,2026-04-10,North,Retail,Apparel,Trek Pants,8,95.00,0.00,760.00,C0103,A. Okafor
+SO-01338,2026-04-10,North,Partner,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0032,A. Okafor
+SO-01393,2026-04-10,West,Partner,Accessories,Insulated Bottle,12,28.00,0.05,319.20,C0176,D. Moreau
+SO-00197,2026-04-11,West,Partner,Apparel,Trek Pants,12,95.00,0.15,969.00,C0108,F. Alvarez
+SO-00301,2026-04-11,East,Online,Footwear,Creek Trail Runner,8,120.00,0.00,960.00,C0113,F. Alvarez
+SO-00506,2026-04-11,East,Online,Camping,Ridgeline Tent 2P,7,249.00,0.10,1568.70,C0062,A. Okafor
+SO-00007,2026-04-12,West,Retail,Accessories,Insulated Bottle,4,28.00,0.15,95.20,C0037,D. Moreau
+SO-00040,2026-04-12,South,Partner,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0050,B. Lindqvist
+SO-00712,2026-04-12,South,Retail,Camping,Trail Stove,6,64.00,0.05,364.80,C0064,B. Lindqvist
+SO-00726,2026-04-12,North,Partner,Apparel,Merino Base Layer,2,79.00,0.00,158.00,C0159,D. Moreau
+SO-01249,2026-04-12,North,Online,Apparel,Trek Pants,8,95.00,0.05,722.00,C0128,A. Okafor
+SO-00387,2026-04-13,South,Partner,Footwear,Creek Trail Runner,2,120.00,0.15,204.00,C0144,A. Okafor
+SO-00686,2026-04-13,West,Retail,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0077,A. Okafor
+SO-00964,2026-04-13,West,Partner,Apparel,Storm Shell Jacket,12,189.00,0.00,2268.00,C0143,C. Haddad
+SO-00069,2026-04-14,South,Retail,Accessories,Trail Headlamp,10,39.00,0.00,390.00,C0157,E. Tanaka
+SO-00116,2026-04-14,West,Retail,Footwear,Granite Hiking Boot,4,165.00,0.00,660.00,C0137,B. Lindqvist
+SO-00406,2026-04-14,West,Partner,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0045,B. Lindqvist
+SO-00708,2026-04-14,North,Online,Camping,Summit Sleeping Bag,9,129.00,0.10,1044.90,C0134,C. Haddad
+SO-00741,2026-04-14,West,Retail,Camping,Summit Sleeping Bag,22,129.00,0.00,2838.00,C0078,F. Alvarez
+SO-00219,2026-04-15,West,Retail,Accessories,Insulated Bottle,5,28.00,0.05,133.00,C0143,A. Okafor
+SO-00648,2026-04-15,West,Partner,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0096,B. Lindqvist
+SO-00929,2026-04-15,South,Partner,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0136,F. Alvarez
+SO-01383,2026-04-15,North,Retail,Footwear,Granite Hiking Boot,7,165.00,0.10,1039.50,C0030,F. Alvarez
+SO-01473,2026-04-15,East,Online,Footwear,Creek Trail Runner,8,120.00,0.05,912.00,C0168,B. Lindqvist
+SO-00123,2026-04-16,North,Partner,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0142,A. Okafor
+SO-00471,2026-04-16,East,Online,Accessories,Day Pack 22L,8,85.00,0.10,612.00,C0139,F. Alvarez
+SO-00488,2026-04-16,North,Retail,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0011,C. Haddad
+SO-00499,2026-04-17,East,Partner,Camping,Summit Sleeping Bag,7,129.00,0.10,812.70,C0014,D. Moreau
+SO-00572,2026-04-17,North,Retail,Apparel,Storm Shell Jacket,4,189.00,0.00,756.00,C0002,F. Alvarez
+SO-01297,2026-04-17,South,Online,Apparel,Trek Pants,9,95.00,0.00,855.00,C0036,C. Haddad
+SO-01459,2026-04-17,West,Retail,Footwear,Granite Hiking Boot,10,165.00,0.00,1650.00,C0077,E. Tanaka
+SO-00357,2026-04-18,South,Partner,Footwear,Creek Trail Runner,9,120.00,0.15,918.00,C0141,E. Tanaka
+SO-00584,2026-04-18,West,Partner,Accessories,Day Pack 22L,11,85.00,0.05,888.25,C0153,E. Tanaka
+SO-00791,2026-04-18,South,Online,Camping,Ridgeline Tent 2P,1,249.00,0.00,249.00,C0050,D. Moreau
+SO-01177,2026-04-18,East,Online,Accessories,Trail Headlamp,2,39.00,0.00,78.00,C0025,A. Okafor
+SO-01336,2026-04-18,East,Partner,Accessories,Day Pack 22L,7,85.00,0.00,595.00,C0052,E. Tanaka
+SO-01485,2026-04-18,South,Online,Apparel,Merino Base Layer,5,79.00,0.05,375.25,C0005,B. Lindqvist
+SO-00011,2026-04-19,East,Partner,Apparel,Merino Base Layer,5,79.00,0.10,355.50,C0070,F. Alvarez
+SO-00375,2026-04-19,South,Partner,Accessories,Insulated Bottle,10,28.00,0.05,266.00,C0156,E. Tanaka
+SO-00552,2026-04-19,East,Retail,Accessories,Insulated Bottle,2,28.00,0.00,56.00,C0038,B. Lindqvist
+SO-00653,2026-04-19,South,Online,Footwear,Granite Hiking Boot,3,165.00,0.10,445.50,C0034,E. Tanaka
+SO-01232,2026-04-19,West,Retail,Accessories,Insulated Bottle,16,28.00,0.00,448.00,C0161,D. Moreau
+SO-00210,2026-04-20,South,Online,Apparel,Trek Pants,11,95.00,0.00,1045.00,C0044,D. Moreau
+SO-00265,2026-04-20,South,Online,Camping,Trail Stove,3,64.00,0.05,182.40,C0092,B. Lindqvist
+SO-00353,2026-04-20,North,Retail,Apparel,Merino Base Layer,4,79.00,0.00,316.00,C0063,D. Moreau
+SO-00937,2026-04-20,South,Partner,Footwear,Granite Hiking Boot,5,165.00,0.10,742.50,C0157,E. Tanaka
+SO-01103,2026-04-20,North,Partner,Footwear,Creek Trail Runner,5,120.00,0.10,540.00,C0002,B. Lindqvist
+SO-01475,2026-04-20,West,Online,Accessories,Trail Headlamp,14,39.00,0.05,518.70,C0051,C. Haddad
+SO-00178,2026-04-21,East,Online,Accessories,Insulated Bottle,11,28.00,0.15,261.80,C0029,D. Moreau
+SO-00267,2026-04-21,East,Partner,Apparel,Trek Pants,7,95.00,0.00,665.00,C0169,D. Moreau
+SO-00306,2026-04-21,East,Retail,Accessories,Trail Headlamp,6,39.00,0.10,210.60,C0163,E. Tanaka
+SO-00644,2026-04-21,North,Partner,Footwear,Creek Trail Runner,8,120.00,0.10,864.00,C0027,F. Alvarez
+SO-00763,2026-04-21,East,Partner,Footwear,Granite Hiking Boot,15,165.00,0.15,2103.75,C0014,F. Alvarez
+SO-00803,2026-04-21,North,Partner,Camping,Trail Stove,4,64.00,0.15,217.60,C0068,B. Lindqvist
+SO-00472,2026-04-22,East,Online,Apparel,Storm Shell Jacket,15,189.00,0.10,2551.50,C0139,E. Tanaka
+SO-00577,2026-04-22,East,Retail,Apparel,Merino Base Layer,5,79.00,0.15,335.75,C0025,B. Lindqvist
+SO-00652,2026-04-22,North,Retail,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0101,D. Moreau
+SO-00873,2026-04-22,South,Online,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0147,C. Haddad
+SO-01451,2026-04-22,North,Retail,Footwear,Granite Hiking Boot,1,165.00,0.10,148.50,C0097,C. Haddad
+SO-00008,2026-04-23,North,Retail,Accessories,Trail Headlamp,14,39.00,0.05,518.70,C0027,F. Alvarez
+SO-00223,2026-04-23,North,Retail,Camping,Trail Stove,9,64.00,0.00,576.00,C0075,E. Tanaka
+SO-00427,2026-04-23,South,Partner,Accessories,Day Pack 22L,1,85.00,0.00,85.00,C0180,C. Haddad
+SO-00435,2026-04-23,East,Retail,Accessories,Insulated Bottle,7,28.00,0.10,176.40,C0023,B. Lindqvist
+SO-00729,2026-04-23,East,Retail,Accessories,Trail Headlamp,8,39.00,0.15,265.20,C0048,A. Okafor
+SO-01135,2026-04-23,North,Retail,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0011,F. Alvarez
+SO-01211,2026-04-23,North,Online,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0040,B. Lindqvist
+SO-01298,2026-04-23,North,Retail,Accessories,Day Pack 22L,3,85.00,0.15,216.75,C0021,C. Haddad
+SO-00322,2026-04-24,East,Online,Apparel,Trek Pants,2,95.00,0.15,161.50,C0004,C. Haddad
+SO-00704,2026-04-24,East,Online,Camping,Summit Sleeping Bag,6,129.00,0.00,774.00,C0012,D. Moreau
+SO-01300,2026-04-24,North,Online,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0175,D. Moreau
+SO-00203,2026-04-25,North,Online,Camping,Summit Sleeping Bag,9,129.00,0.10,1044.90,C0046,A. Okafor
+SO-00546,2026-04-25,West,Partner,Apparel,Merino Base Layer,11,79.00,0.10,782.10,C0010,D. Moreau
+SO-00595,2026-04-25,West,Partner,Apparel,Trek Pants,13,95.00,0.05,1173.25,C0008,E. Tanaka
+SO-01264,2026-04-25,South,Retail,Apparel,Storm Shell Jacket,2,189.00,0.10,340.20,C0087,A. Okafor
+SO-01428,2026-04-25,South,Online,Footwear,Granite Hiking Boot,4,165.00,0.00,660.00,C0034,B. Lindqvist
+SO-00212,2026-04-26,West,Online,Footwear,Granite Hiking Boot,10,165.00,0.05,1567.50,C0015,F. Alvarez
+SO-00415,2026-04-26,South,Online,Footwear,Granite Hiking Boot,11,165.00,0.05,1724.25,C0136,A. Okafor
+SO-00606,2026-04-26,East,Online,Camping,Ridgeline Tent 2P,18,249.00,0.05,4257.90,C0038,D. Moreau
+SO-00900,2026-04-26,South,Online,Apparel,Trek Pants,5,95.00,0.15,403.75,C0089,B. Lindqvist
+SO-00042,2026-04-27,East,Partner,Footwear,Granite Hiking Boot,8,165.00,0.15,1122.00,C0138,F. Alvarez
+SO-00089,2026-04-27,West,Retail,Apparel,Storm Shell Jacket,10,189.00,0.10,1701.00,C0110,A. Okafor
+SO-00303,2026-04-27,East,Partner,Footwear,Creek Trail Runner,12,120.00,0.00,1440.00,C0095,B. Lindqvist
+SO-00632,2026-04-27,North,Online,Accessories,Day Pack 22L,9,85.00,0.05,726.75,C0046,A. Okafor
+SO-00678,2026-04-27,West,Partner,Footwear,Granite Hiking Boot,9,165.00,0.05,1410.75,C0124,B. Lindqvist
+SO-00839,2026-04-27,West,Online,Accessories,Trail Headlamp,17,39.00,0.05,629.85,C0143,A. Okafor
+SO-01131,2026-04-27,South,Online,Footwear,Granite Hiking Boot,7,165.00,0.05,1097.25,C0155,D. Moreau
+SO-00159,2026-04-28,South,Partner,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0024,E. Tanaka
+SO-00164,2026-04-28,North,Retail,Footwear,Granite Hiking Boot,10,165.00,0.00,1650.00,C0027,E. Tanaka
+SO-00243,2026-04-28,West,Retail,Accessories,Trail Headlamp,7,39.00,0.05,259.35,C0031,C. Haddad
+SO-00309,2026-04-28,North,Online,Apparel,Trek Pants,7,95.00,0.15,565.25,C0175,C. Haddad
+SO-00329,2026-04-28,South,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0157,E. Tanaka
+SO-00428,2026-04-28,West,Retail,Apparel,Trek Pants,5,95.00,0.05,451.25,C0031,C. Haddad
+SO-00691,2026-04-28,North,Partner,Apparel,Merino Base Layer,6,79.00,0.10,426.60,C0172,A. Okafor
+SO-00955,2026-04-28,West,Retail,Accessories,Day Pack 22L,13,85.00,0.00,1105.00,C0137,F. Alvarez
+SO-00107,2026-04-29,West,Online,Accessories,Trail Headlamp,10,39.00,0.00,390.00,C0078,E. Tanaka
+SO-00235,2026-04-29,South,Online,Accessories,Insulated Bottle,7,28.00,0.10,176.40,C0162,E. Tanaka
+SO-00307,2026-04-29,North,Online,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0159,E. Tanaka
+SO-00698,2026-04-29,West,Partner,Apparel,Storm Shell Jacket,4,189.00,0.10,680.40,C0133,F. Alvarez
+SO-00798,2026-04-29,East,Partner,Accessories,Insulated Bottle,4,28.00,0.05,106.40,C0095,A. Okafor
+SO-00975,2026-04-29,East,Retail,Accessories,Trail Headlamp,1,39.00,0.00,39.00,C0138,B. Lindqvist
+SO-01071,2026-04-29,North,Retail,Accessories,Day Pack 22L,8,85.00,0.00,680.00,C0073,C. Haddad
+SO-01115,2026-04-29,West,Online,Accessories,Trail Headlamp,3,39.00,0.00,117.00,C0047,A. Okafor
+SO-00097,2026-04-30,South,Partner,Accessories,Insulated Bottle,1,28.00,0.15,23.80,C0155,E. Tanaka
+SO-00350,2026-04-30,East,Retail,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0107,B. Lindqvist
+SO-00402,2026-04-30,East,Retail,Footwear,Granite Hiking Boot,6,165.00,0.15,841.50,C0168,A. Okafor
+SO-00481,2026-04-30,South,Online,Camping,Ridgeline Tent 2P,7,249.00,0.05,1655.85,C0098,D. Moreau
+SO-00534,2026-04-30,East,Online,Camping,Trail Stove,10,64.00,0.00,640.00,C0003,E. Tanaka
+SO-00596,2026-04-30,East,Online,Accessories,Day Pack 22L,12,85.00,0.05,969.00,C0119,E. Tanaka
+SO-00770,2026-04-30,East,Retail,Apparel,Trek Pants,5,95.00,0.00,475.00,C0079,C. Haddad
+SO-01023,2026-04-30,North,Partner,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0053,A. Okafor
+SO-01110,2026-04-30,East,Partner,Apparel,Trek Pants,9,95.00,0.00,855.00,C0070,F. Alvarez
+SO-01268,2026-04-30,North,Retail,Camping,Ridgeline Tent 2P,4,249.00,0.05,946.20,C0030,F. Alvarez
+SO-00009,2026-05-01,South,Partner,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0076,F. Alvarez
+SO-00272,2026-05-01,South,Online,Apparel,Trek Pants,12,95.00,0.10,1026.00,C0072,E. Tanaka
+SO-00346,2026-05-01,South,Retail,Camping,Summit Sleeping Bag,14,129.00,0.00,1806.00,C0064,D. Moreau
+SO-00730,2026-05-01,South,Retail,Apparel,Trek Pants,6,95.00,0.15,484.50,C0009,A. Okafor
+SO-01288,2026-05-01,East,Partner,Footwear,Granite Hiking Boot,12,165.00,0.00,1980.00,C0158,E. Tanaka
+SO-00340,2026-05-02,East,Partner,Accessories,Day Pack 22L,10,85.00,0.15,722.50,C0116,A. Okafor
+SO-00666,2026-05-02,South,Partner,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0076,F. Alvarez
+SO-00903,2026-05-02,East,Online,Footwear,Granite Hiking Boot,4,165.00,0.05,627.00,C0048,C. Haddad
+SO-01165,2026-05-02,South,Partner,Footwear,Creek Trail Runner,4,120.00,0.10,432.00,C0111,C. Haddad
+SO-01435,2026-05-02,East,Partner,Accessories,Insulated Bottle,7,28.00,0.15,166.60,C0095,E. Tanaka
+SO-00270,2026-05-03,West,Retail,Camping,Trail Stove,16,64.00,0.15,870.40,C0100,E. Tanaka
+SO-00355,2026-05-03,North,Retail,Accessories,Trail Headlamp,12,39.00,0.15,397.80,C0123,A. Okafor
+SO-00754,2026-05-03,North,Online,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0082,B. Lindqvist
+SO-01036,2026-05-03,South,Online,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0173,D. Moreau
+SO-01329,2026-05-03,East,Online,Footwear,Granite Hiking Boot,1,165.00,0.00,165.00,C0151,B. Lindqvist
+SO-01346,2026-05-03,South,Partner,Footwear,Creek Trail Runner,11,120.00,0.15,1122.00,C0092,A. Okafor
+SO-01469,2026-05-03,North,Retail,Accessories,Insulated Bottle,15,28.00,0.15,357.00,C0071,E. Tanaka
+SO-00018,2026-05-04,East,Partner,Camping,Trail Stove,4,64.00,0.00,256.00,C0003,F. Alvarez
+SO-00036,2026-05-04,West,Partner,Apparel,Storm Shell Jacket,12,189.00,0.00,2268.00,C0047,B. Lindqvist
+SO-00801,2026-05-04,East,Online,Footwear,Granite Hiking Boot,16,165.00,0.00,2640.00,C0118,D. Moreau
+SO-01005,2026-05-04,South,Partner,Camping,Ridgeline Tent 2P,1,249.00,0.15,211.65,C0085,E. Tanaka
+SO-01057,2026-05-04,West,Retail,Camping,Ridgeline Tent 2P,17,249.00,0.00,4233.00,C0110,A. Okafor
+SO-01417,2026-05-04,East,Online,Apparel,Storm Shell Jacket,10,189.00,0.00,1890.00,C0023,D. Moreau
+SO-00382,2026-05-05,South,Retail,Footwear,Granite Hiking Boot,9,165.00,0.00,1485.00,C0156,E. Tanaka
+SO-00443,2026-05-05,South,Partner,Apparel,Storm Shell Jacket,8,189.00,0.15,1285.20,C0098,A. Okafor
+SO-00627,2026-05-05,South,Retail,Accessories,Trail Headlamp,6,39.00,0.00,234.00,C0157,D. Moreau
+SO-00679,2026-05-05,South,Online,Accessories,Insulated Bottle,7,28.00,0.10,176.40,C0098,D. Moreau
+SO-01030,2026-05-05,East,Online,Camping,Trail Stove,25,64.00,0.15,1360.00,C0048,E. Tanaka
+SO-01337,2026-05-05,North,Online,Accessories,Insulated Bottle,1,28.00,0.00,28.00,C0021,E. Tanaka
+SO-01415,2026-05-05,South,Partner,Footwear,Creek Trail Runner,12,120.00,0.10,1296.00,C0141,B. Lindqvist
+SO-00202,2026-05-06,East,Online,Footwear,Creek Trail Runner,12,120.00,0.15,1224.00,C0074,D. Moreau
+SO-00749,2026-05-06,West,Retail,Apparel,Trek Pants,8,95.00,0.05,722.00,C0110,B. Lindqvist
+SO-01075,2026-05-06,North,Partner,Footwear,Granite Hiking Boot,6,165.00,0.05,940.50,C0177,E. Tanaka
+SO-00512,2026-05-07,South,Online,Camping,Trail Stove,4,64.00,0.15,217.60,C0036,D. Moreau
+SO-00977,2026-05-07,North,Partner,Apparel,Storm Shell Jacket,1,189.00,0.05,179.55,C0002,C. Haddad
+SO-01129,2026-05-07,South,Retail,Accessories,Trail Headlamp,4,39.00,0.15,132.60,C0147,F. Alvarez
+SO-01150,2026-05-07,East,Partner,Footwear,Granite Hiking Boot,19,165.00,0.00,3135.00,C0163,E. Tanaka
+SO-01276,2026-05-07,East,Retail,Footwear,Creek Trail Runner,15,120.00,0.00,1800.00,C0167,E. Tanaka
+SO-00020,2026-05-08,East,Online,Camping,Ridgeline Tent 2P,4,249.00,0.00,996.00,C0014,B. Lindqvist
+SO-00447,2026-05-08,South,Retail,Apparel,Storm Shell Jacket,5,189.00,0.05,897.75,C0016,C. Haddad
+SO-00515,2026-05-08,East,Retail,Accessories,Day Pack 22L,7,85.00,0.05,565.25,C0086,F. Alvarez
+SO-00547,2026-05-08,South,Online,Apparel,Storm Shell Jacket,4,189.00,0.10,680.40,C0033,B. Lindqvist
+SO-00562,2026-05-08,South,Online,Apparel,Trek Pants,9,95.00,0.05,812.25,C0020,E. Tanaka
+SO-00746,2026-05-08,North,Online,Footwear,Granite Hiking Boot,11,165.00,0.00,1815.00,C0105,B. Lindqvist
+SO-00967,2026-05-08,South,Retail,Accessories,Trail Headlamp,14,39.00,0.15,464.10,C0179,E. Tanaka
+SO-01024,2026-05-08,West,Partner,Camping,Summit Sleeping Bag,15,129.00,0.00,1935.00,C0007,A. Okafor
+SO-01185,2026-05-08,East,Retail,Apparel,Storm Shell Jacket,13,189.00,0.10,2211.30,C0001,D. Moreau
+SO-00675,2026-05-09,North,Online,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0160,B. Lindqvist
+SO-00924,2026-05-09,West,Retail,Apparel,Storm Shell Jacket,9,189.00,0.05,1615.95,C0153,B. Lindqvist
+SO-00979,2026-05-09,North,Retail,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0002,C. Haddad
+SO-01083,2026-05-09,West,Partner,Camping,Trail Stove,20,64.00,0.10,1152.00,C0047,A. Okafor
+SO-00181,2026-05-10,East,Retail,Camping,Summit Sleeping Bag,1,129.00,0.10,116.10,C0029,A. Okafor
+SO-00331,2026-05-10,East,Online,Camping,Trail Stove,6,64.00,0.15,326.40,C0023,D. Moreau
+SO-00445,2026-05-10,East,Partner,Accessories,Trail Headlamp,16,39.00,0.00,624.00,C0048,B. Lindqvist
+SO-00585,2026-05-10,South,Retail,Accessories,Day Pack 22L,9,85.00,0.15,650.25,C0152,C. Haddad
+SO-00633,2026-05-10,West,Partner,Accessories,Trail Headlamp,25,39.00,0.00,975.00,C0096,E. Tanaka
+SO-00864,2026-05-10,South,Online,Accessories,Trail Headlamp,2,39.00,0.10,70.20,C0034,D. Moreau
+SO-01295,2026-05-10,West,Online,Camping,Trail Stove,14,64.00,0.15,761.60,C0125,D. Moreau
+SO-00146,2026-05-11,West,Retail,Accessories,Trail Headlamp,18,39.00,0.10,631.80,C0178,C. Haddad
+SO-01134,2026-05-11,East,Online,Footwear,Granite Hiking Boot,8,165.00,0.15,1122.00,C0150,F. Alvarez
+SO-00127,2026-05-12,North,Online,Accessories,Day Pack 22L,6,85.00,0.00,510.00,C0094,C. Haddad
+SO-00214,2026-05-12,North,Retail,Apparel,Trek Pants,7,95.00,0.00,665.00,C0094,E. Tanaka
+SO-00257,2026-05-12,North,Online,Accessories,Day Pack 22L,10,85.00,0.15,722.50,C0030,D. Moreau
+SO-00659,2026-05-12,South,Partner,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0098,E. Tanaka
+SO-00736,2026-05-12,East,Online,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0113,B. Lindqvist
+SO-01234,2026-05-12,North,Retail,Camping,Summit Sleeping Bag,16,129.00,0.00,2064.00,C0032,A. Okafor
+SO-01262,2026-05-12,North,Online,Footwear,Granite Hiking Boot,14,165.00,0.00,2310.00,C0075,D. Moreau
+SO-00263,2026-05-13,South,Online,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0085,E. Tanaka
+SO-00409,2026-05-13,West,Online,Accessories,Insulated Bottle,11,28.00,0.00,308.00,C0148,E. Tanaka
+SO-00483,2026-05-13,East,Partner,Camping,Ridgeline Tent 2P,5,249.00,0.10,1120.50,C0139,D. Moreau
+SO-00536,2026-05-13,South,Retail,Apparel,Storm Shell Jacket,3,189.00,0.10,510.30,C0111,B. Lindqvist
+SO-01118,2026-05-13,North,Partner,Accessories,Insulated Bottle,11,28.00,0.00,308.00,C0030,B. Lindqvist
+SO-00509,2026-05-14,North,Online,Apparel,Merino Base Layer,12,79.00,0.00,948.00,C0084,F. Alvarez
+SO-00611,2026-05-14,South,Retail,Camping,Trail Stove,14,64.00,0.00,896.00,C0126,D. Moreau
+SO-00739,2026-05-14,East,Retail,Footwear,Creek Trail Runner,9,120.00,0.00,1080.00,C0169,F. Alvarez
+SO-00874,2026-05-14,East,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0118,F. Alvarez
+SO-01470,2026-05-14,South,Retail,Camping,Trail Stove,12,64.00,0.00,768.00,C0104,C. Haddad
+SO-00594,2026-05-15,West,Partner,Apparel,Trek Pants,1,95.00,0.00,95.00,C0143,F. Alvarez
+SO-00771,2026-05-15,West,Online,Apparel,Storm Shell Jacket,19,189.00,0.05,3411.45,C0017,B. Lindqvist
+SO-01216,2026-05-15,South,Partner,Apparel,Merino Base Layer,3,79.00,0.00,237.00,C0104,C. Haddad
+SO-00649,2026-05-16,West,Online,Apparel,Storm Shell Jacket,20,189.00,0.00,3780.00,C0143,B. Lindqvist
+SO-00717,2026-05-16,East,Retail,Footwear,Granite Hiking Boot,4,165.00,0.15,561.00,C0004,C. Haddad
+SO-01265,2026-05-16,West,Retail,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0090,D. Moreau
+SO-01286,2026-05-16,West,Retail,Accessories,Day Pack 22L,3,85.00,0.10,229.50,C0124,D. Moreau
+SO-01499,2026-05-16,North,Online,Camping,Ridgeline Tent 2P,10,249.00,0.00,2490.00,C0084,E. Tanaka
+SO-00252,2026-05-17,West,Retail,Apparel,Merino Base Layer,4,79.00,0.10,284.40,C0148,A. Okafor
+SO-00312,2026-05-17,North,Retail,Accessories,Trail Headlamp,14,39.00,0.10,491.40,C0080,C. Haddad
+SO-00997,2026-05-17,West,Retail,Footwear,Creek Trail Runner,5,120.00,0.05,570.00,C0028,F. Alvarez
+SO-00999,2026-05-17,East,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0116,F. Alvarez
+SO-01142,2026-05-17,South,Online,Footwear,Granite Hiking Boot,2,165.00,0.15,280.50,C0036,F. Alvarez
+SO-01360,2026-05-17,East,Partner,Accessories,Day Pack 22L,10,85.00,0.00,850.00,C0138,A. Okafor
+SO-01402,2026-05-17,South,Partner,Accessories,Insulated Bottle,7,28.00,0.15,166.60,C0035,F. Alvarez
+SO-00216,2026-05-18,South,Partner,Footwear,Granite Hiking Boot,12,165.00,0.10,1782.00,C0126,F. Alvarez
+SO-00217,2026-05-18,West,Retail,Apparel,Storm Shell Jacket,6,189.00,0.05,1077.30,C0055,A. Okafor
+SO-00276,2026-05-18,South,Online,Accessories,Insulated Bottle,14,28.00,0.15,333.20,C0098,D. Moreau
+SO-00501,2026-05-18,North,Partner,Accessories,Trail Headlamp,11,39.00,0.00,429.00,C0171,A. Okafor
+SO-01280,2026-05-18,North,Online,Accessories,Insulated Bottle,10,28.00,0.00,280.00,C0080,C. Haddad
+SO-00084,2026-05-19,North,Online,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0073,E. Tanaka
+SO-00278,2026-05-20,West,Online,Apparel,Trek Pants,10,95.00,0.00,950.00,C0031,D. Moreau
+SO-00542,2026-05-20,North,Retail,Accessories,Day Pack 22L,8,85.00,0.15,578.00,C0134,B. Lindqvist
+SO-00695,2026-05-20,East,Online,Accessories,Insulated Bottle,16,28.00,0.00,448.00,C0014,F. Alvarez
+SO-00995,2026-05-20,South,Retail,Accessories,Day Pack 22L,9,85.00,0.15,650.25,C0152,D. Moreau
+SO-01077,2026-05-20,North,Online,Accessories,Insulated Bottle,14,28.00,0.10,352.80,C0068,B. Lindqvist
+SO-01474,2026-05-20,North,Partner,Camping,Trail Stove,1,64.00,0.15,54.40,C0101,B. Lindqvist
+SO-00073,2026-05-21,East,Online,Camping,Ridgeline Tent 2P,18,249.00,0.05,4257.90,C0048,B. Lindqvist
+SO-00410,2026-05-21,South,Partner,Camping,Trail Stove,5,64.00,0.00,320.00,C0122,C. Haddad
+SO-00735,2026-05-21,East,Online,Camping,Trail Stove,12,64.00,0.00,768.00,C0074,E. Tanaka
+SO-01306,2026-05-21,South,Online,Accessories,Trail Headlamp,12,39.00,0.15,397.80,C0076,E. Tanaka
+SO-00228,2026-05-22,North,Retail,Apparel,Storm Shell Jacket,12,189.00,0.00,2268.00,C0171,B. Lindqvist
+SO-00367,2026-05-22,West,Retail,Accessories,Day Pack 22L,1,85.00,0.10,76.50,C0047,B. Lindqvist
+SO-01133,2026-05-22,North,Online,Camping,Trail Stove,11,64.00,0.15,598.40,C0097,A. Okafor
+SO-01388,2026-05-22,South,Retail,Footwear,Creek Trail Runner,6,120.00,0.15,612.00,C0009,D. Moreau
+SO-00191,2026-05-23,West,Online,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0008,D. Moreau
+SO-00475,2026-05-23,North,Retail,Footwear,Granite Hiking Boot,10,165.00,0.05,1567.50,C0097,B. Lindqvist
+SO-00521,2026-05-23,South,Partner,Footwear,Granite Hiking Boot,5,165.00,0.10,742.50,C0102,D. Moreau
+SO-00797,2026-05-23,North,Partner,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0040,E. Tanaka
+SO-01127,2026-05-23,North,Retail,Apparel,Merino Base Layer,4,79.00,0.15,268.60,C0170,B. Lindqvist
+SO-01325,2026-05-23,South,Partner,Accessories,Insulated Bottle,5,28.00,0.15,119.00,C0020,B. Lindqvist
+SO-00062,2026-05-24,South,Partner,Accessories,Insulated Bottle,8,28.00,0.00,224.00,C0022,C. Haddad
+SO-00244,2026-05-24,West,Partner,Camping,Trail Stove,14,64.00,0.15,761.60,C0013,A. Okafor
+SO-00867,2026-05-24,North,Online,Apparel,Storm Shell Jacket,17,189.00,0.15,2731.05,C0011,C. Haddad
+SO-01096,2026-05-24,North,Online,Footwear,Granite Hiking Boot,9,165.00,0.10,1336.50,C0030,C. Haddad
+SO-01327,2026-05-24,North,Online,Accessories,Day Pack 22L,10,85.00,0.05,807.50,C0160,E. Tanaka
+SO-00558,2026-05-25,South,Retail,Accessories,Trail Headlamp,4,39.00,0.10,140.40,C0076,E. Tanaka
+SO-01012,2026-05-25,West,Partner,Apparel,Merino Base Layer,24,79.00,0.00,1896.00,C0026,F. Alvarez
+SO-01029,2026-05-25,South,Partner,Apparel,Trek Pants,8,95.00,0.00,760.00,C0162,B. Lindqvist
+SO-01093,2026-05-25,North,Partner,Footwear,Granite Hiking Boot,3,165.00,0.10,445.50,C0175,C. Haddad
+SO-01314,2026-05-25,West,Online,Footwear,Creek Trail Runner,19,120.00,0.00,2280.00,C0112,D. Moreau
+SO-00619,2026-05-26,West,Online,Accessories,Day Pack 22L,14,85.00,0.00,1190.00,C0055,C. Haddad
+SO-01190,2026-05-26,South,Retail,Camping,Trail Stove,4,64.00,0.00,256.00,C0093,C. Haddad
+SO-01213,2026-05-26,North,Partner,Accessories,Insulated Bottle,12,28.00,0.10,302.40,C0073,E. Tanaka
+SO-01266,2026-05-26,South,Partner,Apparel,Merino Base Layer,3,79.00,0.00,237.00,C0146,D. Moreau
+SO-00208,2026-05-27,South,Retail,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0033,C. Haddad
+SO-00450,2026-05-27,East,Retail,Camping,Trail Stove,9,64.00,0.10,518.40,C0138,C. Haddad
+SO-00500,2026-05-27,South,Partner,Accessories,Insulated Bottle,12,28.00,0.15,285.60,C0057,C. Haddad
+SO-01370,2026-05-27,South,Partner,Apparel,Merino Base Layer,9,79.00,0.10,639.90,C0106,D. Moreau
+SO-01124,2026-05-28,South,Partner,Apparel,Trek Pants,4,95.00,0.05,361.00,C0098,B. Lindqvist
+SO-01291,2026-05-28,West,Retail,Accessories,Day Pack 22L,15,85.00,0.00,1275.00,C0178,E. Tanaka
+SO-00057,2026-05-29,West,Retail,Camping,Summit Sleeping Bag,20,129.00,0.10,2322.00,C0091,C. Haddad
+SO-00431,2026-05-29,East,Retail,Accessories,Insulated Bottle,11,28.00,0.15,261.80,C0018,B. Lindqvist
+SO-00565,2026-05-29,West,Online,Apparel,Trek Pants,3,95.00,0.00,285.00,C0051,B. Lindqvist
+SO-00994,2026-05-29,West,Partner,Camping,Trail Stove,6,64.00,0.15,326.40,C0051,F. Alvarez
+SO-00658,2026-05-30,East,Retail,Apparel,Storm Shell Jacket,10,189.00,0.05,1795.50,C0012,D. Moreau
+SO-00744,2026-05-30,East,Partner,Apparel,Storm Shell Jacket,11,189.00,0.00,2079.00,C0074,E. Tanaka
+SO-01048,2026-05-30,North,Partner,Apparel,Trek Pants,16,95.00,0.15,1292.00,C0032,D. Moreau
+SO-01443,2026-05-30,East,Retail,Camping,Trail Stove,16,64.00,0.00,1024.00,C0095,F. Alvarez
+SO-00132,2026-05-31,East,Online,Apparel,Trek Pants,13,95.00,0.00,1235.00,C0052,D. Moreau
+SO-00173,2026-05-31,East,Partner,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0052,C. Haddad
+SO-00618,2026-05-31,West,Online,Accessories,Day Pack 22L,17,85.00,0.10,1300.50,C0028,B. Lindqvist
+SO-00989,2026-05-31,East,Partner,Apparel,Trek Pants,12,95.00,0.15,969.00,C0174,E. Tanaka
+SO-01252,2026-05-31,West,Partner,Footwear,Creek Trail Runner,17,120.00,0.00,2040.00,C0015,C. Haddad
+SO-00091,2026-06-01,North,Online,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0049,A. Okafor
+SO-00827,2026-06-01,South,Partner,Camping,Ridgeline Tent 2P,4,249.00,0.00,996.00,C0089,D. Moreau
+SO-00953,2026-06-01,West,Partner,Accessories,Trail Headlamp,24,39.00,0.00,936.00,C0143,F. Alvarez
+SO-01174,2026-06-01,South,Partner,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0146,A. Okafor
+SO-00128,2026-06-02,South,Online,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0111,A. Okafor
+SO-00928,2026-06-02,West,Retail,Accessories,Day Pack 22L,17,85.00,0.00,1445.00,C0010,F. Alvarez
+SO-01186,2026-06-02,West,Online,Camping,Trail Stove,1,64.00,0.00,64.00,C0028,C. Haddad
+SO-00209,2026-06-03,West,Partner,Footwear,Granite Hiking Boot,5,165.00,0.00,825.00,C0007,F. Alvarez
+SO-00682,2026-06-03,South,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0085,C. Haddad
+SO-00837,2026-06-03,West,Retail,Accessories,Trail Headlamp,17,39.00,0.00,663.00,C0008,F. Alvarez
+SO-01201,2026-06-03,West,Partner,Footwear,Creek Trail Runner,16,120.00,0.00,1920.00,C0124,B. Lindqvist
+SO-01263,2026-06-03,North,Online,Accessories,Day Pack 22L,9,85.00,0.00,765.00,C0128,A. Okafor
+SO-01397,2026-06-03,West,Partner,Footwear,Granite Hiking Boot,20,165.00,0.10,2970.00,C0125,D. Moreau
+SO-00359,2026-06-04,South,Partner,Apparel,Merino Base Layer,5,79.00,0.00,395.00,C0022,F. Alvarez
+SO-00530,2026-06-04,East,Partner,Apparel,Storm Shell Jacket,19,189.00,0.00,3591.00,C0129,B. Lindqvist
+SO-00626,2026-06-04,South,Retail,Footwear,Granite Hiking Boot,5,165.00,0.15,701.25,C0058,F. Alvarez
+SO-00654,2026-06-04,North,Retail,Camping,Ridgeline Tent 2P,18,249.00,0.00,4482.00,C0049,D. Moreau
+SO-00668,2026-06-04,West,Partner,Camping,Ridgeline Tent 2P,14,249.00,0.00,3486.00,C0131,B. Lindqvist
+SO-00894,2026-06-04,South,Partner,Footwear,Granite Hiking Boot,5,165.00,0.05,783.75,C0044,C. Haddad
+SO-01049,2026-06-04,North,Retail,Footwear,Granite Hiking Boot,16,165.00,0.00,2640.00,C0177,A. Okafor
+SO-01429,2026-06-04,North,Partner,Apparel,Storm Shell Jacket,5,189.00,0.00,945.00,C0103,C. Haddad
+SO-00154,2026-06-05,East,Online,Apparel,Storm Shell Jacket,12,189.00,0.10,2041.20,C0006,B. Lindqvist
+SO-00412,2026-06-05,West,Partner,Accessories,Day Pack 22L,6,85.00,0.00,510.00,C0131,C. Haddad
+SO-01058,2026-06-05,East,Online,Footwear,Creek Trail Runner,6,120.00,0.05,684.00,C0079,E. Tanaka
+SO-01245,2026-06-05,West,Partner,Camping,Trail Stove,5,64.00,0.05,304.00,C0047,E. Tanaka
+SO-01494,2026-06-05,East,Partner,Camping,Trail Stove,10,64.00,0.05,608.00,C0065,C. Haddad
+SO-00365,2026-06-06,South,Retail,Accessories,Insulated Bottle,8,28.00,0.05,212.80,C0147,B. Lindqvist
+SO-00455,2026-06-06,South,Online,Accessories,Insulated Bottle,8,28.00,0.00,224.00,C0034,B. Lindqvist
+SO-00460,2026-06-06,East,Retail,Camping,Trail Stove,16,64.00,0.00,1024.00,C0119,F. Alvarez
+SO-00778,2026-06-06,West,Retail,Camping,Trail Stove,10,64.00,0.10,576.00,C0178,F. Alvarez
+SO-00834,2026-06-06,South,Online,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0072,F. Alvarez
+SO-00162,2026-06-07,West,Retail,Camping,Ridgeline Tent 2P,26,249.00,0.00,6474.00,C0137,E. Tanaka
+SO-00624,2026-06-07,West,Online,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0007,A. Okafor
+SO-00692,2026-06-07,North,Partner,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0134,E. Tanaka
+SO-00745,2026-06-07,South,Retail,Footwear,Creek Trail Runner,5,120.00,0.05,570.00,C0024,E. Tanaka
+SO-01267,2026-06-07,West,Partner,Apparel,Storm Shell Jacket,24,189.00,0.05,4309.20,C0017,B. Lindqvist
+SO-01398,2026-06-07,West,Online,Camping,Trail Stove,20,64.00,0.00,1280.00,C0109,C. Haddad
+SO-01403,2026-06-07,South,Retail,Camping,Summit Sleeping Bag,15,129.00,0.05,1838.25,C0087,C. Haddad
+SO-00044,2026-06-08,South,Online,Camping,Ridgeline Tent 2P,1,249.00,0.15,211.65,C0162,C. Haddad
+SO-00381,2026-06-08,South,Online,Apparel,Trek Pants,12,95.00,0.00,1140.00,C0135,D. Moreau
+SO-01225,2026-06-08,North,Partner,Accessories,Day Pack 22L,1,85.00,0.00,85.00,C0120,D. Moreau
+SO-01317,2026-06-08,East,Retail,Apparel,Merino Base Layer,10,79.00,0.05,750.50,C0139,A. Okafor
+SO-00333,2026-06-09,East,Online,Apparel,Merino Base Layer,2,79.00,0.10,142.20,C0014,B. Lindqvist
+SO-00411,2026-06-09,South,Retail,Apparel,Storm Shell Jacket,6,189.00,0.10,1020.60,C0102,A. Okafor
+SO-00440,2026-06-09,East,Retail,Accessories,Day Pack 22L,9,85.00,0.00,765.00,C0150,E. Tanaka
+SO-00800,2026-06-09,North,Retail,Accessories,Insulated Bottle,11,28.00,0.00,308.00,C0049,B. Lindqvist
+SO-00805,2026-06-09,North,Retail,Footwear,Creek Trail Runner,15,120.00,0.00,1800.00,C0172,D. Moreau
+SO-00940,2026-06-09,North,Online,Accessories,Day Pack 22L,12,85.00,0.10,918.00,C0067,B. Lindqvist
+SO-01284,2026-06-09,West,Retail,Accessories,Insulated Bottle,20,28.00,0.10,504.00,C0069,D. Moreau
+SO-01391,2026-06-09,South,Retail,Apparel,Merino Base Layer,6,79.00,0.00,474.00,C0156,D. Moreau
+SO-01418,2026-06-09,North,Retail,Footwear,Creek Trail Runner,10,120.00,0.15,1020.00,C0021,D. Moreau
+SO-00493,2026-06-10,South,Partner,Camping,Trail Stove,8,64.00,0.00,512.00,C0044,B. Lindqvist
+SO-00670,2026-06-10,East,Retail,Apparel,Storm Shell Jacket,10,189.00,0.00,1890.00,C0048,A. Okafor
+SO-00917,2026-06-10,North,Retail,Footwear,Creek Trail Runner,14,120.00,0.00,1680.00,C0177,E. Tanaka
+SO-01014,2026-06-10,North,Online,Footwear,Creek Trail Runner,13,120.00,0.00,1560.00,C0140,A. Okafor
+SO-01356,2026-06-10,South,Retail,Apparel,Trek Pants,8,95.00,0.05,722.00,C0157,C. Haddad
+SO-01434,2026-06-10,South,Online,Footwear,Creek Trail Runner,9,120.00,0.00,1080.00,C0022,A. Okafor
+SO-00225,2026-06-11,South,Online,Camping,Trail Stove,5,64.00,0.00,320.00,C0136,A. Okafor
+SO-00927,2026-06-11,West,Online,Apparel,Storm Shell Jacket,18,189.00,0.00,3402.00,C0149,E. Tanaka
+SO-00985,2026-06-11,West,Retail,Accessories,Day Pack 22L,9,85.00,0.05,726.75,C0096,A. Okafor
+SO-01123,2026-06-11,West,Online,Accessories,Insulated Bottle,14,28.00,0.15,333.20,C0125,E. Tanaka
+SO-00167,2026-06-12,West,Retail,Footwear,Granite Hiking Boot,19,165.00,0.15,2664.75,C0078,C. Haddad
+SO-00543,2026-06-12,East,Online,Footwear,Creek Trail Runner,10,120.00,0.15,1020.00,C0139,C. Haddad
+SO-00710,2026-06-12,East,Retail,Apparel,Trek Pants,9,95.00,0.10,769.50,C0139,F. Alvarez
+SO-00775,2026-06-12,North,Online,Camping,Trail Stove,11,64.00,0.00,704.00,C0172,D. Moreau
+SO-00795,2026-06-12,South,Online,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0020,A. Okafor
+SO-00835,2026-06-12,North,Partner,Apparel,Merino Base Layer,1,79.00,0.00,79.00,C0094,A. Okafor
+SO-01016,2026-06-12,East,Partner,Apparel,Trek Pants,16,95.00,0.00,1520.00,C0023,F. Alvarez
+SO-01136,2026-06-12,West,Retail,Footwear,Creek Trail Runner,8,120.00,0.05,912.00,C0108,C. Haddad
+SO-00352,2026-06-13,South,Online,Accessories,Insulated Bottle,3,28.00,0.15,71.40,C0152,C. Haddad
+SO-00664,2026-06-13,South,Online,Apparel,Trek Pants,6,95.00,0.00,570.00,C0152,E. Tanaka
+SO-00847,2026-06-13,West,Retail,Footwear,Creek Trail Runner,16,120.00,0.10,1728.00,C0010,B. Lindqvist
+SO-01117,2026-06-13,East,Online,Footwear,Granite Hiking Boot,21,165.00,0.15,2945.25,C0052,D. Moreau
+SO-01199,2026-06-13,North,Online,Accessories,Day Pack 22L,10,85.00,0.05,807.50,C0120,C. Haddad
+SO-01274,2026-06-13,East,Partner,Accessories,Trail Headlamp,9,39.00,0.10,315.90,C0118,F. Alvarez
+SO-01310,2026-06-13,South,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0020,D. Moreau
+SO-00152,2026-06-14,South,Retail,Apparel,Trek Pants,8,95.00,0.10,684.00,C0179,A. Okafor
+SO-00161,2026-06-14,South,Online,Accessories,Insulated Bottle,1,28.00,0.00,28.00,C0136,B. Lindqvist
+SO-00397,2026-06-14,North,Retail,Camping,Ridgeline Tent 2P,7,249.00,0.05,1655.85,C0132,F. Alvarez
+SO-01073,2026-06-14,East,Online,Apparel,Trek Pants,8,95.00,0.10,684.00,C0043,B. Lindqvist
+SO-00016,2026-06-15,South,Online,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0162,F. Alvarez
+SO-00166,2026-06-15,North,Partner,Camping,Summit Sleeping Bag,6,129.00,0.00,774.00,C0159,D. Moreau
+SO-01109,2026-06-15,East,Online,Camping,Summit Sleeping Bag,17,129.00,0.10,1973.70,C0004,B. Lindqvist
+SO-00035,2026-06-16,North,Online,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0145,B. Lindqvist
+SO-01351,2026-06-16,South,Partner,Apparel,Trek Pants,10,95.00,0.00,950.00,C0087,D. Moreau
+SO-01381,2026-06-16,South,Partner,Apparel,Merino Base Layer,10,79.00,0.00,790.00,C0076,A. Okafor
+SO-00133,2026-06-17,North,Partner,Accessories,Day Pack 22L,14,85.00,0.05,1130.50,C0123,A. Okafor
+SO-00570,2026-06-17,East,Retail,Camping,Ridgeline Tent 2P,12,249.00,0.00,2988.00,C0168,B. Lindqvist
+SO-00825,2026-06-17,North,Partner,Apparel,Trek Pants,10,95.00,0.05,902.50,C0067,E. Tanaka
+SO-00896,2026-06-17,South,Online,Accessories,Trail Headlamp,12,39.00,0.15,397.80,C0020,A. Okafor
+SO-01149,2026-06-17,North,Partner,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0067,B. Lindqvist
+SO-00371,2026-06-18,East,Partner,Footwear,Granite Hiking Boot,13,165.00,0.00,2145.00,C0130,A. Okafor
+SO-00586,2026-06-18,South,Online,Camping,Summit Sleeping Bag,9,129.00,0.00,1161.00,C0034,E. Tanaka
+SO-00719,2026-06-18,West,Online,Footwear,Creek Trail Runner,1,120.00,0.05,114.00,C0008,C. Haddad
+SO-00777,2026-06-18,South,Partner,Footwear,Creek Trail Runner,10,120.00,0.00,1200.00,C0141,F. Alvarez
+SO-00828,2026-06-18,West,Online,Accessories,Trail Headlamp,11,39.00,0.10,386.10,C0137,C. Haddad
+SO-00843,2026-06-18,South,Retail,Accessories,Trail Headlamp,5,39.00,0.00,195.00,C0044,C. Haddad
+SO-00916,2026-06-18,West,Partner,Apparel,Trek Pants,8,95.00,0.00,760.00,C0081,B. Lindqvist
+SO-00651,2026-06-19,North,Partner,Camping,Summit Sleeping Bag,6,129.00,0.10,696.60,C0175,E. Tanaka
+SO-01260,2026-06-19,North,Retail,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0054,D. Moreau
+SO-01392,2026-06-19,North,Retail,Camping,Trail Stove,17,64.00,0.15,924.80,C0164,A. Okafor
+SO-00425,2026-06-20,West,Online,Footwear,Creek Trail Runner,18,120.00,0.00,2160.00,C0051,E. Tanaka
+SO-00476,2026-06-20,North,Partner,Camping,Ridgeline Tent 2P,10,249.00,0.10,2241.00,C0082,B. Lindqvist
+SO-01163,2026-06-20,North,Online,Accessories,Day Pack 22L,14,85.00,0.15,1011.50,C0170,E. Tanaka
+SO-01273,2026-06-20,South,Partner,Accessories,Trail Headlamp,4,39.00,0.00,156.00,C0104,E. Tanaka
+SO-01308,2026-06-20,South,Online,Camping,Summit Sleeping Bag,12,129.00,0.05,1470.60,C0072,D. Moreau
+SO-00153,2026-06-21,East,Retail,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0052,A. Okafor
+SO-00685,2026-06-21,West,Partner,Camping,Trail Stove,20,64.00,0.15,1088.00,C0077,F. Alvarez
+SO-01425,2026-06-21,North,Retail,Apparel,Trek Pants,3,95.00,0.05,270.75,C0067,D. Moreau
+SO-01436,2026-06-21,North,Partner,Apparel,Storm Shell Jacket,8,189.00,0.10,1360.80,C0068,C. Haddad
+SO-00055,2026-06-22,West,Partner,Footwear,Granite Hiking Boot,9,165.00,0.05,1410.75,C0037,B. Lindqvist
+SO-00187,2026-06-22,East,Online,Apparel,Trek Pants,3,95.00,0.05,270.75,C0061,C. Haddad
+SO-00523,2026-06-22,North,Partner,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0171,A. Okafor
+SO-00566,2026-06-22,West,Online,Camping,Trail Stove,12,64.00,0.15,652.80,C0091,B. Lindqvist
+SO-00628,2026-06-22,South,Retail,Apparel,Merino Base Layer,13,79.00,0.05,975.65,C0020,F. Alvarez
+SO-00756,2026-06-22,West,Online,Camping,Summit Sleeping Bag,12,129.00,0.15,1315.80,C0010,C. Haddad
+SO-00914,2026-06-22,North,Online,Accessories,Trail Headlamp,10,39.00,0.05,370.50,C0105,E. Tanaka
+SO-00978,2026-06-22,South,Partner,Apparel,Storm Shell Jacket,11,189.00,0.00,2079.00,C0005,F. Alvarez
+SO-01055,2026-06-22,South,Partner,Camping,Ridgeline Tent 2P,11,249.00,0.10,2465.10,C0179,B. Lindqvist
+SO-01221,2026-06-22,West,Online,Camping,Summit Sleeping Bag,9,129.00,0.00,1161.00,C0178,A. Okafor
+SO-01237,2026-06-22,West,Retail,Accessories,Trail Headlamp,20,39.00,0.05,741.00,C0078,D. Moreau
+SO-00615,2026-06-23,West,Online,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0026,B. Lindqvist
+SO-00950,2026-06-23,South,Retail,Apparel,Storm Shell Jacket,4,189.00,0.15,642.60,C0036,F. Alvarez
+SO-01061,2026-06-23,North,Online,Camping,Summit Sleeping Bag,5,129.00,0.15,548.25,C0114,E. Tanaka
+SO-01104,2026-06-23,West,Retail,Apparel,Trek Pants,15,95.00,0.00,1425.00,C0047,A. Okafor
+SO-00239,2026-06-24,East,Retail,Accessories,Day Pack 22L,7,85.00,0.10,535.50,C0025,A. Okafor
+SO-00448,2026-06-24,West,Online,Accessories,Trail Headlamp,17,39.00,0.05,629.85,C0124,B. Lindqvist
+SO-00933,2026-06-24,South,Retail,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0020,F. Alvarez
+SO-00157,2026-06-25,West,Online,Accessories,Trail Headlamp,17,39.00,0.00,663.00,C0078,E. Tanaka
+SO-00560,2026-06-25,North,Online,Camping,Ridgeline Tent 2P,7,249.00,0.05,1655.85,C0114,E. Tanaka
+SO-00876,2026-06-25,North,Online,Apparel,Merino Base Layer,13,79.00,0.15,872.95,C0134,F. Alvarez
+SO-00948,2026-06-25,North,Partner,Accessories,Trail Headlamp,7,39.00,0.15,232.05,C0067,A. Okafor
+SO-00555,2026-06-26,East,Partner,Camping,Ridgeline Tent 2P,13,249.00,0.00,3237.00,C0151,F. Alvarez
+SO-00559,2026-06-26,East,Partner,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0163,D. Moreau
+SO-01070,2026-06-26,North,Partner,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0040,F. Alvarez
+SO-01139,2026-06-26,South,Partner,Camping,Trail Stove,10,64.00,0.00,640.00,C0156,D. Moreau
+SO-01307,2026-06-26,East,Retail,Accessories,Insulated Bottle,8,28.00,0.15,190.40,C0061,E. Tanaka
+SO-00168,2026-06-27,West,Retail,Footwear,Granite Hiking Boot,27,165.00,0.00,4455.00,C0081,D. Moreau
+SO-00347,2026-06-27,South,Partner,Accessories,Day Pack 22L,7,85.00,0.10,535.50,C0179,E. Tanaka
+SO-01141,2026-06-27,North,Retail,Camping,Ridgeline Tent 2P,8,249.00,0.05,1892.40,C0042,F. Alvarez
+SO-00192,2026-06-28,North,Online,Camping,Trail Stove,9,64.00,0.05,547.20,C0002,F. Alvarez
+SO-00601,2026-06-28,West,Online,Camping,Ridgeline Tent 2P,10,249.00,0.00,2490.00,C0131,C. Haddad
+SO-00882,2026-06-28,East,Online,Apparel,Trek Pants,10,95.00,0.00,950.00,C0127,D. Moreau
+SO-00918,2026-06-28,North,Online,Camping,Trail Stove,1,64.00,0.00,64.00,C0132,A. Okafor
+SO-01025,2026-06-28,West,Partner,Apparel,Storm Shell Jacket,8,189.00,0.05,1436.40,C0015,C. Haddad
+SO-01054,2026-06-28,West,Partner,Camping,Summit Sleeping Bag,10,129.00,0.00,1290.00,C0176,C. Haddad
+SO-01387,2026-06-28,North,Retail,Accessories,Day Pack 22L,9,85.00,0.05,726.75,C0059,B. Lindqvist
+SO-00258,2026-06-29,East,Partner,Apparel,Merino Base Layer,14,79.00,0.15,940.10,C0107,E. Tanaka
+SO-00548,2026-06-29,South,Retail,Accessories,Day Pack 22L,5,85.00,0.15,361.25,C0033,E. Tanaka
+SO-00608,2026-06-29,South,Retail,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0180,B. Lindqvist
+SO-00829,2026-06-29,North,Retail,Apparel,Merino Base Layer,13,79.00,0.00,1027.00,C0160,F. Alvarez
+SO-00025,2026-06-30,East,Partner,Apparel,Merino Base Layer,9,79.00,0.00,711.00,C0150,F. Alvarez
+SO-00111,2026-06-30,South,Online,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0022,D. Moreau
+SO-00207,2026-06-30,West,Partner,Footwear,Granite Hiking Boot,11,165.00,0.10,1633.50,C0110,E. Tanaka
+SO-00716,2026-06-30,West,Partner,Accessories,Day Pack 22L,1,85.00,0.00,85.00,C0069,A. Okafor
+SO-00824,2026-06-30,East,Online,Footwear,Granite Hiking Boot,7,165.00,0.15,981.75,C0052,C. Haddad
+SO-01114,2026-06-30,South,Online,Apparel,Storm Shell Jacket,7,189.00,0.00,1323.00,C0035,C. Haddad
+SO-00090,2026-07-01,North,Online,Footwear,Granite Hiking Boot,12,165.00,0.00,1980.00,C0071,F. Alvarez
+SO-00176,2026-07-01,North,Online,Camping,Summit Sleeping Bag,5,129.00,0.00,645.00,C0068,E. Tanaka
+SO-00296,2026-07-01,North,Retail,Accessories,Insulated Bottle,13,28.00,0.05,345.80,C0042,A. Okafor
+SO-00420,2026-07-01,South,Online,Footwear,Creek Trail Runner,15,120.00,0.00,1800.00,C0092,A. Okafor
+SO-00718,2026-07-01,North,Partner,Apparel,Trek Pants,7,95.00,0.05,631.75,C0067,A. Okafor
+SO-00961,2026-07-01,West,Online,Apparel,Storm Shell Jacket,4,189.00,0.05,718.20,C0017,E. Tanaka
+SO-00269,2026-07-02,North,Retail,Footwear,Creek Trail Runner,10,120.00,0.00,1200.00,C0171,D. Moreau
+SO-00316,2026-07-02,South,Partner,Apparel,Merino Base Layer,4,79.00,0.10,284.40,C0072,F. Alvarez
+SO-00495,2026-07-02,West,Online,Footwear,Creek Trail Runner,19,120.00,0.00,2280.00,C0081,B. Lindqvist
+SO-00672,2026-07-02,North,Partner,Apparel,Trek Pants,5,95.00,0.00,475.00,C0105,A. Okafor
+SO-01026,2026-07-02,West,Partner,Camping,Summit Sleeping Bag,18,129.00,0.15,1973.70,C0176,D. Moreau
+SO-01279,2026-07-02,West,Partner,Camping,Trail Stove,10,64.00,0.10,576.00,C0153,D. Moreau
+SO-01498,2026-07-02,North,Online,Camping,Summit Sleeping Bag,14,129.00,0.05,1715.70,C0071,D. Moreau
+SO-00569,2026-07-03,East,Retail,Camping,Ridgeline Tent 2P,21,249.00,0.15,4444.65,C0004,A. Okafor
+SO-00634,2026-07-03,East,Retail,Apparel,Storm Shell Jacket,9,189.00,0.10,1530.90,C0048,B. Lindqvist
+SO-01009,2026-07-03,East,Partner,Accessories,Insulated Bottle,16,28.00,0.15,380.80,C0174,E. Tanaka
+SO-00335,2026-07-04,East,Retail,Camping,Trail Stove,12,64.00,0.00,768.00,C0168,E. Tanaka
+SO-00610,2026-07-04,East,Retail,Apparel,Storm Shell Jacket,2,189.00,0.05,359.10,C0065,F. Alvarez
+SO-01365,2026-07-04,South,Online,Footwear,Creek Trail Runner,6,120.00,0.10,648.00,C0162,C. Haddad
+SO-00356,2026-07-05,North,Retail,Accessories,Day Pack 22L,4,85.00,0.05,323.00,C0059,C. Haddad
+SO-00408,2026-07-05,North,Online,Apparel,Trek Pants,11,95.00,0.00,1045.00,C0128,A. Okafor
+SO-00587,2026-07-05,West,Online,Camping,Trail Stove,14,64.00,0.00,896.00,C0137,E. Tanaka
+SO-00655,2026-07-05,West,Online,Footwear,Granite Hiking Boot,1,165.00,0.10,148.50,C0013,A. Okafor
+SO-01089,2026-07-05,West,Partner,Footwear,Granite Hiking Boot,13,165.00,0.00,2145.00,C0125,F. Alvarez
+SO-01200,2026-07-05,West,Retail,Apparel,Trek Pants,17,95.00,0.00,1615.00,C0031,C. Haddad
+SO-01478,2026-07-05,South,Partner,Apparel,Storm Shell Jacket,6,189.00,0.15,963.90,C0039,B. Lindqvist
+SO-00038,2026-07-06,North,Online,Apparel,Storm Shell Jacket,8,189.00,0.10,1360.80,C0172,C. Haddad
+SO-00302,2026-07-06,South,Online,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0136,E. Tanaka
+SO-00327,2026-07-06,East,Partner,Camping,Ridgeline Tent 2P,14,249.00,0.10,3137.40,C0154,A. Okafor
+SO-00720,2026-07-06,East,Partner,Footwear,Creek Trail Runner,16,120.00,0.00,1920.00,C0167,D. Moreau
+SO-00802,2026-07-06,West,Retail,Camping,Summit Sleeping Bag,9,129.00,0.10,1044.90,C0047,F. Alvarez
+SO-01079,2026-07-06,South,Partner,Camping,Summit Sleeping Bag,2,129.00,0.00,258.00,C0044,D. Moreau
+SO-00369,2026-07-07,West,Partner,Apparel,Storm Shell Jacket,21,189.00,0.00,3969.00,C0178,E. Tanaka
+SO-01039,2026-07-07,East,Partner,Camping,Summit Sleeping Bag,12,129.00,0.00,1548.00,C0167,A. Okafor
+SO-01193,2026-07-07,South,Retail,Accessories,Day Pack 22L,7,85.00,0.00,595.00,C0050,C. Haddad
+SO-01343,2026-07-07,South,Online,Camping,Trail Stove,11,64.00,0.00,704.00,C0093,E. Tanaka
+SO-01372,2026-07-07,South,Online,Camping,Trail Stove,8,64.00,0.10,460.80,C0136,F. Alvarez
+SO-01479,2026-07-07,East,Partner,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0086,A. Okafor
+SO-00023,2026-07-08,North,Online,Apparel,Storm Shell Jacket,12,189.00,0.10,2041.20,C0103,F. Alvarez
+SO-01318,2026-07-08,East,Retail,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0001,B. Lindqvist
+SO-01334,2026-07-08,North,Online,Footwear,Granite Hiking Boot,6,165.00,0.10,891.00,C0046,A. Okafor
+SO-01448,2026-07-08,North,Retail,Footwear,Creek Trail Runner,14,120.00,0.15,1428.00,C0030,F. Alvarez
+SO-00124,2026-07-09,South,Retail,Footwear,Granite Hiking Boot,5,165.00,0.05,783.75,C0146,E. Tanaka
+SO-00125,2026-07-09,North,Retail,Camping,Trail Stove,20,64.00,0.10,1152.00,C0011,C. Haddad
+SO-00292,2026-07-09,North,Retail,Accessories,Trail Headlamp,11,39.00,0.15,364.65,C0063,C. Haddad
+SO-00398,2026-07-09,East,Online,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0107,B. Lindqvist
+SO-00478,2026-07-09,South,Partner,Camping,Summit Sleeping Bag,6,129.00,0.15,657.90,C0104,D. Moreau
+SO-00636,2026-07-09,East,Retail,Footwear,Creek Trail Runner,13,120.00,0.00,1560.00,C0018,B. Lindqvist
+SO-01347,2026-07-09,West,Partner,Apparel,Merino Base Layer,17,79.00,0.00,1343.00,C0153,F. Alvarez
+SO-01366,2026-07-09,North,Retail,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0134,A. Okafor
+SO-01444,2026-07-09,North,Retail,Apparel,Storm Shell Jacket,10,189.00,0.00,1890.00,C0120,E. Tanaka
+SO-00001,2026-07-10,West,Retail,Accessories,Trail Headlamp,15,39.00,0.05,555.75,C0015,C. Haddad
+SO-00103,2026-07-10,West,Retail,Footwear,Granite Hiking Boot,15,165.00,0.00,2475.00,C0037,C. Haddad
+SO-00147,2026-07-10,East,Online,Apparel,Trek Pants,11,95.00,0.00,1045.00,C0138,A. Okafor
+SO-00189,2026-07-10,South,Partner,Camping,Trail Stove,7,64.00,0.10,403.20,C0102,B. Lindqvist
+SO-00423,2026-07-10,South,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0036,F. Alvarez
+SO-00687,2026-07-10,South,Partner,Camping,Ridgeline Tent 2P,10,249.00,0.05,2365.50,C0102,F. Alvarez
+SO-00699,2026-07-10,West,Online,Accessories,Trail Headlamp,4,39.00,0.05,148.20,C0090,D. Moreau
+SO-01253,2026-07-10,West,Online,Camping,Trail Stove,8,64.00,0.15,435.20,C0041,D. Moreau
+SO-01301,2026-07-10,East,Retail,Apparel,Merino Base Layer,9,79.00,0.00,711.00,C0154,E. Tanaka
+SO-00987,2026-07-11,South,Partner,Apparel,Storm Shell Jacket,7,189.00,0.00,1323.00,C0039,D. Moreau
+SO-01072,2026-07-11,North,Retail,Camping,Ridgeline Tent 2P,21,249.00,0.00,5229.00,C0082,A. Okafor
+SO-01220,2026-07-11,East,Partner,Footwear,Granite Hiking Boot,16,165.00,0.10,2376.00,C0086,A. Okafor
+SO-01313,2026-07-11,West,Partner,Camping,Summit Sleeping Bag,16,129.00,0.00,2064.00,C0131,C. Haddad
+SO-01466,2026-07-11,East,Retail,Accessories,Insulated Bottle,9,28.00,0.15,214.20,C0154,A. Okafor
+SO-00004,2026-07-12,West,Online,Camping,Ridgeline Tent 2P,11,249.00,0.10,2465.10,C0051,A. Okafor
+SO-00110,2026-07-12,West,Online,Camping,Summit Sleeping Bag,7,129.00,0.00,903.00,C0148,B. Lindqvist
+SO-00200,2026-07-12,West,Partner,Camping,Ridgeline Tent 2P,11,249.00,0.15,2328.15,C0176,A. Okafor
+SO-00526,2026-07-12,South,Partner,Accessories,Trail Headlamp,2,39.00,0.00,78.00,C0157,A. Okafor
+SO-01204,2026-07-12,East,Online,Accessories,Day Pack 22L,8,85.00,0.00,680.00,C0012,F. Alvarez
+SO-00066,2026-07-13,South,Retail,Camping,Summit Sleeping Bag,8,129.00,0.15,877.20,C0156,A. Okafor
+SO-00838,2026-07-13,East,Online,Camping,Summit Sleeping Bag,15,129.00,0.00,1935.00,C0029,A. Okafor
+SO-01404,2026-07-13,North,Online,Apparel,Storm Shell Jacket,7,189.00,0.00,1323.00,C0082,D. Moreau
+SO-00198,2026-07-14,West,Partner,Apparel,Merino Base Layer,16,79.00,0.10,1137.60,C0137,E. Tanaka
+SO-00386,2026-07-14,West,Partner,Accessories,Trail Headlamp,16,39.00,0.00,624.00,C0096,E. Tanaka
+SO-01111,2026-07-14,South,Online,Apparel,Merino Base Layer,5,79.00,0.15,335.75,C0135,A. Okafor
+SO-01144,2026-07-14,West,Partner,Footwear,Creek Trail Runner,13,120.00,0.15,1326.00,C0010,D. Moreau
+SO-01335,2026-07-14,South,Online,Apparel,Merino Base Layer,6,79.00,0.00,474.00,C0155,B. Lindqvist
+SO-01368,2026-07-14,West,Partner,Camping,Trail Stove,4,64.00,0.00,256.00,C0148,B. Lindqvist
+SO-01464,2026-07-14,East,Retail,Camping,Summit Sleeping Bag,9,129.00,0.05,1102.95,C0061,E. Tanaka
+SO-00005,2026-07-15,North,Retail,Footwear,Creek Trail Runner,6,120.00,0.05,684.00,C0082,B. Lindqvist
+SO-00361,2026-07-15,West,Partner,Camping,Trail Stove,29,64.00,0.15,1577.60,C0041,B. Lindqvist
+SO-00396,2026-07-15,North,Retail,Apparel,Trek Pants,13,95.00,0.05,1173.25,C0140,F. Alvarez
+SO-00690,2026-07-15,South,Online,Accessories,Insulated Bottle,11,28.00,0.05,292.60,C0141,C. Haddad
+SO-00724,2026-07-15,North,Retail,Camping,Summit Sleeping Bag,7,129.00,0.00,903.00,C0105,B. Lindqvist
+SO-01395,2026-07-15,North,Online,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0160,B. Lindqvist
+SO-00782,2026-07-16,East,Retail,Camping,Ridgeline Tent 2P,12,249.00,0.00,2988.00,C0116,B. Lindqvist
+SO-00785,2026-07-16,West,Retail,Apparel,Merino Base Layer,1,79.00,0.10,71.10,C0124,C. Haddad
+SO-00879,2026-07-16,East,Online,Apparel,Storm Shell Jacket,13,189.00,0.15,2088.45,C0048,B. Lindqvist
+SO-00898,2026-07-16,West,Retail,Camping,Trail Stove,8,64.00,0.10,460.80,C0037,D. Moreau
+SO-01151,2026-07-18,South,Retail,Footwear,Creek Trail Runner,13,120.00,0.00,1560.00,C0016,B. Lindqvist
+SO-01472,2026-07-18,East,Online,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0119,A. Okafor
+SO-00137,2026-07-19,South,Online,Footwear,Creek Trail Runner,8,120.00,0.00,960.00,C0044,E. Tanaka
+SO-00485,2026-07-19,West,Retail,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0078,C. Haddad
+SO-00734,2026-07-19,East,Online,Footwear,Creek Trail Runner,12,120.00,0.15,1224.00,C0119,E. Tanaka
+SO-00992,2026-07-19,East,Retail,Apparel,Storm Shell Jacket,14,189.00,0.15,2249.10,C0004,B. Lindqvist
+SO-01390,2026-07-19,East,Retail,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0048,F. Alvarez
+SO-00068,2026-07-20,East,Retail,Accessories,Insulated Bottle,5,28.00,0.05,133.00,C0113,D. Moreau
+SO-00136,2026-07-20,West,Online,Apparel,Storm Shell Jacket,13,189.00,0.05,2334.15,C0099,B. Lindqvist
+SO-00140,2026-07-20,South,Online,Accessories,Trail Headlamp,8,39.00,0.05,296.40,C0085,B. Lindqvist
+SO-00438,2026-07-20,East,Partner,Footwear,Creek Trail Runner,6,120.00,0.10,648.00,C0121,E. Tanaka
+SO-00491,2026-07-20,West,Online,Camping,Summit Sleeping Bag,21,129.00,0.05,2573.55,C0008,D. Moreau
+SO-00742,2026-07-20,North,Online,Accessories,Insulated Bottle,12,28.00,0.00,336.00,C0042,D. Moreau
+SO-00863,2026-07-20,East,Retail,Footwear,Granite Hiking Boot,3,165.00,0.10,445.50,C0107,E. Tanaka
+SO-01223,2026-07-20,East,Retail,Apparel,Merino Base Layer,14,79.00,0.05,1050.70,C0083,B. Lindqvist
+SO-01233,2026-07-20,South,Retail,Footwear,Granite Hiking Boot,1,165.00,0.00,165.00,C0033,F. Alvarez
+SO-01312,2026-07-20,North,Partner,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0032,C. Haddad
+SO-01452,2026-07-20,North,Online,Camping,Ridgeline Tent 2P,11,249.00,0.15,2328.15,C0160,E. Tanaka
+SO-00264,2026-07-21,South,Online,Camping,Trail Stove,14,64.00,0.10,806.40,C0009,B. Lindqvist
+SO-00764,2026-07-21,West,Partner,Footwear,Granite Hiking Boot,18,165.00,0.10,2673.00,C0133,D. Moreau
+SO-00783,2026-07-21,West,Online,Footwear,Granite Hiking Boot,12,165.00,0.00,1980.00,C0148,F. Alvarez
+SO-00865,2026-07-21,North,Partner,Apparel,Merino Base Layer,15,79.00,0.00,1185.00,C0177,C. Haddad
+SO-00982,2026-07-21,North,Retail,Apparel,Storm Shell Jacket,17,189.00,0.00,3213.00,C0103,D. Moreau
+SO-01181,2026-07-21,East,Partner,Footwear,Creek Trail Runner,12,120.00,0.00,1440.00,C0130,E. Tanaka
+SO-00286,2026-07-22,South,Retail,Apparel,Trek Pants,6,95.00,0.00,570.00,C0072,A. Okafor
+SO-00330,2026-07-22,West,Partner,Accessories,Insulated Bottle,8,28.00,0.15,190.40,C0161,E. Tanaka
+SO-00332,2026-07-22,East,Partner,Footwear,Creek Trail Runner,15,120.00,0.00,1800.00,C0025,A. Okafor
+SO-00467,2026-07-22,East,Online,Accessories,Day Pack 22L,1,85.00,0.15,72.25,C0169,F. Alvarez
+SO-00605,2026-07-22,South,Retail,Camping,Ridgeline Tent 2P,12,249.00,0.05,2838.60,C0039,D. Moreau
+SO-00939,2026-07-22,East,Online,Accessories,Insulated Bottle,8,28.00,0.00,224.00,C0079,C. Haddad
+SO-01068,2026-07-22,South,Online,Camping,Summit Sleeping Bag,11,129.00,0.15,1206.15,C0092,D. Moreau
+SO-01171,2026-07-22,East,Retail,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0014,F. Alvarez
+SO-01214,2026-07-22,North,Retail,Apparel,Trek Pants,1,95.00,0.10,85.50,C0120,E. Tanaka
+SO-01386,2026-07-22,South,Retail,Camping,Trail Stove,14,64.00,0.00,896.00,C0092,C. Haddad
+SO-01442,2026-07-22,North,Partner,Apparel,Trek Pants,17,95.00,0.00,1615.00,C0046,F. Alvarez
+SO-00858,2026-07-23,East,Retail,Footwear,Creek Trail Runner,16,120.00,0.05,1824.00,C0023,E. Tanaka
+SO-00959,2026-07-23,South,Online,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0020,A. Okafor
+SO-01038,2026-07-23,East,Online,Accessories,Day Pack 22L,13,85.00,0.10,994.50,C0006,C. Haddad
+SO-01210,2026-07-23,South,Partner,Footwear,Creek Trail Runner,9,120.00,0.05,1026.00,C0162,C. Haddad
+SO-00184,2026-07-24,East,Partner,Accessories,Day Pack 22L,7,85.00,0.15,505.75,C0154,D. Moreau
+SO-01008,2026-07-24,South,Online,Camping,Trail Stove,11,64.00,0.05,668.80,C0085,D. Moreau
+SO-01015,2026-07-24,West,Partner,Footwear,Creek Trail Runner,14,120.00,0.00,1680.00,C0124,A. Okafor
+SO-01167,2026-07-24,North,Online,Apparel,Storm Shell Jacket,4,189.00,0.15,642.60,C0145,F. Alvarez
+SO-00002,2026-07-25,West,Partner,Apparel,Storm Shell Jacket,11,189.00,0.10,1871.10,C0010,F. Alvarez
+SO-00234,2026-07-25,West,Partner,Apparel,Merino Base Layer,13,79.00,0.05,975.65,C0143,B. Lindqvist
+SO-00486,2026-07-25,North,Online,Footwear,Granite Hiking Boot,5,165.00,0.05,783.75,C0054,B. Lindqvist
+SO-00593,2026-07-25,East,Online,Camping,Ridgeline Tent 2P,20,249.00,0.00,4980.00,C0004,E. Tanaka
+SO-01121,2026-07-25,North,Online,Camping,Ridgeline Tent 2P,4,249.00,0.15,846.60,C0059,D. Moreau
+SO-00786,2026-07-26,South,Partner,Apparel,Storm Shell Jacket,13,189.00,0.00,2457.00,C0146,E. Tanaka
+SO-00883,2026-07-26,South,Retail,Footwear,Creek Trail Runner,9,120.00,0.00,1080.00,C0076,A. Okafor
+SO-01063,2026-07-26,East,Partner,Apparel,Merino Base Layer,10,79.00,0.00,790.00,C0038,E. Tanaka
+SO-01476,2026-07-26,South,Online,Footwear,Granite Hiking Boot,13,165.00,0.05,2037.75,C0104,C. Haddad
+SO-00490,2026-07-27,South,Retail,Apparel,Merino Base Layer,14,79.00,0.10,995.40,C0157,F. Alvarez
+SO-01001,2026-07-27,South,Online,Footwear,Granite Hiking Boot,8,165.00,0.15,1122.00,C0179,F. Alvarez
+SO-00076,2026-07-28,West,Partner,Accessories,Insulated Bottle,13,28.00,0.15,309.40,C0047,F. Alvarez
+SO-00563,2026-07-28,South,Partner,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0141,F. Alvarez
+SO-00853,2026-07-28,East,Online,Camping,Trail Stove,11,64.00,0.00,704.00,C0151,C. Haddad
+SO-00906,2026-07-28,West,Retail,Camping,Trail Stove,10,64.00,0.05,608.00,C0045,A. Okafor
+SO-01169,2026-07-28,East,Online,Footwear,Creek Trail Runner,9,120.00,0.05,1026.00,C0174,F. Alvarez
+SO-00417,2026-07-29,West,Partner,Accessories,Trail Headlamp,8,39.00,0.15,265.20,C0007,A. Okafor
+SO-00474,2026-07-29,West,Online,Footwear,Granite Hiking Boot,16,165.00,0.10,2376.00,C0041,D. Moreau
+SO-00609,2026-07-29,West,Retail,Apparel,Merino Base Layer,1,79.00,0.05,75.05,C0026,E. Tanaka
+SO-00966,2026-07-29,North,Partner,Accessories,Day Pack 22L,12,85.00,0.05,969.00,C0054,C. Haddad
+SO-01092,2026-07-29,South,Retail,Apparel,Storm Shell Jacket,1,189.00,0.00,189.00,C0147,B. Lindqvist
+SO-01172,2026-07-29,North,Retail,Apparel,Merino Base Layer,2,79.00,0.00,158.00,C0164,B. Lindqvist
+SO-01339,2026-07-29,North,Online,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0046,D. Moreau
+SO-00082,2026-07-30,South,Online,Footwear,Granite Hiking Boot,12,165.00,0.00,1980.00,C0060,F. Alvarez
+SO-00095,2026-07-30,West,Online,Footwear,Creek Trail Runner,16,120.00,0.05,1824.00,C0153,D. Moreau
+SO-00196,2026-07-30,South,Partner,Accessories,Day Pack 22L,6,85.00,0.00,510.00,C0005,B. Lindqvist
+SO-00689,2026-07-30,North,Retail,Accessories,Insulated Bottle,6,28.00,0.00,168.00,C0027,F. Alvarez
+SO-00728,2026-07-30,North,Online,Apparel,Trek Pants,15,95.00,0.00,1425.00,C0101,D. Moreau
+SO-00743,2026-07-30,West,Retail,Accessories,Trail Headlamp,11,39.00,0.00,429.00,C0166,A. Okafor
+SO-00810,2026-07-30,East,Online,Camping,Trail Stove,13,64.00,0.00,832.00,C0001,A. Okafor
+SO-01178,2026-07-30,East,Partner,Footwear,Creek Trail Runner,11,120.00,0.10,1188.00,C0074,A. Okafor
+SO-01357,2026-07-30,West,Partner,Accessories,Day Pack 22L,6,85.00,0.00,510.00,C0148,F. Alvarez
+SO-00236,2026-07-31,North,Online,Apparel,Storm Shell Jacket,5,189.00,0.05,897.75,C0159,C. Haddad
+SO-00282,2026-07-31,South,Retail,Footwear,Granite Hiking Boot,8,165.00,0.05,1254.00,C0020,A. Okafor
+SO-00528,2026-07-31,East,Partner,Footwear,Creek Trail Runner,13,120.00,0.00,1560.00,C0107,D. Moreau
+SO-00554,2026-07-31,West,Retail,Camping,Ridgeline Tent 2P,4,249.00,0.00,996.00,C0037,B. Lindqvist
+SO-00860,2026-08-01,West,Online,Camping,Trail Stove,12,64.00,0.00,768.00,C0069,B. Lindqvist
+SO-01033,2026-08-01,East,Retail,Camping,Ridgeline Tent 2P,10,249.00,0.10,2241.00,C0086,E. Tanaka
+SO-01047,2026-08-01,West,Partner,Accessories,Insulated Bottle,8,28.00,0.00,224.00,C0017,E. Tanaka
+SO-01195,2026-08-01,South,Online,Accessories,Day Pack 22L,1,85.00,0.15,72.25,C0060,C. Haddad
+SO-01422,2026-08-01,North,Online,Apparel,Merino Base Layer,4,79.00,0.00,316.00,C0142,D. Moreau
+SO-01433,2026-08-01,North,Retail,Accessories,Day Pack 22L,10,85.00,0.15,722.50,C0084,F. Alvarez
+SO-00275,2026-08-02,East,Partner,Footwear,Granite Hiking Boot,10,165.00,0.00,1650.00,C0061,A. Okafor
+SO-00451,2026-08-02,North,Retail,Accessories,Trail Headlamp,13,39.00,0.05,481.65,C0084,C. Haddad
+SO-00647,2026-08-02,West,Online,Footwear,Granite Hiking Boot,13,165.00,0.05,2037.75,C0008,E. Tanaka
+SO-01166,2026-08-02,North,Online,Apparel,Trek Pants,3,95.00,0.15,242.25,C0027,D. Moreau
+SO-01209,2026-08-02,West,Retail,Camping,Ridgeline Tent 2P,7,249.00,0.00,1743.00,C0077,D. Moreau
+SO-01251,2026-08-02,East,Retail,Accessories,Insulated Bottle,10,28.00,0.00,280.00,C0154,F. Alvarez
+SO-01416,2026-08-02,North,Retail,Footwear,Creek Trail Runner,11,120.00,0.00,1320.00,C0059,E. Tanaka
+SO-00591,2026-08-03,North,Retail,Apparel,Trek Pants,10,95.00,0.15,807.50,C0080,B. Lindqvist
+SO-00620,2026-08-03,North,Partner,Accessories,Trail Headlamp,3,39.00,0.00,117.00,C0105,C. Haddad
+SO-00642,2026-08-03,East,Online,Accessories,Trail Headlamp,5,39.00,0.05,185.25,C0154,B. Lindqvist
+SO-00963,2026-08-03,South,Partner,Apparel,Trek Pants,6,95.00,0.00,570.00,C0035,D. Moreau
+SO-01362,2026-08-03,West,Retail,Accessories,Day Pack 22L,6,85.00,0.10,459.00,C0045,E. Tanaka
+SO-00583,2026-08-04,North,Online,Camping,Summit Sleeping Bag,8,129.00,0.00,1032.00,C0160,B. Lindqvist
+SO-01316,2026-08-04,West,Online,Accessories,Trail Headlamp,18,39.00,0.05,666.90,C0090,E. Tanaka
+SO-01389,2026-08-04,South,Retail,Footwear,Creek Trail Runner,6,120.00,0.10,648.00,C0057,F. Alvarez
+SO-00279,2026-08-05,South,Retail,Accessories,Trail Headlamp,5,39.00,0.15,165.75,C0092,F. Alvarez
+SO-00337,2026-08-05,North,Partner,Camping,Summit Sleeping Bag,10,129.00,0.15,1096.50,C0128,B. Lindqvist
+SO-00788,2026-08-05,South,Retail,Camping,Trail Stove,4,64.00,0.00,256.00,C0016,A. Okafor
+SO-01122,2026-08-05,East,Partner,Camping,Summit Sleeping Bag,8,129.00,0.15,877.20,C0065,C. Haddad
+SO-01258,2026-08-05,South,Online,Camping,Summit Sleeping Bag,5,129.00,0.00,645.00,C0072,F. Alvarez
+SO-00437,2026-08-06,East,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0118,D. Moreau
+SO-01044,2026-08-06,South,Online,Footwear,Creek Trail Runner,1,120.00,0.00,120.00,C0020,C. Haddad
+SO-01352,2026-08-06,South,Online,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0022,A. Okafor
+SO-00117,2026-08-07,North,Partner,Accessories,Day Pack 22L,7,85.00,0.05,565.25,C0071,C. Haddad
+SO-00380,2026-08-07,West,Retail,Camping,Trail Stove,8,64.00,0.10,460.80,C0047,D. Moreau
+SO-00426,2026-08-07,East,Partner,Accessories,Trail Headlamp,4,39.00,0.10,140.40,C0070,D. Moreau
+SO-00544,2026-08-07,East,Online,Camping,Trail Stove,10,64.00,0.15,544.00,C0107,E. Tanaka
+SO-00965,2026-08-07,South,Retail,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0157,B. Lindqvist
+SO-01022,2026-08-07,South,Online,Apparel,Merino Base Layer,3,79.00,0.10,213.30,C0104,A. Okafor
+SO-01305,2026-08-07,North,Retail,Accessories,Day Pack 22L,7,85.00,0.10,535.50,C0071,C. Haddad
+SO-01437,2026-08-07,South,Partner,Camping,Summit Sleeping Bag,11,129.00,0.15,1206.15,C0085,F. Alvarez
+SO-00354,2026-08-08,East,Retail,Apparel,Trek Pants,8,95.00,0.10,684.00,C0150,E. Tanaka
+SO-01000,2026-08-08,East,Online,Camping,Ridgeline Tent 2P,12,249.00,0.15,2539.80,C0018,D. Moreau
+SO-01239,2026-08-08,South,Retail,Accessories,Insulated Bottle,1,28.00,0.15,23.80,C0152,D. Moreau
+SO-01382,2026-08-08,South,Online,Accessories,Trail Headlamp,2,39.00,0.00,78.00,C0022,F. Alvarez
+SO-00259,2026-08-09,East,Partner,Apparel,Storm Shell Jacket,12,189.00,0.00,2268.00,C0150,B. Lindqvist
+SO-00317,2026-08-09,West,Retail,Camping,Trail Stove,17,64.00,0.15,924.80,C0161,D. Moreau
+SO-00400,2026-08-09,South,Partner,Footwear,Granite Hiking Boot,5,165.00,0.05,783.75,C0076,D. Moreau
+SO-00850,2026-08-09,North,Partner,Accessories,Insulated Bottle,4,28.00,0.00,112.00,C0128,E. Tanaka
+SO-01140,2026-08-09,West,Partner,Accessories,Day Pack 22L,15,85.00,0.05,1211.25,C0124,C. Haddad
+SO-01183,2026-08-09,South,Online,Footwear,Creek Trail Runner,4,120.00,0.15,408.00,C0020,E. Tanaka
+SO-01257,2026-08-09,North,Online,Accessories,Insulated Bottle,7,28.00,0.00,196.00,C0103,E. Tanaka
+SO-01385,2026-08-09,East,Partner,Footwear,Creek Trail Runner,5,120.00,0.15,510.00,C0127,C. Haddad
+SO-01430,2026-08-09,South,Partner,Accessories,Insulated Bottle,11,28.00,0.15,261.80,C0173,A. Okafor
+SO-00262,2026-08-10,West,Partner,Camping,Ridgeline Tent 2P,12,249.00,0.00,2988.00,C0165,B. Lindqvist
+SO-00635,2026-08-10,North,Partner,Apparel,Trek Pants,2,95.00,0.10,171.00,C0170,A. Okafor
+SO-00709,2026-08-10,West,Retail,Accessories,Day Pack 22L,7,85.00,0.00,595.00,C0143,F. Alvarez
+SO-01353,2026-08-10,West,Retail,Camping,Summit Sleeping Bag,11,129.00,0.00,1419.00,C0013,F. Alvarez
+SO-00589,2026-08-11,East,Partner,Footwear,Granite Hiking Boot,14,165.00,0.00,2310.00,C0163,E. Tanaka
+SO-00889,2026-08-11,South,Partner,Footwear,Creek Trail Runner,10,120.00,0.05,1140.00,C0162,F. Alvarez
+SO-00063,2026-08-12,East,Retail,Camping,Summit Sleeping Bag,11,129.00,0.10,1277.10,C0167,E. Tanaka
+SO-00308,2026-08-12,West,Online,Apparel,Trek Pants,15,95.00,0.15,1211.25,C0124,F. Alvarez
+SO-00588,2026-08-12,West,Retail,Camping,Summit Sleeping Bag,12,129.00,0.15,1315.80,C0031,D. Moreau
+SO-00789,2026-08-12,North,Partner,Footwear,Granite Hiking Boot,16,165.00,0.00,2640.00,C0159,B. Lindqvist
+SO-00872,2026-08-12,East,Retail,Apparel,Trek Pants,5,95.00,0.00,475.00,C0163,E. Tanaka
+SO-00957,2026-08-12,South,Online,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0044,B. Lindqvist
+SO-01113,2026-08-12,West,Online,Footwear,Granite Hiking Boot,8,165.00,0.10,1188.00,C0010,F. Alvarez
+SO-01303,2026-08-12,North,Online,Accessories,Day Pack 22L,11,85.00,0.00,935.00,C0123,B. Lindqvist
+SO-00300,2026-08-13,North,Partner,Apparel,Trek Pants,5,95.00,0.10,427.50,C0056,C. Haddad
+SO-00557,2026-08-13,South,Online,Camping,Trail Stove,9,64.00,0.05,547.20,C0136,D. Moreau
+SO-00761,2026-08-13,West,Partner,Accessories,Day Pack 22L,9,85.00,0.15,650.25,C0124,F. Alvarez
+SO-00855,2026-08-13,South,Online,Apparel,Trek Pants,7,95.00,0.00,665.00,C0111,A. Okafor
+SO-01240,2026-08-13,North,Online,Accessories,Insulated Bottle,9,28.00,0.10,226.80,C0171,E. Tanaka
+SO-00482,2026-08-14,East,Partner,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0012,D. Moreau
+SO-00612,2026-08-14,West,Online,Apparel,Trek Pants,16,95.00,0.00,1520.00,C0166,E. Tanaka
+SO-00912,2026-08-14,East,Online,Camping,Summit Sleeping Bag,6,129.00,0.10,696.60,C0130,D. Moreau
+SO-01004,2026-08-14,West,Partner,Footwear,Granite Hiking Boot,16,165.00,0.00,2640.00,C0137,F. Alvarez
+SO-01066,2026-08-14,South,Partner,Apparel,Storm Shell Jacket,8,189.00,0.00,1512.00,C0072,A. Okafor
+SO-01099,2026-08-14,North,Online,Apparel,Trek Pants,1,95.00,0.05,90.25,C0063,D. Moreau
+SO-00414,2026-08-15,South,Retail,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0117,A. Okafor
+SO-00487,2026-08-15,South,Partner,Camping,Trail Stove,11,64.00,0.00,704.00,C0039,A. Okafor
+SO-00688,2026-08-15,East,Retail,Apparel,Merino Base Layer,11,79.00,0.00,869.00,C0061,D. Moreau
+SO-00885,2026-08-15,South,Partner,Footwear,Creek Trail Runner,6,120.00,0.00,720.00,C0111,D. Moreau
+SO-00934,2026-08-15,West,Retail,Accessories,Insulated Bottle,3,28.00,0.10,75.60,C0153,B. Lindqvist
+SO-00945,2026-08-15,South,Partner,Accessories,Trail Headlamp,8,39.00,0.10,280.80,C0022,C. Haddad
+SO-01098,2026-08-15,West,Partner,Camping,Trail Stove,8,64.00,0.15,435.20,C0019,F. Alvarez
+SO-01176,2026-08-15,East,Retail,Footwear,Creek Trail Runner,8,120.00,0.10,864.00,C0127,B. Lindqvist
+SO-00030,2026-08-16,South,Online,Apparel,Merino Base Layer,6,79.00,0.00,474.00,C0036,C. Haddad
+SO-00845,2026-08-16,West,Partner,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0013,B. Lindqvist
+SO-01052,2026-08-16,West,Online,Camping,Summit Sleeping Bag,4,129.00,0.05,490.20,C0008,D. Moreau
+SO-01067,2026-08-16,North,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0172,A. Okafor
+SO-01084,2026-08-16,North,Online,Apparel,Merino Base Layer,3,79.00,0.00,237.00,C0084,C. Haddad
+SO-01161,2026-08-16,East,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0001,D. Moreau
+SO-01394,2026-08-16,North,Retail,Camping,Trail Stove,13,64.00,0.00,832.00,C0046,C. Haddad
+SO-00021,2026-08-17,West,Online,Accessories,Day Pack 22L,12,85.00,0.00,1020.00,C0028,F. Alvarez
+SO-00179,2026-08-17,East,Online,Camping,Ridgeline Tent 2P,13,249.00,0.00,3237.00,C0151,D. Moreau
+SO-00280,2026-08-17,South,Online,Accessories,Trail Headlamp,3,39.00,0.15,99.45,C0024,F. Alvarez
+SO-00342,2026-08-17,West,Online,Apparel,Trek Pants,4,95.00,0.15,323.00,C0124,D. Moreau
+SO-00769,2026-08-17,North,Partner,Camping,Trail Stove,8,64.00,0.00,512.00,C0073,A. Okafor
+SO-00952,2026-08-17,West,Online,Footwear,Granite Hiking Boot,11,165.00,0.05,1724.25,C0096,A. Okafor
+SO-01069,2026-08-17,South,Partner,Footwear,Creek Trail Runner,11,120.00,0.05,1254.00,C0034,E. Tanaka
+SO-00109,2026-08-18,West,Retail,Accessories,Trail Headlamp,17,39.00,0.05,629.85,C0019,A. Okafor
+SO-00206,2026-08-18,South,Partner,Camping,Ridgeline Tent 2P,4,249.00,0.05,946.20,C0146,F. Alvarez
+SO-00328,2026-08-18,South,Retail,Footwear,Granite Hiking Boot,3,165.00,0.00,495.00,C0147,E. Tanaka
+SO-00446,2026-08-18,South,Online,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0087,A. Okafor
+SO-00857,2026-08-18,North,Partner,Accessories,Trail Headlamp,3,39.00,0.05,111.15,C0105,A. Okafor
+SO-01299,2026-08-18,West,Online,Apparel,Trek Pants,5,95.00,0.10,427.50,C0078,C. Haddad
+SO-00503,2026-08-19,North,Partner,Camping,Ridgeline Tent 2P,1,249.00,0.05,236.55,C0114,F. Alvarez
+SO-00604,2026-08-19,North,Retail,Footwear,Creek Trail Runner,15,120.00,0.00,1800.00,C0177,C. Haddad
+SO-00665,2026-08-19,West,Partner,Apparel,Storm Shell Jacket,12,189.00,0.15,1927.80,C0055,F. Alvarez
+SO-00780,2026-08-19,East,Partner,Camping,Ridgeline Tent 2P,9,249.00,0.00,2241.00,C0052,A. Okafor
+SO-00922,2026-08-19,West,Partner,Apparel,Merino Base Layer,11,79.00,0.10,782.10,C0148,F. Alvarez
+SO-01320,2026-08-19,East,Retail,Camping,Ridgeline Tent 2P,1,249.00,0.00,249.00,C0043,E. Tanaka
+SO-01412,2026-08-19,South,Retail,Accessories,Insulated Bottle,9,28.00,0.15,214.20,C0141,A. Okafor
+SO-01489,2026-08-19,West,Retail,Apparel,Storm Shell Jacket,1,189.00,0.00,189.00,C0026,A. Okafor
+SO-00205,2026-08-20,East,Partner,Accessories,Trail Headlamp,6,39.00,0.15,198.90,C0061,C. Haddad
+SO-00541,2026-08-20,North,Retail,Camping,Trail Stove,1,64.00,0.15,54.40,C0042,B. Lindqvist
+SO-00656,2026-08-20,East,Partner,Accessories,Day Pack 22L,17,85.00,0.00,1445.00,C0043,A. Okafor
+SO-00888,2026-08-20,North,Retail,Apparel,Trek Pants,6,95.00,0.05,541.50,C0114,F. Alvarez
+SO-01348,2026-08-20,West,Online,Camping,Ridgeline Tent 2P,12,249.00,0.00,2988.00,C0055,E. Tanaka
+SO-00254,2026-08-21,North,Online,Camping,Summit Sleeping Bag,3,129.00,0.05,367.65,C0120,D. Moreau
+SO-00748,2026-08-21,West,Retail,Accessories,Day Pack 22L,18,85.00,0.00,1530.00,C0108,A. Okafor
+SO-00926,2026-08-21,East,Partner,Footwear,Granite Hiking Boot,12,165.00,0.05,1881.00,C0158,F. Alvarez
+SO-01235,2026-08-21,North,Retail,Camping,Summit Sleeping Bag,4,129.00,0.05,490.20,C0021,D. Moreau
+SO-01302,2026-08-21,North,Partner,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0040,B. Lindqvist
+SO-01400,2026-08-21,South,Retail,Apparel,Storm Shell Jacket,9,189.00,0.00,1701.00,C0156,C. Haddad
+SO-01453,2026-08-21,East,Online,Accessories,Insulated Bottle,2,28.00,0.00,56.00,C0012,E. Tanaka
+SO-01490,2026-08-21,North,Partner,Accessories,Day Pack 22L,4,85.00,0.05,323.00,C0105,F. Alvarez
+SO-00484,2026-08-22,East,Partner,Camping,Ridgeline Tent 2P,11,249.00,0.15,2328.15,C0025,F. Alvarez
+SO-00504,2026-08-23,South,Retail,Footwear,Granite Hiking Boot,7,165.00,0.00,1155.00,C0179,E. Tanaka
+SO-00519,2026-08-23,West,Retail,Footwear,Creek Trail Runner,16,120.00,0.05,1824.00,C0015,B. Lindqvist
+SO-00429,2026-08-24,North,Partner,Accessories,Insulated Bottle,5,28.00,0.15,119.00,C0021,A. Okafor
+SO-00477,2026-08-24,West,Online,Footwear,Creek Trail Runner,5,120.00,0.10,540.00,C0047,E. Tanaka
+SO-00492,2026-08-24,North,Online,Footwear,Creek Trail Runner,1,120.00,0.05,114.00,C0067,F. Alvarez
+SO-01215,2026-08-24,East,Partner,Footwear,Creek Trail Runner,1,120.00,0.00,120.00,C0003,E. Tanaka
+SO-01445,2026-08-24,South,Online,Accessories,Trail Headlamp,6,39.00,0.15,198.90,C0157,E. Tanaka
+SO-00071,2026-08-25,North,Online,Accessories,Insulated Bottle,10,28.00,0.10,252.00,C0066,A. Okafor
+SO-00253,2026-08-25,East,Retail,Accessories,Trail Headlamp,7,39.00,0.00,273.00,C0023,D. Moreau
+SO-00288,2026-08-25,South,Retail,Accessories,Trail Headlamp,7,39.00,0.15,232.05,C0039,B. Lindqvist
+SO-00319,2026-08-25,South,Retail,Accessories,Day Pack 22L,1,85.00,0.00,85.00,C0039,C. Haddad
+SO-00518,2026-08-25,North,Retail,Accessories,Trail Headlamp,13,39.00,0.10,456.30,C0142,E. Tanaka
+SO-00779,2026-08-25,East,Partner,Apparel,Merino Base Layer,15,79.00,0.00,1185.00,C0168,D. Moreau
+SO-01059,2026-08-25,East,Partner,Camping,Summit Sleeping Bag,9,129.00,0.00,1161.00,C0163,F. Alvarez
+SO-01361,2026-08-25,West,Retail,Footwear,Granite Hiking Boot,12,165.00,0.15,1683.00,C0026,A. Okafor
+SO-00083,2026-08-26,East,Online,Camping,Summit Sleeping Bag,12,129.00,0.00,1548.00,C0138,B. Lindqvist
+SO-00821,2026-08-26,West,Online,Apparel,Trek Pants,13,95.00,0.00,1235.00,C0099,B. Lindqvist
+SO-00033,2026-08-27,West,Partner,Camping,Summit Sleeping Bag,10,129.00,0.00,1290.00,C0125,A. Okafor
+SO-00155,2026-08-27,West,Partner,Apparel,Trek Pants,1,95.00,0.15,80.75,C0010,F. Alvarez
+SO-00169,2026-08-27,West,Retail,Accessories,Trail Headlamp,9,39.00,0.10,315.90,C0069,B. Lindqvist
+SO-00516,2026-08-27,North,Online,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0128,A. Okafor
+SO-00722,2026-08-27,South,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0146,B. Lindqvist
+SO-00990,2026-08-27,South,Retail,Camping,Trail Stove,10,64.00,0.15,544.00,C0092,C. Haddad
+SO-01013,2026-08-27,West,Online,Accessories,Day Pack 22L,15,85.00,0.15,1083.75,C0131,F. Alvarez
+SO-01125,2026-08-27,North,Retail,Apparel,Storm Shell Jacket,15,189.00,0.10,2551.50,C0140,D. Moreau
+SO-00121,2026-08-28,South,Online,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0180,E. Tanaka
+SO-00390,2026-08-28,East,Partner,Accessories,Insulated Bottle,17,28.00,0.15,404.60,C0116,D. Moreau
+SO-00568,2026-08-28,South,Online,Camping,Trail Stove,9,64.00,0.15,489.60,C0104,D. Moreau
+SO-00787,2026-08-28,North,Online,Footwear,Creek Trail Runner,10,120.00,0.10,1080.00,C0059,D. Moreau
+SO-00954,2026-08-28,West,Online,Footwear,Creek Trail Runner,8,120.00,0.00,960.00,C0143,B. Lindqvist
+SO-01217,2026-08-28,West,Partner,Apparel,Trek Pants,2,95.00,0.15,161.50,C0037,B. Lindqvist
+SO-01375,2026-08-28,South,Online,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0180,E. Tanaka
+SO-01477,2026-08-28,South,Online,Camping,Trail Stove,6,64.00,0.10,345.60,C0034,E. Tanaka
+SO-00364,2026-08-29,West,Retail,Footwear,Creek Trail Runner,16,120.00,0.05,1824.00,C0041,B. Lindqvist
+SO-00551,2026-08-29,West,Partner,Footwear,Granite Hiking Boot,23,165.00,0.05,3605.25,C0125,E. Tanaka
+SO-00683,2026-08-29,South,Partner,Footwear,Creek Trail Runner,4,120.00,0.00,480.00,C0050,F. Alvarez
+SO-00759,2026-08-29,North,Online,Accessories,Day Pack 22L,10,85.00,0.00,850.00,C0021,D. Moreau
+SO-00958,2026-08-29,South,Partner,Camping,Trail Stove,9,64.00,0.10,518.40,C0085,E. Tanaka
+SO-01191,2026-08-29,North,Online,Footwear,Granite Hiking Boot,8,165.00,0.10,1188.00,C0142,B. Lindqvist
+SO-01219,2026-08-29,South,Retail,Footwear,Creek Trail Runner,7,120.00,0.15,714.00,C0016,A. Okafor
+SO-01378,2026-08-29,East,Retail,Apparel,Trek Pants,5,95.00,0.10,427.50,C0061,D. Moreau
+SO-00031,2026-08-30,East,Partner,Camping,Trail Stove,12,64.00,0.00,768.00,C0001,F. Alvarez
+SO-00134,2026-08-30,South,Retail,Apparel,Trek Pants,2,95.00,0.00,190.00,C0156,F. Alvarez
+SO-00389,2026-08-30,South,Online,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0093,D. Moreau
+SO-00738,2026-08-30,North,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0049,C. Haddad
+SO-00830,2026-08-30,South,Partner,Footwear,Creek Trail Runner,8,120.00,0.15,816.00,C0035,F. Alvarez
+SO-01450,2026-08-30,East,Partner,Footwear,Creek Trail Runner,3,120.00,0.05,342.00,C0086,C. Haddad
+SO-00012,2026-08-31,North,Partner,Footwear,Creek Trail Runner,5,120.00,0.10,540.00,C0063,C. Haddad
+SO-00345,2026-08-31,West,Partner,Accessories,Insulated Bottle,17,28.00,0.15,404.60,C0143,D. Moreau
+SO-00669,2026-08-31,North,Partner,Apparel,Storm Shell Jacket,10,189.00,0.10,1701.00,C0160,F. Alvarez
+SO-00765,2026-08-31,North,Retail,Accessories,Insulated Bottle,13,28.00,0.00,364.00,C0171,C. Haddad
+SO-00935,2026-08-31,South,Partner,Apparel,Storm Shell Jacket,10,189.00,0.00,1890.00,C0152,F. Alvarez
+SO-01162,2026-08-31,West,Partner,Camping,Ridgeline Tent 2P,14,249.00,0.05,3311.70,C0007,E. Tanaka
+SO-01244,2026-08-31,East,Retail,Footwear,Creek Trail Runner,10,120.00,0.00,1200.00,C0119,E. Tanaka
+SO-01399,2026-08-31,North,Retail,Footwear,Granite Hiking Boot,8,165.00,0.00,1320.00,C0040,A. Okafor
+SO-00403,2026-09-01,East,Partner,Camping,Summit Sleeping Bag,14,129.00,0.00,1806.00,C0065,A. Okafor
+SO-00581,2026-09-01,North,Retail,Apparel,Trek Pants,5,95.00,0.00,475.00,C0128,B. Lindqvist
+SO-00623,2026-09-01,North,Partner,Camping,Summit Sleeping Bag,8,129.00,0.05,980.40,C0002,D. Moreau
+SO-01080,2026-09-01,North,Retail,Footwear,Granite Hiking Boot,12,165.00,0.00,1980.00,C0002,F. Alvarez
+SO-01359,2026-09-01,East,Partner,Footwear,Creek Trail Runner,8,120.00,0.15,816.00,C0168,A. Okafor
+SO-01454,2026-09-01,North,Retail,Camping,Summit Sleeping Bag,12,129.00,0.10,1393.20,C0042,C. Haddad
+SO-00211,2026-09-02,North,Retail,Accessories,Trail Headlamp,8,39.00,0.00,312.00,C0049,A. Okafor
+SO-00693,2026-09-02,North,Retail,Camping,Ridgeline Tent 2P,8,249.00,0.10,1792.80,C0134,C. Haddad
+SO-00751,2026-09-02,North,Partner,Camping,Ridgeline Tent 2P,7,249.00,0.15,1481.55,C0094,E. Tanaka
+SO-00895,2026-09-02,West,Partner,Apparel,Merino Base Layer,10,79.00,0.10,711.00,C0131,D. Moreau
+SO-00014,2026-09-03,South,Online,Apparel,Merino Base Layer,11,79.00,0.05,825.55,C0058,D. Moreau
+SO-00877,2026-09-03,North,Online,Camping,Trail Stove,8,64.00,0.00,512.00,C0084,C. Haddad
+SO-01046,2026-09-03,East,Retail,Footwear,Creek Trail Runner,10,120.00,0.15,1020.00,C0038,A. Okafor
+SO-00087,2026-09-04,South,Online,Accessories,Insulated Bottle,4,28.00,0.05,106.40,C0035,A. Okafor
+SO-00115,2026-09-04,North,Partner,Footwear,Creek Trail Runner,8,120.00,0.05,912.00,C0175,E. Tanaka
+SO-00238,2026-09-04,South,Retail,Accessories,Trail Headlamp,12,39.00,0.00,468.00,C0005,C. Haddad
+SO-00349,2026-09-04,South,Partner,Accessories,Day Pack 22L,10,85.00,0.00,850.00,C0088,F. Alvarez
+SO-00416,2026-09-04,North,Retail,Camping,Summit Sleeping Bag,7,129.00,0.05,857.85,C0170,F. Alvarez
+SO-00418,2026-09-04,South,Online,Apparel,Trek Pants,7,95.00,0.00,665.00,C0156,D. Moreau
+SO-01050,2026-09-04,South,Retail,Apparel,Merino Base Layer,5,79.00,0.00,395.00,C0162,B. Lindqvist
+SO-01086,2026-09-04,West,Online,Accessories,Day Pack 22L,9,85.00,0.00,765.00,C0051,C. Haddad
+SO-01270,2026-09-04,West,Retail,Footwear,Granite Hiking Boot,10,165.00,0.15,1402.50,C0031,B. Lindqvist
+SO-01396,2026-09-04,North,Online,Footwear,Creek Trail Runner,8,120.00,0.10,864.00,C0067,D. Moreau
+SO-00029,2026-09-05,North,Online,Apparel,Storm Shell Jacket,12,189.00,0.00,2268.00,C0049,C. Haddad
+SO-00051,2026-09-05,North,Online,Camping,Ridgeline Tent 2P,3,249.00,0.00,747.00,C0042,D. Moreau
+SO-00419,2026-09-05,West,Partner,Accessories,Insulated Bottle,6,28.00,0.00,168.00,C0037,D. Moreau
+SO-00969,2026-09-05,North,Online,Camping,Ridgeline Tent 2P,13,249.00,0.00,3237.00,C0103,B. Lindqvist
+SO-01108,2026-09-05,West,Online,Apparel,Merino Base Layer,8,79.00,0.15,537.20,C0031,C. Haddad
+SO-01206,2026-09-05,East,Retail,Accessories,Insulated Bottle,8,28.00,0.05,212.80,C0025,F. Alvarez
+SO-00171,2026-09-06,East,Online,Accessories,Day Pack 22L,14,85.00,0.10,1071.00,C0138,A. Okafor
+SO-00326,2026-09-06,West,Online,Footwear,Granite Hiking Boot,11,165.00,0.10,1633.50,C0017,C. Haddad
+SO-00338,2026-09-06,South,Partner,Camping,Ridgeline Tent 2P,3,249.00,0.10,672.30,C0020,B. Lindqvist
+SO-00607,2026-09-06,East,Retail,Apparel,Trek Pants,9,95.00,0.05,812.25,C0129,F. Alvarez
+SO-00781,2026-09-06,East,Retail,Apparel,Storm Shell Jacket,14,189.00,0.00,2646.00,C0023,C. Haddad
+SO-00816,2026-09-06,South,Retail,Apparel,Trek Pants,10,95.00,0.10,855.00,C0039,E. Tanaka
+SO-00048,2026-09-07,North,Online,Accessories,Insulated Bottle,13,28.00,0.00,364.00,C0053,D. Moreau
+SO-00149,2026-09-07,South,Partner,Apparel,Storm Shell Jacket,1,189.00,0.00,189.00,C0033,D. Moreau
+SO-00580,2026-09-07,West,Online,Apparel,Trek Pants,9,95.00,0.05,812.25,C0037,C. Haddad
+SO-00603,2026-09-07,East,Online,Camping,Ridgeline Tent 2P,11,249.00,0.10,2465.10,C0118,F. Alvarez
+SO-00776,2026-09-07,West,Partner,Apparel,Merino Base Layer,9,79.00,0.10,639.90,C0110,B. Lindqvist
+SO-01229,2026-09-07,East,Partner,Footwear,Creek Trail Runner,1,120.00,0.15,102.00,C0018,D. Moreau
+SO-01231,2026-09-07,East,Partner,Apparel,Storm Shell Jacket,13,189.00,0.00,2457.00,C0139,C. Haddad
+SO-00393,2026-09-08,South,Retail,Apparel,Trek Pants,5,95.00,0.00,475.00,C0141,E. Tanaka
+SO-00538,2026-09-08,West,Online,Apparel,Trek Pants,3,95.00,0.00,285.00,C0055,F. Alvarez
+SO-00673,2026-09-08,East,Partner,Apparel,Storm Shell Jacket,6,189.00,0.00,1134.00,C0121,E. Tanaka
+SO-00740,2026-09-08,West,Online,Footwear,Granite Hiking Boot,9,165.00,0.00,1485.00,C0008,C. Haddad
+SO-00962,2026-09-08,West,Retail,Footwear,Granite Hiking Boot,2,165.00,0.00,330.00,C0090,B. Lindqvist
+SO-00067,2026-09-09,North,Online,Camping,Trail Stove,6,64.00,0.15,326.40,C0120,D. Moreau
+SO-00079,2026-09-09,North,Online,Accessories,Insulated Bottle,6,28.00,0.00,168.00,C0032,B. Lindqvist
+SO-00114,2026-09-09,North,Retail,Apparel,Merino Base Layer,4,79.00,0.10,284.40,C0142,A. Okafor
+SO-00193,2026-09-09,South,Partner,Accessories,Insulated Bottle,6,28.00,0.00,168.00,C0022,B. Lindqvist
+SO-00508,2026-09-09,West,Retail,Camping,Trail Stove,18,64.00,0.00,1152.00,C0078,B. Lindqvist
+SO-00793,2026-09-09,North,Online,Accessories,Insulated Bottle,13,28.00,0.00,364.00,C0159,D. Moreau
+SO-00970,2026-09-09,South,Partner,Footwear,Creek Trail Runner,3,120.00,0.00,360.00,C0072,E. Tanaka
+SO-01182,2026-09-09,South,Partner,Footwear,Granite Hiking Boot,11,165.00,0.15,1542.75,C0098,A. Okafor
+SO-01290,2026-09-09,South,Retail,Camping,Ridgeline Tent 2P,3,249.00,0.00,747.00,C0136,B. Lindqvist
+SO-01457,2026-09-09,South,Partner,Accessories,Insulated Bottle,8,28.00,0.10,201.60,C0157,B. Lindqvist
+SO-01481,2026-09-09,West,Retail,Accessories,Trail Headlamp,8,39.00,0.10,280.80,C0031,E. Tanaka
+SO-01488,2026-09-09,East,Online,Footwear,Granite Hiking Boot,19,165.00,0.00,3135.00,C0083,F. Alvarez
+SO-00242,2026-09-10,South,Retail,Footwear,Granite Hiking Boot,7,165.00,0.10,1039.50,C0102,F. Alvarez
+SO-00277,2026-09-10,East,Retail,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0001,F. Alvarez
+SO-00457,2026-09-10,West,Partner,Apparel,Merino Base Layer,15,79.00,0.00,1185.00,C0108,D. Moreau
+SO-01406,2026-09-10,North,Online,Accessories,Trail Headlamp,9,39.00,0.00,351.00,C0170,E. Tanaka
+SO-00314,2026-09-11,East,Partner,Camping,Summit Sleeping Bag,3,129.00,0.15,328.95,C0004,A. Okafor
+SO-00737,2026-09-11,North,Partner,Footwear,Creek Trail Runner,9,120.00,0.15,918.00,C0128,B. Lindqvist
+SO-01027,2026-09-11,West,Online,Accessories,Insulated Bottle,8,28.00,0.05,212.80,C0125,C. Haddad
+SO-01102,2026-09-11,West,Retail,Apparel,Trek Pants,9,95.00,0.00,855.00,C0112,D. Moreau
+SO-00175,2026-09-12,West,Retail,Footwear,Granite Hiking Boot,3,165.00,0.05,470.25,C0133,C. Haddad
+SO-00249,2026-09-12,South,Retail,Accessories,Day Pack 22L,7,85.00,0.05,565.25,C0146,C. Haddad
+SO-00388,2026-09-12,North,Retail,Footwear,Creek Trail Runner,11,120.00,0.10,1188.00,C0059,A. Okafor
+SO-00480,2026-09-12,West,Partner,Footwear,Creek Trail Runner,5,120.00,0.00,600.00,C0045,F. Alvarez
+SO-00774,2026-09-12,East,Retail,Accessories,Trail Headlamp,13,39.00,0.05,481.65,C0023,F. Alvarez
+SO-00807,2026-09-12,North,Partner,Accessories,Trail Headlamp,7,39.00,0.15,232.05,C0170,C. Haddad
+SO-00899,2026-09-12,North,Partner,Accessories,Day Pack 22L,8,85.00,0.15,578.00,C0011,C. Haddad
+SO-00973,2026-09-12,East,Partner,Apparel,Storm Shell Jacket,11,189.00,0.05,1975.05,C0151,A. Okafor
+SO-01224,2026-09-12,North,Partner,Camping,Trail Stove,3,64.00,0.00,192.00,C0177,F. Alvarez
+SO-01432,2026-09-12,North,Retail,Apparel,Merino Base Layer,10,79.00,0.15,671.50,C0172,D. Moreau
+SO-00413,2026-09-13,East,Retail,Apparel,Merino Base Layer,16,79.00,0.05,1200.80,C0048,D. Moreau
+SO-01045,2026-09-13,West,Retail,Apparel,Trek Pants,23,95.00,0.00,2185.00,C0133,C. Haddad
+SO-01496,2026-09-13,North,Online,Camping,Trail Stove,7,64.00,0.05,425.60,C0164,B. Lindqvist
+SO-01500,2026-09-13,East,Retail,Camping,Summit Sleeping Bag,6,129.00,0.10,696.60,C0004,E. Tanaka
+SO-00139,2026-09-14,East,Online,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0139,F. Alvarez
+SO-00812,2026-09-14,East,Partner,Footwear,Creek Trail Runner,7,120.00,0.10,756.00,C0130,F. Alvarez
+SO-01105,2026-09-14,West,Partner,Camping,Trail Stove,14,64.00,0.05,851.20,C0109,C. Haddad
+SO-01126,2026-09-14,East,Retail,Footwear,Creek Trail Runner,1,120.00,0.00,120.00,C0025,A. Okafor
+SO-01423,2026-09-14,East,Online,Accessories,Trail Headlamp,14,39.00,0.05,518.70,C0151,E. Tanaka
+SO-00032,2026-09-15,North,Online,Apparel,Merino Base Layer,6,79.00,0.00,474.00,C0021,F. Alvarez
+SO-00304,2026-09-15,East,Partner,Camping,Ridgeline Tent 2P,8,249.00,0.00,1992.00,C0169,D. Moreau
+SO-00574,2026-09-15,East,Retail,Accessories,Trail Headlamp,6,39.00,0.00,234.00,C0167,B. Lindqvist
+SO-00590,2026-09-15,North,Online,Apparel,Storm Shell Jacket,3,189.00,0.10,510.30,C0128,E. Tanaka
+SO-01192,2026-09-15,South,Partner,Camping,Ridgeline Tent 2P,5,249.00,0.15,1058.25,C0146,A. Okafor
+SO-01309,2026-09-16,North,Retail,Camping,Summit Sleeping Bag,4,129.00,0.00,516.00,C0049,A. Okafor
+SO-01311,2026-09-16,South,Retail,Footwear,Creek Trail Runner,6,120.00,0.10,648.00,C0162,F. Alvarez
+SO-01379,2026-09-16,East,Partner,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0025,E. Tanaka
+SO-00466,2026-09-17,South,Partner,Camping,Summit Sleeping Bag,6,129.00,0.00,774.00,C0173,A. Okafor
+SO-00768,2026-09-17,South,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.15,1058.25,C0034,B. Lindqvist
+SO-00841,2026-09-17,East,Partner,Camping,Ridgeline Tent 2P,5,249.00,0.10,1120.50,C0061,C. Haddad
+SO-01060,2026-09-17,West,Online,Camping,Ridgeline Tent 2P,6,249.00,0.00,1494.00,C0148,C. Haddad
+SO-01319,2026-09-17,South,Retail,Footwear,Granite Hiking Boot,5,165.00,0.15,701.25,C0144,C. Haddad
+SO-01323,2026-09-17,West,Partner,Apparel,Merino Base Layer,10,79.00,0.15,671.50,C0031,D. Moreau
+SO-00100,2026-09-18,West,Retail,Accessories,Trail Headlamp,16,39.00,0.00,624.00,C0007,E. Tanaka
+SO-00143,2026-09-18,South,Retail,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0009,C. Haddad
+SO-00230,2026-09-18,North,Partner,Footwear,Granite Hiking Boot,11,165.00,0.00,1815.00,C0132,B. Lindqvist
+SO-00255,2026-09-18,East,Retail,Camping,Summit Sleeping Bag,11,129.00,0.15,1206.15,C0043,F. Alvarez
+SO-00289,2026-09-18,West,Online,Footwear,Granite Hiking Boot,4,165.00,0.10,594.00,C0047,B. Lindqvist
+SO-00524,2026-09-18,East,Online,Footwear,Creek Trail Runner,12,120.00,0.10,1296.00,C0062,E. Tanaka
+SO-00732,2026-09-18,South,Retail,Accessories,Day Pack 22L,8,85.00,0.00,680.00,C0179,A. Okafor
+SO-00360,2026-09-19,West,Retail,Footwear,Granite Hiking Boot,12,165.00,0.00,1980.00,C0069,B. Lindqvist
+SO-00383,2026-09-19,South,Retail,Camping,Trail Stove,6,64.00,0.00,384.00,C0009,A. Okafor
+SO-00575,2026-09-19,East,Online,Camping,Trail Stove,8,64.00,0.05,486.40,C0079,B. Lindqvist
+SO-00578,2026-09-19,North,Retail,Camping,Ridgeline Tent 2P,12,249.00,0.10,2689.20,C0082,B. Lindqvist
+SO-00579,2026-09-19,East,Retail,Accessories,Insulated Bottle,11,28.00,0.05,292.60,C0130,C. Haddad
+SO-00676,2026-09-19,South,Retail,Footwear,Creek Trail Runner,7,120.00,0.15,714.00,C0058,C. Haddad
+SO-00713,2026-09-19,South,Partner,Camping,Trail Stove,7,64.00,0.05,425.60,C0024,E. Tanaka
+SO-00984,2026-09-19,East,Partner,Accessories,Insulated Bottle,13,28.00,0.00,364.00,C0119,A. Okafor
+SO-00022,2026-09-20,North,Partner,Apparel,Merino Base Layer,13,79.00,0.00,1027.00,C0097,C. Haddad
+SO-00037,2026-09-20,South,Partner,Accessories,Insulated Bottle,11,28.00,0.00,308.00,C0035,D. Moreau
+SO-00183,2026-09-20,West,Retail,Accessories,Day Pack 22L,21,85.00,0.00,1785.00,C0166,B. Lindqvist
+SO-00684,2026-09-20,West,Online,Accessories,Day Pack 22L,11,85.00,0.00,935.00,C0112,C. Haddad
+SO-00703,2026-09-20,South,Partner,Apparel,Trek Pants,7,95.00,0.10,598.50,C0152,E. Tanaka
+SO-00750,2026-09-20,West,Online,Accessories,Trail Headlamp,4,39.00,0.15,132.60,C0112,A. Okafor
+SO-00809,2026-09-20,North,Online,Accessories,Trail Headlamp,5,39.00,0.00,195.00,C0068,E. Tanaka
+SO-01461,2026-09-20,South,Online,Camping,Summit Sleeping Bag,5,129.00,0.05,612.75,C0106,C. Haddad
+SO-00129,2026-09-21,East,Online,Accessories,Day Pack 22L,5,85.00,0.15,361.25,C0083,B. Lindqvist
+SO-00531,2026-09-21,East,Retail,Footwear,Creek Trail Runner,12,120.00,0.00,1440.00,C0107,C. Haddad
+SO-00819,2026-09-21,North,Online,Camping,Ridgeline Tent 2P,8,249.00,0.05,1892.40,C0002,C. Haddad
+SO-00901,2026-09-21,North,Online,Accessories,Trail Headlamp,3,39.00,0.15,99.45,C0134,C. Haddad
+SO-00909,2026-09-21,North,Retail,Camping,Ridgeline Tent 2P,5,249.00,0.00,1245.00,C0134,A. Okafor
+SO-01145,2026-09-21,East,Online,Accessories,Trail Headlamp,3,39.00,0.05,111.15,C0150,F. Alvarez
+SO-01226,2026-09-21,South,Online,Accessories,Insulated Bottle,7,28.00,0.05,186.20,C0057,E. Tanaka
+SO-01497,2026-09-21,East,Partner,Camping,Ridgeline Tent 2P,10,249.00,0.00,2490.00,C0065,A. Okafor
+SO-00080,2026-09-22,North,Online,Apparel,Trek Pants,8,95.00,0.00,760.00,C0114,F. Alvarez
+SO-00105,2026-09-22,North,Partner,Apparel,Storm Shell Jacket,12,189.00,0.10,2041.20,C0056,C. Haddad
+SO-00936,2026-09-22,South,Partner,Apparel,Merino Base Layer,1,79.00,0.10,71.10,C0111,D. Moreau
+SO-00981,2026-09-22,South,Partner,Camping,Summit Sleeping Bag,7,129.00,0.00,903.00,C0135,E. Tanaka
+SO-01333,2026-09-22,East,Retail,Camping,Trail Stove,10,64.00,0.15,544.00,C0113,C. Haddad
+SO-00163,2026-09-23,North,Online,Camping,Ridgeline Tent 2P,6,249.00,0.05,1419.30,C0002,A. Okafor
+SO-00218,2026-09-23,North,Partner,Footwear,Granite Hiking Boot,10,165.00,0.05,1567.50,C0145,B. Lindqvist
+SO-00237,2026-09-23,North,Online,Camping,Trail Stove,11,64.00,0.00,704.00,C0067,A. Okafor
+SO-00366,2026-09-23,East,Partner,Accessories,Insulated Bottle,3,28.00,0.00,84.00,C0154,E. Tanaka
+SO-00762,2026-09-23,South,Retail,Apparel,Storm Shell Jacket,7,189.00,0.10,1190.70,C0058,B. Lindqvist
+SO-01282,2026-09-23,East,Retail,Accessories,Day Pack 22L,4,85.00,0.00,340.00,C0168,C. Haddad
+SO-01419,2026-09-23,North,Online,Footwear,Creek Trail Runner,16,120.00,0.05,1824.00,C0059,B. Lindqvist
+SO-01484,2026-09-23,South,Retail,Camping,Ridgeline Tent 2P,3,249.00,0.00,747.00,C0111,C. Haddad
+SO-00050,2026-09-24,West,Retail,Camping,Trail Stove,10,64.00,0.10,576.00,C0143,F. Alvarez
+SO-00220,2026-09-24,West,Online,Camping,Trail Stove,8,64.00,0.10,460.80,C0166,F. Alvarez
+SO-00639,2026-09-24,South,Online,Camping,Summit Sleeping Bag,3,129.00,0.00,387.00,C0136,C. Haddad
+SO-00674,2026-09-24,North,Online,Apparel,Merino Base Layer,10,79.00,0.00,790.00,C0066,A. Okafor
+SO-00814,2026-09-24,North,Partner,Apparel,Storm Shell Jacket,13,189.00,0.00,2457.00,C0073,A. Okafor
+SO-00944,2026-09-24,South,Online,Apparel,Storm Shell Jacket,9,189.00,0.05,1615.95,C0180,F. Alvarez
+SO-01292,2026-09-24,South,Retail,Footwear,Creek Trail Runner,4,120.00,0.05,456.00,C0057,D. Moreau
+SO-01315,2026-09-24,West,Partner,Camping,Trail Stove,9,64.00,0.00,576.00,C0137,A. Okafor
+SO-01487,2026-09-24,North,Online,Camping,Ridgeline Tent 2P,3,249.00,0.15,634.95,C0172,F. Alvarez
+SO-00532,2026-09-25,East,Retail,Footwear,Creek Trail Runner,26,120.00,0.00,3120.00,C0038,B. Lindqvist
+SO-00567,2026-09-25,South,Online,Apparel,Trek Pants,8,95.00,0.15,646.00,C0092,D. Moreau
+SO-00582,2026-09-25,South,Partner,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0087,E. Tanaka
+SO-00661,2026-09-25,North,Online,Footwear,Granite Hiking Boot,7,165.00,0.10,1039.50,C0115,E. Tanaka
+SO-01197,2026-09-25,West,Retail,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0137,D. Moreau
+SO-01467,2026-09-25,West,Online,Accessories,Trail Headlamp,14,39.00,0.00,546.00,C0007,D. Moreau
+SO-00260,2026-09-26,South,Partner,Accessories,Insulated Bottle,7,28.00,0.05,186.20,C0173,B. Lindqvist
+SO-01132,2026-09-26,West,Partner,Accessories,Trail Headlamp,10,39.00,0.05,370.50,C0124,C. Haddad
+SO-01241,2026-09-26,South,Retail,Accessories,Insulated Bottle,8,28.00,0.10,201.60,C0102,C. Haddad
+SO-01254,2026-09-26,South,Online,Footwear,Granite Hiking Boot,6,165.00,0.00,990.00,C0009,E. Tanaka
+SO-00370,2026-09-27,West,Partner,Camping,Trail Stove,18,64.00,0.00,1152.00,C0124,E. Tanaka
+SO-00767,2026-09-27,East,Retail,Camping,Ridgeline Tent 2P,7,249.00,0.05,1655.85,C0004,E. Tanaka
+SO-01377,2026-09-27,North,Partner,Camping,Summit Sleeping Bag,4,129.00,0.15,438.60,C0142,E. Tanaka
+SO-00094,2026-09-28,East,Online,Apparel,Trek Pants,8,95.00,0.00,760.00,C0169,F. Alvarez
+SO-00321,2026-09-28,East,Online,Accessories,Trail Headlamp,10,39.00,0.00,390.00,C0150,D. Moreau
+SO-00439,2026-09-28,North,Retail,Camping,Summit Sleeping Bag,8,129.00,0.00,1032.00,C0103,B. Lindqvist
+SO-00464,2026-09-28,East,Partner,Apparel,Trek Pants,4,95.00,0.00,380.00,C0121,B. Lindqvist
+SO-00019,2026-09-29,South,Partner,Footwear,Creek Trail Runner,4,120.00,0.00,480.00,C0016,D. Moreau
+SO-00250,2026-09-29,South,Retail,Accessories,Insulated Bottle,5,28.00,0.00,140.00,C0036,E. Tanaka
+SO-00422,2026-09-29,North,Online,Apparel,Merino Base Layer,7,79.00,0.00,553.00,C0054,D. Moreau
+SO-00442,2026-09-29,North,Partner,Accessories,Trail Headlamp,9,39.00,0.05,333.45,C0114,E. Tanaka
+SO-01090,2026-09-29,South,Retail,Accessories,Trail Headlamp,5,39.00,0.15,165.75,C0039,E. Tanaka
+SO-01146,2026-09-29,North,Partner,Camping,Ridgeline Tent 2P,1,249.00,0.00,249.00,C0097,E. Tanaka
+SO-01248,2026-09-29,East,Partner,Footwear,Creek Trail Runner,9,120.00,0.00,1080.00,C0151,D. Moreau
+SO-00113,2026-09-30,East,Online,Apparel,Trek Pants,10,95.00,0.00,950.00,C0158,C. Haddad
+SO-00201,2026-09-30,North,Retail,Apparel,Merino Base Layer,8,79.00,0.00,632.00,C0171,D. Moreau
+SO-00452,2026-09-30,East,Online,Footwear,Creek Trail Runner,7,120.00,0.00,840.00,C0168,E. Tanaka
+SO-00629,2026-09-30,West,Partner,Apparel,Trek Pants,9,95.00,0.00,855.00,C0051,D. Moreau
+SO-00908,2026-09-30,North,Partner,Apparel,Storm Shell Jacket,15,189.00,0.10,2551.50,C0046,F. Alvarez
+SO-00931,2026-09-30,South,Online,Footwear,Creek Trail Runner,6,120.00,0.05,684.00,C0122,C. Haddad
+SO-00942,2026-09-30,East,Partner,Footwear,Creek Trail Runner,9,120.00,0.00,1080.00,C0074,B. Lindqvist
