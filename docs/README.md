@@ -50,6 +50,8 @@ works. Do them in this order the first time.
 
 - [How the sandbox decides](explanation/how-the-sandbox-decides.md): the
   layers a program passes through and what each one is for.
+- [Threat model](threat-model.md): attacker capabilities, security
+  objectives, trust boundaries, assumptions, and limitations.
 - [Project storyline](storyline.md): the motivation, the findings, and the
   open challenges.
 - [Executing generated Python for questions about financial
