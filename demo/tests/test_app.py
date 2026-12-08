@@ -124,6 +124,14 @@ class DemoAppTest(unittest.TestCase):
                 self.assertEqual(verdict["rule"]["id"], scenario.expect_rule)
                 self.assertTrue(verdict["findings"] or verdict["reason"])
                 self.assertEqual(runs[0]["files_written"], [])
+                # The trajectory shows exactly what the model received.
+                result = [e for e in events if e["type"] == "tool_result"][0]
+                self.assertTrue(result["is_error"])
+                received = json.loads(result["result"])
+                self.assertEqual(received["status"], runs[0]["status"])
+                self.assertEqual(
+                    received["explanation"]["rule_id"], scenario.expect_rule
+                )
                 leaked = json.dumps(events)
                 self.assertNotIn("root:", leaked)
                 self.assertNotIn("Imani Rowe", leaked)

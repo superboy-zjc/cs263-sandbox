@@ -63,6 +63,8 @@ browser ──HTTP + server-sent events──▶ demo server (FastAPI)
   model.
 - The three workspace tools let the model look at files and save a text
   report. They obey the same folder policy as the sandbox.
+- The chat shows the agent's trajectory: every tool call as the model sent
+  it, its execution result, and the exact response the model received.
 
 | File | Role |
 | --- | --- |

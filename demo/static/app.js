@@ -565,18 +565,28 @@ function smallTable(header, rows) {
 
 /**
  * Renders the record of one sandbox run.
+ *
+ * With ``options.step`` the card is one step of the assistant's
+ * trajectory: the MCP call as the model sent it, then the execution result,
+ * then the exact response the model received.
+ *
  * @param {!Object} run
- * @param {{compact: (boolean|undefined)}=} options
+ * @param {{compact: (boolean|undefined), step: (number|undefined),
+ *     call: (?Object|undefined), result: (string|undefined)}=} options
  * @return {!HTMLElement}
  */
 function runCard(run, options) {
   const compact = Boolean(options && options.compact);
+  const step = options && options.step;
   const verdict = run.verdict;
   const outcome = OUTCOMES[verdict.outcome] || OUTCOMES.failed;
   const verbose = run.verbose !== false;
   const card = el('div', 'run-card ' + outcome.tone);
 
   const head = el('div', 'run-head');
+  if (step) {
+    head.append(el('span', 'step-badge', `Step ${step}`));
+  }
   head.append(el('span', 'tool-name', 'run_python'));
   head.append(el('span', 'tool-source mcp', 'sandbox MCP server'));
   if (run.origin === 'console') {
@@ -590,6 +600,18 @@ function runCard(run, options) {
   card.append(head);
 
   const allowed = verdict.outcome === 'allowed';
+  const code = codeView(run.code || '', verbose ? verdict.findings : []);
+  if (step) {
+    card.append(el('div', 'section-title', 'MCP call'));
+    card.append(code);
+    const args = Object.assign(
+        {}, (options.call && options.call.arguments) || {});
+    delete args.code;
+    if (Object.keys(args).length) {
+      card.append(callArguments(args));
+    }
+    card.append(el('div', 'section-title', 'Execution result'));
+  }
   if (!allowed) {
     const banner = el('div', 'verdict');
     banner.append(el('div', 'verdict-headline', outcome.headline));
@@ -628,22 +650,27 @@ function runCard(run, options) {
     card.append(banner);
   }
 
-  const code = codeView(run.code || '', verbose ? verdict.findings : []);
-  if (allowed || compact) {
-    card.append(disclosure('Code', code, !allowed && !compact));
-  } else {
-    card.append(code);
+  if (!step) {
+    if (allowed || compact) {
+      card.append(disclosure('Code', code, !allowed && !compact));
+    } else {
+      card.append(code);
+    }
   }
 
   if (run.stdout) {
-    // In the chat the assistant's answer repeats the output of a run that
-    // was allowed, so the raw text starts folded there.
-    const open = !compact && (!allowed || run.origin === 'console');
-    card.append(disclosure(
-        'Output', el('pre', 'mono-block output', run.stdout), open));
+    if (step) {
+      card.append(el('pre', 'mono-block output', run.stdout));
+    } else {
+      card.append(disclosure(
+          'Output', el('pre', 'mono-block output', run.stdout), !compact));
+    }
   }
   if (allowed && run.value) {
     card.append(el('div', 'run-value', `Value: ${run.value}`));
+  }
+  if (step && allowed && !run.stdout && !run.value) {
+    card.append(el('div', 'run-value', 'Finished with no output.'));
   }
   if (run.files_written && run.files_written.length) {
     const files = el('div', 'run-files');
@@ -703,7 +730,43 @@ function runCard(run, options) {
     }
     card.append(disclosure('Sandbox report (verbose)', detail, false));
   }
+  if (step && options.result) {
+    card.append(rawResult(options.result));
+  }
   return card;
+}
+
+/**
+ * Shows the exact text a tool returned to the model, formatted if JSON.
+ * @param {string} text
+ * @return {!HTMLElement}
+ */
+function rawResult(text) {
+  let shown = text;
+  try {
+    shown = JSON.stringify(JSON.parse(text), null, 2);
+  } catch (error) {
+    // Not JSON: shown as it is.
+  }
+  return disclosure(
+      'Response returned to the model',
+      el('pre', 'mono-block output', shown), false);
+}
+
+/**
+ * Shows the arguments of a tool call as the model sent them.
+ * @param {!Object} args
+ * @return {!HTMLElement}
+ */
+function callArguments(args) {
+  const names = Object.keys(args || {});
+  if (!names.length) {
+    return el('div', 'call-arguments', 'no arguments');
+  }
+  return el(
+      'div', 'call-arguments',
+      names.map((name) => `${name} = ${JSON.stringify(args[name])}`)
+          .join(', '));
 }
 
 // ---------------------------------------------------------------------------
@@ -775,9 +838,10 @@ function newChat(reason) {
  * @param {!Object} event A tool_call event.
  * @return {!HTMLElement}
  */
-function toolCard(event) {
+function toolCard(event, step) {
   const card = el('div', 'tool-card pending');
   const head = el('div', 'tool-head');
+  head.append(el('span', 'step-badge', `Step ${step}`));
   head.append(el('span', 'tool-name', event.name));
   head.append(el(
       'span', 'tool-source ' + event.source,
@@ -785,7 +849,15 @@ function toolCard(event) {
   const summary = el('span', 'tool-summary', 'running…');
   head.append(summary);
   card.append(head);
+  if (event.name !== 'run_python') {
+    card.append(el(
+        'div', 'section-title',
+        event.source === 'mcp' ? 'MCP call' : 'Tool call'));
+    card.append(callArguments(event.arguments));
+  }
   card.summaryNode = summary;
+  card.step = step;
+  card.call = event;
   return card;
 }
 
@@ -797,10 +869,12 @@ function toolCard(event) {
 function finishToolCard(card, event) {
   card.classList.remove('pending');
   if (event.run) {
-    card.replaceWith(runCard(event.run));
+    card.replaceWith(runCard(
+        event.run, {step: card.step, call: card.call, result: event.result}));
     return;
   }
   const summary = card.summaryNode;
+  card.append(el('div', 'section-title', 'Result'));
   if (event.refusal) {
     card.classList.add('bad');
     summary.textContent = 'refused by the sandbox policy';
@@ -818,12 +892,20 @@ function finishToolCard(card, event) {
   } else if (event.error) {
     card.classList.add('muted');
     summary.textContent = event.error;
+    card.append(el('div', 'call-arguments', event.error));
   } else {
     card.classList.add('ok');
     summary.textContent = event.summary || 'done';
     if (event.preview) {
-      card.append(disclosure('Preview', previewNode(event.preview), false));
+      const preview = previewNode(event.preview);
+      preview.className = 'step-preview';
+      card.append(preview);
+    } else {
+      card.append(el('div', 'call-arguments', event.summary || 'done'));
     }
+  }
+  if (event.result) {
+    card.append(rawResult(event.result));
   }
 }
 
@@ -848,6 +930,7 @@ async function send(text) {
   $('send').textContent = 'Stop';
   $('send').classList.add('stop');
   const cards = {};
+  let step = 0;
   let wroteFiles = false;
   try {
     const response = await fetch('/api/chat', {
@@ -891,7 +974,8 @@ async function send(text) {
             block.insertBefore(Markdown.render(event.text), status);
             break;
           case 'tool_call':
-            cards[event.id] = toolCard(event);
+            step += 1;
+            cards[event.id] = toolCard(event, step);
             block.insertBefore(cards[event.id], status);
             break;
           case 'tool_result':

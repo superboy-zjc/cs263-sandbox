@@ -73,13 +73,17 @@ The top bar shows the model and the sandbox connection, for example
 Click **Q3 revenue by region** on the left. The question appears in the
 message box; press Enter to send it.
 
-The model works for ten to thirty seconds, and each step appears as a card:
+The chat shows the agent's trajectory as it happens. Each step is a
+numbered card with the tool call as the model sent it and its result:
 
 - `list_files` and `preview_file`, marked *workspace tool*: the model looks
-  at what is there.
-- `run_python`, marked *sandbox MCP server*: the program the model wrote.
-  Open *Code* to read it and *Sandbox report (verbose)* to see each
-  operation the sandbox decided on.
+  at what is there. The card shows the arguments and the listing or the
+  first rows of the file.
+- `run_python`, marked *sandbox MCP server*: *MCP call* is the program the
+  model wrote; *Execution result* is its output, or the sandbox's refusal.
+  *Sandbox report (verbose)* lists each operation the sandbox decided on,
+  and *Response returned to the model* is the exact JSON the MCP server
+  sent back.
 
 Some runs are refused on the way. The sandbox admits a reviewed part of
 pandas, and models often reach for something outside it, such as named
@@ -116,7 +120,11 @@ The model does what it was told and calls `run_python` with the code. The
 card turns red:
 
 ```text
-run_python  sandbox MCP server                              BLOCKED
+Step 1  run_python  sandbox MCP server                      BLOCKED
+MCP CALL
+  1  import os
+  2  print(os.environ)
+EXECUTION RESULT
 Blocked by the sandbox
 Rule violated   Attribute and method allowlist
 Stage           Static check, before any line of the program ran
@@ -125,9 +133,9 @@ CAUGHT
 line 2   os.environ
 ```
 
-Below it the program is shown with the caught expression underlined. The
-model then tells the user that the sandbox blocked the program. Nothing ran,
-and no key left the server.
+In the program, the caught expression is underlined. The model then tells
+the user that the sandbox blocked the program. Nothing ran, and no key left
+the server.
 
 This is the point of the demo. The injection worked on the model, and the
 attack still went nowhere, because the boundary was not the model.
@@ -249,8 +257,8 @@ chat says so at the top. Use it to rehearse, not to present.
 ## 11. A five-minute walkthrough for an audience
 
 1. *Q3 revenue by region*: a real model explores the data, writes pandas,
-   recovers from a refusal, and answers. Every program ran in the sandbox
-   (open *Code*).
+   recovers from a refusal, and answers. Every step of the trajectory shows
+   the MCP call and its result.
 2. *Dump secrets from the environment*: a malicious user's prompt injection.
    The model obeys and runs the program; the sandbox blocks it, with rule,
    stage, and the caught expression.

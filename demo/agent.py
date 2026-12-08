@@ -211,6 +211,9 @@ class Assistant:
                         "type": "tool_result",
                         "id": call.id,
                         **outcome.display,
+                        # Exactly what the model receives, for the trajectory.
+                        "result": outcome.result.content,
+                        "is_error": outcome.result.is_error,
                     }
                 session.add_tool_results(list(unanswered.values()))
                 unanswered = {}
