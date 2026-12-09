@@ -1,4 +1,4 @@
-# Lightweight, Secure Python Execution for AI-Generated Code
+<img width="2486" height="1310" alt="cb13867bdf31719aa33717e9449bd715" src="https://github.com/user-attachments/assets/f7bf6bed-fc6f-4409-889a-8836a78b75e6" /># Lightweight, Secure Python Execution for AI-Generated Code
 
 A resource-constrained, interpreter-based sandbox for Python 3.11. It runs
 code written by an AI agent with static AST analysis, dynamic security checks
@@ -197,3 +197,4 @@ framework.
 - Explanation: [how the sandbox
   decides](docs/explanation/how-the-sandbox-decides.md),
   [storyline](docs/storyline.md), [financial QA](docs/financial-report-qa.md), [Threat model](docs/threat-model.md).
+- Supplementary evaluation: [memory management and long-lived sessions](docs/memory-management.md).
