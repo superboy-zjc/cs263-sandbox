@@ -41,9 +41,6 @@ interpretation, and LLM-assisted generation of third-party API allowlists.
 - Usability: 4,623 financial-QA programs and 386 DS-1000 problems.
 - Performance: Evaluate per-request latency, CPU utilization, and memory
   consumption compared to native Python and a Docker-based sandbox.
-- Supplementary memory validation: object replacement and retention,
-  a ten-minute session, 100,000 requests, controlled memory exhaustion,
-  and single-cycle and repeated recovery.
 
 ## Findings
 
@@ -55,12 +52,6 @@ interpretation, and LLM-assisted generation of third-party API allowlists.
   sandbox (5 ms vs. 275 ms), using 15 times less CPU, at 1.6 times the memory
   (19 vs. 12 MiB); about 3 times slower than native Python without a sandbox
   (5 ms vs. 1.5 ms).
-- **Supplementary memory observations:** a worker completes 1,183 requests
-  over 600.15 seconds, and another completes 100,000 requests with a temporary
-  600-second CPU budget; sampled RSS plateaus in both runs. Ten exhaustion
-  and recovery cycles succeed in the same worker, with capacity remaining
-  at 826–828 allocations per cycle. These are workload-specific observations;
-  see the [methods and plots](evaluation.md#supplementary-evaluation-memory-management-and-persistent-sessions).
 
 ## Challenges/Issues
 
@@ -70,12 +61,11 @@ interpretation, and LLM-assisted generation of third-party API allowlists.
   sandbox.
 - Scalability is limited, as every module needs to be audited and whitelisted.
 - Security cannot be formally proven or fully guaranteed.
-- Memory management relies on CPython memory management, library object
-  reclamation, and worker termination. Supplementary NumPy experiments
-  examine persistent-session stability and repeated exhaustion/recovery,
-  but do not establish general memory-leak freedom or recovery under
-  arbitrary workloads. Reachable objects and native caches may remain
-  resident. See [garbage collection and memory management](explanation/how-the-sandbox-decides.md#garbage-collection-and-memory-management).
+- Memory management relies on CPython garbage collection, library object
+  reclamation, and worker termination. Long-running sessions may retain
+  objects across requests, and their long-term memory behavior has not
+  been systematically evaluated. See [garbage collection and memory
+  management](explanation/how-the-sandbox-decides.md#garbage-collection-and-memory-management).
 
 
 ## How the design answers the four challenges
@@ -102,8 +92,7 @@ grants. [policy.md](policy.md) lists what a program may do.
 | Financial QA: 4,601 of 4,601 | `evidence/financial-qa.json.gz`, `evidence/financial-tables.json.gz` | `scripts/financial_qa/` |
 | DS-1000: 298 of 386 | `evidence/ds1000-summary.json`, `evidence/ds1000-records.jsonl.gz` | `scripts/ds1000/` |
 | 50 times faster than Docker, 15 times less CPU, 1.6 times the memory; 3 times slower than native Python | `evidence/dataset-latency.json` and the record files beside it | `scripts/baselines/dataset_latency.py` |
-| Supplementary memory observations: A/B, D/F, C/E/G | Terminal results and tables in the [supplementary evaluation](evaluation.md#supplementary-evaluation-memory-management-and-persistent-sessions), with six PNGs in `figures/memory-analysis/` | Exploratory local runs; plotting script and raw transcript retained in a separate local archive |
-| Formal benchmark charts | `figures/` (excluding the supplementary memory subdirectory) | `scripts/evaluation/evaluation_charts.py` |
+| The charts | `figures/` | `scripts/evaluation/evaluation_charts.py` |
 
 ## Notes on the numbers
 
