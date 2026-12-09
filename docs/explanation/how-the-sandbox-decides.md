@@ -151,8 +151,6 @@ Implementation: [isolation.py](../../sandbox/isolation.py) and
 
 Stateful sessions retain variables and library objects across requests.
 Objects that remain reachable cannot be reclaimed by garbage collection.
-Dropping guest references can release library handles during the session;
-ending the worker is not required for every such release.
 
 The existing session reset mechanism terminates the session worker and
 discards its execution state. State retention and reset behavior are
@@ -162,42 +160,14 @@ Implementation: [mcp_server.py](../../sandbox/integrations/mcp_server.py).
 
 Tests: [test_mcp_server.py](../../tests/test_mcp_server.py).
 
-### Supplementary observations
-
-The existing mechanisms were exercised without adding a standalone GC:
-
-- Replacing an array over 1,000 requests keeps one library registry entry
-  at each workload sample; retaining arrays keeps 1,000 entries. Both
-  registries reach zero after guest references are released (A/B).
-- A persistent worker completes 1,183 requests over 600.15 seconds (D).
-  All periodic RSS samples from 193 seconds onward are 28,792 KiB.
-- A separate worker completes 100,000 requests (F). All RSS samples from
-  request 15,000 onward are 28,904 KiB. This test temporarily increases
-  the cumulative CPU budget to 600 seconds.
-- A memory-exhaustion test returns a structured resource-limit error (C).
-  Single-cycle recovery (E) and ten consecutive recovery cycles (G)
-  succeed without restarting the worker. G's allocation capacity remains
-  within 826–828 arrays per cycle.
-
-These are observations for the tested NumPy workloads, not evidence that
-all long-running programs are leak-free. Registry cleanup does not imply
-that RSS returns to its initial baseline; the experiments observe remaining
-resident memory after release and recovery. They do not establish its
-precise cause or exercise every possible reference cycle or native cache.
-
-See the [supplementary evaluation](../evaluation.md#supplementary-evaluation-memory-management-and-persistent-sessions)
-for methods, exact values, plots, resource budgets, and the discrepancies
-between sampled `/proc` RSS and exit-time resource usage.
-
 ### Memory overhead and limitations
 
 The existing performance evaluation reports median peak memory of
 18.9 MiB for our sandbox, compared with 10.3 MiB for native Python and
 11.6 MiB for the Docker-based baseline.
 
-These formal benchmark results characterize per-request memory overhead.
-The supplementary experiments above examine persistent-session behavior
-separately and do not change those benchmark results.
+These results characterize per-request memory overhead, but do not
+establish long-term memory stability.
 
 For short-lived requests, CPython memory management, library object
 reclamation, and worker termination reduce the need for a separate
