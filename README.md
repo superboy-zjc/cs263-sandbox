@@ -197,3 +197,4 @@ framework.
 - Explanation: [how the sandbox
   decides](docs/explanation/how-the-sandbox-decides.md),
   [storyline](docs/storyline.md), [financial QA](docs/financial-report-qa.md), [Threat model](docs/threat-model.md).
+- Supplementary evaluation: [memory management and long-lived sessions](docs/memory-management.md).
